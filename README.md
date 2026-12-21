@@ -1,53 +1,152 @@
-# Galet, alpha 0.1.0
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/cover-dark.svg">
+    <img alt="Galet. HTML sémantique, CSS natif, rien de superflu." src=".github/assets/cover-light.svg" width="100%">
+  </picture>
+  <br><br>
+  <!-- auto:badges -->
+  <img alt="version : 0.1.0-alpha.0" src="https://img.shields.io/badge/version-0.1.0--alpha.0-1f6b45?style=flat-square">
+  <img alt="gzip : 3,1 Ko" src="https://img.shields.io/badge/gzip-3%2C1%20Ko-1f6b45?style=flat-square">
+  <img alt="JavaScript : 0" src="https://img.shields.io/badge/JavaScript-0-1f6b45?style=flat-square">
+  <img alt="licence : MIT" src="https://img.shields.io/badge/licence-MIT-1f6b45?style=flat-square">
+  <!-- /auto:badges -->
+  <p>
+    <a href="#démarrer">Démarrer</a> ·
+    <a href="#ce-que-tu-écris">Exemples</a> ·
+    <a href="#personnaliser">Personnaliser</a> ·
+    <a href="#pour-les-agents-ia">Agents IA</a>
+  </p>
+</div>
 
-Framework CSS minimal : HTML sémantique, CSS natif, rien de superflu.
-Un fichier, environ 3,1 Ko minifié et compressé (gzip), sans JavaScript ni compilation.
+Écris du HTML correct, Galet s'occupe du reste. Un seul fichier CSS habille les formulaires, tableaux, menus, dialogues et accordéons, en clair comme en sombre.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.png">
+  <img alt="Page de démonstration : formulaire de réservation, curseur de teinte et tableau, sans aucun style propre" src=".github/assets/demo-light.png">
+</picture>
+
+> [!NOTE]
+> Galet est en alpha. Il est testé dans Chrome, pas encore dans Firefox ni Safari.
+
+## Démarrer
 
 ```html
-<link rel="stylesheet" href="galet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css">
 ```
 
-Règle du projet : ne jamais ajouter de complexité pour un problème que le navigateur sait déjà résoudre.
+Ou copie [`galet.min.css`](galet.min.css) dans ton projet. Il n'y a rien à installer ni à compiler.
 
-## Règles pour les humains et les agents IA
+## Pourquoi si petit
 
-1. Écris du HTML sémantique. N'invente pas de classes : il n'en existe que trois.
-2. Mets `header`, `main` et `footer` directement dans `body` : ils sont centrés automatiquement.
-3. Personnalise par les variables, puis par ton propre CSS. Hors `@layer`, il est toujours prioritaire.
+<!-- auto:taille -->
+```text
+Galet            ███████ 3,1 Ko
+Pico sans classe ████████████████████████ 10,3 Ko
+```
+
+Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à 2,7 Ko. Pico couvre plus de cas.
+<!-- /auto:taille -->
+
+Le navigateur sait déjà ouvrir un dialogue, ancrer un menu et replier un accordéon. Galet ne réécrit rien de tout cela, il l'habille.
+
+## Ce que tu écris
+
+Un menu, sans JavaScript :
+
+```html
+<button popovertarget="actions">Options</button>
+<menu id="actions" popover>
+  <li><button>Modifier</button></li>
+  <li><button>Archiver</button></li>
+</menu>
+```
+
+Un champ en erreur, lisible par un lecteur d'écran :
+
+```html
+<label>E-mail
+  <input type="email" aria-invalid="true" aria-describedby="aide">
+  <small id="aide">Il manque la fin de l'adresse</small>
+</label>
+```
+
+<details>
+<summary><strong>Tous les éléments</strong></summary>
 
 | Besoin | HTML |
 |---|---|
+| Page centrée | `header`, `main` et `footer` directement dans `body` |
 | Colonnes adaptatives | `<div class="grid">` |
 | Tableau large | `<div class="scroll"><table>` |
 | Bouton secondaire | `<button class="outline">` |
-| Champ | `<label>Nom <input></label>` |
-| Erreur | `<input aria-invalid="true" aria-describedby="x"><small id="x">` |
 | Interrupteur | `<input type="checkbox" role="switch">` |
 | Champ et bouton collés | `<div role="group"><input><button>` |
-| Carte | `<article>`, avec `header` et `footer` facultatifs |
+| Carte | `<article>` |
 | Accordéon exclusif | `<details name="groupe"><summary>` |
 | Dialogue | `<dialog>`, ouvert avec `showModal()` |
-| Menu | `<button popovertarget="m">` et `<menu id="m" popover><li><button>` |
 | Chargement | `<button aria-busy="true">` |
 | Page active | `<a aria-current="page">` dans `nav` |
-| Thème forcé | `data-theme="dark"` ou `"light"`, sur `html` ou un bloc |
+| Thème forcé | `data-theme="dark"` ou `"light"`, sur la page ou un bloc |
 
-## Variables
+</details>
 
-`--hue` (0 à 360) recolore toute la page. Aussi : `--font`, `--mono`, `--space`, `--radius`, `--width`,
-`--bg`, `--surface`, `--text`, `--muted`, `--line`, `--control`, `--accent`, `--on-accent`, `--danger`, `--ok`.
+## Personnaliser
+
+Une variable suffit pour changer de couleur :
 
 ```css
-:root { --hue: 260; --radius: 0; }
+:root { --hue: 260; }
+```
+
+Tes règles gagnent toujours : Galet vit dans des `@layer`, donc ton CSS passe devant sans `!important`.
+
+<details>
+<summary><strong>Toutes les variables</strong></summary>
+
+<!-- auto:variables -->
+| Variable | Rôle | Valeur par défaut |
+|---|---|---|
+| `--hue` | Teinte de toute la page, de 0 à 360 | `155` |
+| `--font` | Police du texte | `system-ui, sans-serif` |
+| `--mono` | Police du code | `ui-monospace, "Cascadia Code", Menlo, monospace` |
+| `--space` | Unité d'espacement | `1rem` |
+| `--radius` | Arrondi | `.5rem` |
+| `--width` | Largeur maximale du contenu | `68rem` |
+| `--bg` | Fond | Claire et sombre |
+| `--surface` | Cartes et code | Claire et sombre |
+| `--text` | Texte | Claire et sombre |
+| `--muted` | Texte secondaire | Claire et sombre |
+| `--line` | Séparateurs | Claire et sombre |
+| `--control` | Bordure des champs | Claire et sombre |
+| `--accent` | Liens et actions | Claire et sombre |
+| `--on-accent` | Texte posé sur l'accent | Claire et sombre |
+| `--danger` | Erreur | Claire et sombre |
+| `--ok` | Validation | Claire et sombre |
+<!-- /auto:variables -->
+
+</details>
+
+## Pour les agents IA
+
+Colle ceci dans tes instructions de projet :
+
+```text
+Utilise Galet (galet.min.css). Écris du HTML sémantique et n'invente pas de classes :
+seules .grid, .outline et .scroll existent. Utilise dialog, popover et details natifs.
+Personnalise avec les variables CSS (--hue, --space, --radius), jamais avec des couleurs en dur.
+Tout CSS ajouté reste hors de @layer.
 ```
 
 ## Navigateurs
 
-`light-dark()` et OKLCH sont indispensables : les navigateurs qui ne les connaissent pas ne sont pas pris en charge.
-Sans positionnement par ancre, le menu s'ouvre au centre. Sans `::details-content`, l'accordéon s'ouvre sans animation.
+Il faut un navigateur qui connaît `light-dark()` et OKLCH. Sans positionnement par ancre, les menus s'ouvrent au centre. Sans `::details-content`, les accordéons s'ouvrent sans animation.
 
-## Minifier (facultatif)
+## Contribuer
 
-`npx esbuild galet.css --minify --outfile=galet.min.css`
+Une seule règle : **ne jamais ajouter de complexité pour un problème que le navigateur sait déjà résoudre.**
 
-Projet indépendant, sans lien avec l'équipe de Pico CSS, dont il s'inspire. Licence MIT.
+Modifie `galet.css`, puis pousse. La version minifiée, les mesures, les captures et la liste des variables se mettent à jour toutes seules. Au-delà de 5 Ko, la vérification échoue. Pour le faire en local : `npm ci && npm run build`.
+
+## Licence
+
+[MIT](LICENSE.md). Galet s'inspire de [Pico CSS](https://picocss.com), sans lien avec son équipe.

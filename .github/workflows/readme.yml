@@ -1,0 +1,32 @@
+name: Mettre à jour le README
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: readme-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Enregistrer les changements
+        if: github.event_name != 'pull_request'
+        run: |
+          git add README.md galet.min.css .github/assets
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mettre à jour le README et les fichiers générés"
+          git push
