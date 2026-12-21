@@ -18,6 +18,15 @@ write('galet.min.css', code);
 const gzip = gzipSync(code, { level: 9 }).length;
 const brotli = brotliCompressSync(code).length;
 if (gzip > BUDGET) throw new Error(`galet.min.css pèse ${gzip} octets, au-delà du budget de ${BUDGET}.`);
+// Les autres versions, générées par scripts/versions.mjs, ont le même budget
+const versions = [['Net', 'galet', 'Plat et sobre, la version par défaut', gzip]];
+for (const [nom, fichier, style] of [['Poli', 'galet-poli', 'Du relief et des ombres douces'], ['Rond', 'galet-rond', 'Grands titres, aplats et boutons en pilule']]) {
+  const { code } = await transform(read(`${fichier}.css`), { loader: 'css', minify: true });
+  write(`${fichier}.min.css`, code);
+  const poids = gzipSync(code, { level: 9 }).length;
+  if (poids > BUDGET) throw new Error(`${fichier}.min.css pèse ${poids} octets, au-delà du budget de ${BUDGET}.`);
+  versions.push([nom, fichier, style, poids]);
+}
 if (!css.includes(`Galet ${pkg.version.replace(/\.\d+$/, '')}`)) throw new Error('La version de galet.css ne correspond pas à package.json.');
 const ko = n => (n / 1000).toFixed(1).replace('.', ',') + ' Ko';
 
@@ -66,7 +75,9 @@ const bar = n => '█'.repeat(Math.max(1, Math.round((n / PICO) * 24)));
 const blocks = {
   badges: [badge('version', pkg.version, '1f6b45'), badge('gzip', ko(gzip), '1f6b45'), badge('JavaScript', '0', '1f6b45'), badge('licence', pkg.license, '1f6b45')].join('\n  '),
   taille: ['```text', `Galet            ${bar(gzip)} ${ko(gzip)}`, `Pico sans classe ${bar(PICO)} ${ko(PICO)}`, '```', '',
-    `Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à ${ko(brotli)}..`].join('\n'),
+    `Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à ${ko(brotli)}.`].join('\n'),
+  versions: ['| Version | Style | Fichier | Poids |', '|---|---|---|---|',
+    ...versions.map(([nom, fichier, style, poids]) => `| **${nom}** | ${style} | [\`${fichier}.min.css\`](${fichier}.min.css) | ${poids.toLocaleString('fr-FR').replace(/\s/g, ' ')} octets |`)].join('\n'),
   variables: ['| Variable | Rôle | Valeur par défaut |', '|---|---|---|',
     ...vars.map(([, name, value]) => `| \`${name}\` | ${notes[name]} | ${value.startsWith('light-dark') ? 'Claire et sombre' : value.startsWith('color-mix') ? 'Calculée depuis `--bg`' : `\`${value}\``} |`)].join('\n'),
 };
@@ -77,4 +88,4 @@ for (const [name, body] of Object.entries(blocks)) {
   readme = readme.replace(re, (_, open, close) => `${open}\n${name === 'badges' ? '  ' : ''}${body}\n${name === 'badges' ? '  ' : ''}${close}`);
 }
 write('README.md', readme);
-console.log(`Galet ${pkg.version} : ${gzip} octets gzip, ${brotli} octets Brotli`);
+console.log(`Galet ${pkg.version} : ${versions.map(v => `${v[0]} ${v[3]}`).join(', ')} octets gzip, ${brotli} octets Brotli`);

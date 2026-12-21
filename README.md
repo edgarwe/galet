@@ -6,7 +6,7 @@
   <br><br>
   <!-- auto:badges -->
   <img alt="version : 0.1.0-alpha.0" src="https://img.shields.io/badge/version-0.1.0--alpha.0-1f6b45?style=flat-square">
-  <img alt="gzip : 4,6 Ko" src="https://img.shields.io/badge/gzip-4%2C6%20Ko-1f6b45?style=flat-square">
+  <img alt="gzip : 4,9 Ko" src="https://img.shields.io/badge/gzip-4%2C9%20Ko-1f6b45?style=flat-square">
   <img alt="JavaScript : 0" src="https://img.shields.io/badge/JavaScript-0-1f6b45?style=flat-square">
   <img alt="licence : MIT" src="https://img.shields.io/badge/licence-MIT-1f6b45?style=flat-square">
   <!-- /auto:badges -->
@@ -36,15 +36,29 @@
 
 Ou copie [`galet.min.css`](galet.min.css) dans ton projet. Il n'y a rien à installer ni à compiler.
 
+## Trois versions
+
+Le même HTML, les mêmes fonctions, trois allures. Change de fichier, rien d'autre.
+
+<!-- auto:versions -->
+| Version | Style | Fichier | Poids |
+|---|---|---|---|
+| **Net** | Plat et sobre, la version par défaut | [`galet.min.css`](galet.min.css) | 4 914 octets |
+| **Poli** | Du relief et des ombres douces | [`galet-poli.min.css`](galet-poli.min.css) | 4 997 octets |
+| **Rond** | Grands titres, aplats et boutons en pilule | [`galet-rond.min.css`](galet-rond.min.css) | 4 958 octets |
+<!-- /auto:versions -->
+
+Essaie-les dans la [démo](https://edgarwe.github.io/galet/).
+
 ## Pourquoi si petit
 
 <!-- auto:taille -->
 ```text
-Galet            ███████████ 4,6 Ko
+Galet            ███████████ 4,9 Ko
 Pico sans classe ████████████████████████ 10,3 Ko
 ```
 
-Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à 4,0 Ko..
+Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à 4,4 Ko.
 <!-- /auto:taille -->
 
 Le navigateur sait déjà ouvrir un dialogue, ancrer un menu et replier un accordéon. Galet ne réécrit rien de tout cela, il l'habille.
@@ -82,6 +96,7 @@ Un champ en erreur, lisible par un lecteur d'écran :
 | Interrupteur | `<input type="checkbox" role="switch">` |
 | Champ et bouton collés | `<div role="group"><input><button>` |
 | Recherche | `<form role="search"><input type="search"><button>` |
+| Choix segmenté | `<div role="radiogroup"><label><input type="radio">` |
 | Infobulle | `data-tooltip="texte"`, avec `data-placement` |
 | Menu, cases à cocher comprises | `<button popovertarget="x">` et `<menu id="x" popover>` |
 | Navigation verticale | `<aside><nav>` |
@@ -90,7 +105,12 @@ Un champ en erreur, lisible par un lecteur d'écran :
 | Bloc centré | `<div class="container">` |
 | Carte | `<article>` |
 | Accordéon exclusif | `<details name="groupe"><summary>` |
-| Dialogue | `<dialog>`, ouvert avec `showModal()` |
+| Dialogue | `<dialog>`, ouvert avec `command="show-modal"` ou `showModal()` |
+| Tiroir | `<dialog data-placement="right">` ou `"left"` |
+| Notification | `<div popover role="status">` |
+| Message | `role="note"` pour informer, `role="alert"` pour une erreur |
+| Carrousel | `<div class="carousel">` |
+| Badge | `<span class="badge">` |
 | Chargement | `<button aria-busy="true">` |
 | Page active | `<a aria-current="page">` dans `nav` |
 | Thème forcé | `data-theme="dark"` ou `"light"`, sur la page ou un bloc |
@@ -156,13 +176,13 @@ Ce projet utilise Galet. Lis https://raw.githubusercontent.com/edgarwe/galet/mai
 
 ## Navigateurs
 
-Il faut un navigateur qui connaît `light-dark()` et les couleurs relatives : Chrome 123, Firefox 128, Safari 18 ou plus récent. Sans positionnement par ancre, les menus s'ouvrent au centre. Sans `::details-content`, les accordéons s'ouvrent sans animation.
+Il faut un navigateur qui connaît `light-dark()` et les couleurs relatives : Chrome 123, Firefox 128, Safari 18 ou plus récent. Sans positionnement par ancre, les menus s'ouvrent au centre. Sans `::details-content`, les accordéons s'ouvrent sans animation. La liste déroulante garde le menu du navigateur s'il ne sait pas le styler.
 
 ## Contribuer
 
 Une seule règle : **ne jamais ajouter de complexité pour un problème que le navigateur sait déjà résoudre.**
 
-Modifie `galet.css`, puis pousse. La version minifiée, les mesures, les captures et la liste des variables se mettent à jour toutes seules. Au-delà de 5 Ko, la vérification échoue. Pour le faire en local : `npm ci && npm run build`.
+Modifie `galet.css`, puis pousse. Poli et Rond en sont tirés : leurs différences sont dans `scripts/versions.mjs`. Les versions minifiées, les mesures, les captures et la liste des variables se mettent à jour toutes seules. Au-delà de 5 Ko, la vérification échoue. Elle échoue aussi si une version enfreint une règle de design de base : contraste, taille des textes et des cibles, espacement, longueur de ligne, arrondis imbriqués, débordement sur mobile (`scripts/design.mjs`). Pour le faire en local : `npm ci && npm run build`.
 
 ## Licence
 

@@ -7,10 +7,14 @@
   "style": "galet.css",
   "files": [
     "galet.css",
-    "galet.min.css"
+    "galet.min.css",
+    "galet-poli.css",
+    "galet-poli.min.css",
+    "galet-rond.css",
+    "galet-rond.min.css"
   ],
   "scripts": {
-    "build": "node scripts/readme.mjs && node scripts/docs.mjs"
+    "build": "node scripts/versions.mjs && node scripts/readme.mjs && node scripts/docs.mjs && node scripts/design.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

@@ -46,17 +46,23 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <nav id="sommaire" aria-label="Sommaire">
   <ul>
     <li><a href="#demarrer">Démarrer</a></li>
+    <li><a href="#versions">Choisir une version</a></li>
     <li><a href="#colonnes">Colonnes</a></li>
     <li><a href="#boutons">Boutons</a></li>
     <li><a href="#champs">Champs</a></li>
     <li><a href="#erreurs">Erreurs de saisie</a></li>
     <li><a href="#choix">Cases, options et interrupteurs</a></li>
+    <li><a href="#segments">Choix segmenté</a></li>
     <li><a href="#groupe">Champ et bouton collés</a></li>
     <li><a href="#mesures">Curseur et progression</a></li>
     <li><a href="#carte">Carte</a></li>
+    <li><a href="#badges">Badge</a></li>
+    <li><a href="#messages">Messages</a></li>
+    <li><a href="#carrousel">Carrousel</a></li>
     <li><a href="#navigation">Navigation</a></li>
     <li><a href="#menu">Menu</a></li>
     <li><a href="#dialogue">Dialogue</a></li>
+    <li><a href="#tiroir">Tiroir</a></li>
     <li><a href="#accordeon">Accordéon</a></li>
     <li><a href="#tableau">Tableau</a></li>
     <li><a href="#texte">Texte</a></li>
@@ -71,7 +77,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <div>
 <hgroup>
   <h1>Documentation de Galet</h1>
-  <p>Écris du HTML correct, Galet l'habille. Chaque exemple est affiché en vrai, suivi de son code. Version 0.1.0-alpha.0, 4,6 Ko compressé.</p>
+  <p>Écris du HTML correct, Galet l'habille. Chaque exemple est affiché en vrai, suivi de son code. Version 0.1.0-alpha.0, 4,9 Ko compressé.</p>
 </hgroup>
 
 <section id="demarrer">
@@ -96,6 +102,12 @@ pre:has(.phrase) { white-space: pre-wrap; }
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
 <p>L'adresse ci-dessus suit la dernière version, qui peut encore changer pendant l'alpha. Pour un site en production, copie <a href="https://github.com/edgarwe/galet/blob/main/galet.min.css">galet.min.css</a> dans ton projet.</p>
+</section>
+
+<section id="versions">
+<h2>Choisir une version</h2>
+<p>Galet existe en trois allures, avec le même HTML et les mêmes fonctions. <code>galet.min.css</code> est Net, plat et sobre. <code>galet-poli.min.css</code> ajoute du relief et des ombres douces. <code>galet-rond.min.css</code> passe aux grands titres, aux aplats et aux boutons en pilule.</p>
+<p>Charge un seul des trois fichiers. La <a href="../index.html">démo</a> permet de les comparer.</p>
 </section>
 
 <section id="colonnes">
@@ -145,7 +157,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
 
 <section id="champs">
 <h2>Champs</h2>
-<p>Mets le champ dans son <code>label</code>. Il prend toute la largeur, et le texte d'aide va dans un <code>small</code> juste après lui. Un <code>textarea</code> grandit avec son contenu dans les navigateurs qui le permettent.</p>
+<p>Mets le champ dans son <code>label</code>. Il prend toute la largeur, et le texte d'aide va dans un <code>small</code> juste après lui. La liste d'un <code>&lt;select&gt;</code> prend le style de Galet dans Chrome et Edge 135 ou plus récents, et garde celui du navigateur ailleurs. Un <code>textarea</code> grandit avec son contenu dans les navigateurs qui le permettent.</p>
 <div data-exemple>
 <form>
   <label>E-mail
@@ -223,6 +235,23 @@ pre:has(.phrase) { white-space: pre-wrap; }
 &lt;label&gt;&lt;input type="checkbox" role="switch" checked&gt; Me prévenir par SMS&lt;/label&gt;</code></pre></div>
 </section>
 
+<section id="segments">
+<h2>Choix segmenté</h2>
+<p>Pour deux à quatre choix courts, <code>role="radiogroup"</code> présente des boutons radio en une seule barre. Le clavier marche comme pour des boutons radio ordinaires.</p>
+<div data-exemple>
+<div role="radiogroup" aria-label="Moment du dépôt">
+  <label><input type="radio" name="moment" checked> Matin</label>
+  <label><input type="radio" name="moment"> Midi</label>
+  <label><input type="radio" name="moment"> Soir</label>
+</div>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;div role="radiogroup" aria-label="Moment du dépôt"&gt;
+  &lt;label&gt;&lt;input type="radio" name="moment" checked&gt; Matin&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="moment"&gt; Midi&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="moment"&gt; Soir&lt;/label&gt;
+&lt;/div&gt;</code></pre></div>
+</section>
+
 <section id="groupe">
 <h2>Champ et bouton collés</h2>
 <p><code>role="group"</code> colle ses enfants sur une ligne. Le champ occupe la place libre et le bouton garde sa taille. <code>role="search"</code> fait pareil, en arrondi, et <code>type="search"</code> ajoute la loupe.</p>
@@ -291,6 +320,51 @@ pre:has(.phrase) { white-space: pre-wrap; }
   &lt;p&gt;Révision complète, prête jeudi.&lt;/p&gt;
   &lt;footer&gt;&lt;button class="outline"&gt;Voir le détail&lt;/button&gt;&lt;/footer&gt;
 &lt;/article&gt;</code></pre></div>
+</section>
+
+<section id="badges">
+<h2>Badge</h2>
+<p><code>.badge</code> met en valeur un état court. Il se combine avec <code>.secondary</code> et <code>.contrast</code>.</p>
+<div data-exemple>
+<p>Randonneuse <span class="badge">Prêt</span></p>
+<p>Cargo <span class="badge secondary">En attente</span></p>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;p&gt;Randonneuse &lt;span class="badge"&gt;Prêt&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;Cargo &lt;span class="badge secondary"&gt;En attente&lt;/span&gt;&lt;/p&gt;</code></pre></div>
+</section>
+
+<section id="messages">
+<h2>Messages</h2>
+<p><code>role="note"</code> encadre une information et <code>role="alert"</code> une erreur, annoncée aussitôt par les lecteurs d'écran. Une notification est un <code>popover</code> avec <code>role="status"</code> : elle flotte en bas de l'écran et se ferme avec Échap ou un clic à côté.</p>
+<div data-exemple>
+<div role="note"><strong>Fermé le 24 décembre.</strong> Les vélos seront prêts le 23.</div>
+<div role="alert"><strong>Paiement refusé.</strong> Essaie une autre carte.</div>
+<button class="outline" popovertarget="enregistre">Enregistrer</button>
+<div id="enregistre" popover role="status">Prix enregistrés</div>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;div role="note"&gt;&lt;strong&gt;Fermé le 24 décembre.&lt;/strong&gt; Les vélos seront prêts le 23.&lt;/div&gt;
+&lt;div role="alert"&gt;&lt;strong&gt;Paiement refusé.&lt;/strong&gt; Essaie une autre carte.&lt;/div&gt;
+&lt;button class="outline" popovertarget="enregistre"&gt;Enregistrer&lt;/button&gt;
+&lt;div id="enregistre" popover role="status"&gt;Prix enregistrés&lt;/div&gt;</code></pre></div>
+</section>
+
+<section id="carrousel">
+<h2>Carrousel</h2>
+<p><code>.carousel</code> aligne ses enfants sur une ligne qui défile et s'arrête sur chacun. <code>tabindex</code>, <code>role</code> et <code>aria-label</code> permettent de le faire défiler au clavier.</p>
+<div data-exemple>
+<div class="carousel" role="region" aria-label="Vélos de prêt" tabindex="0">
+  <article><h3>Le citadin</h3><p>Trois vitesses et un panier.</p></article>
+  <article><h3>Le cargo</h3><p>Une caisse à l'avant.</p></article>
+  <article><h3>Le pliant</h3><p>Il monte dans le train.</p></article>
+  <article><h3>L'électrique</h3><p>Pour les côtes.</p></article>
+</div>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;div class="carousel" role="region" aria-label="Vélos de prêt" tabindex="0"&gt;
+  &lt;article&gt;&lt;h3&gt;Le citadin&lt;/h3&gt;&lt;p&gt;Trois vitesses et un panier.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h3&gt;Le cargo&lt;/h3&gt;&lt;p&gt;Une caisse à l'avant.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h3&gt;Le pliant&lt;/h3&gt;&lt;p&gt;Il monte dans le train.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h3&gt;L'électrique&lt;/h3&gt;&lt;p&gt;Pour les côtes.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;</code></pre></div>
 </section>
 
 <section id="navigation">
@@ -416,6 +490,31 @@ pre:has(.phrase) { white-space: pre-wrap; }
   &lt;/header&gt;
   &lt;p&gt;Du mardi au samedi, de 9 h à 18 h.&lt;/p&gt;
   &lt;footer&gt;&lt;button command="close" commandfor="horaires"&gt;Compris&lt;/button&gt;&lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></div>
+</section>
+
+<section id="tiroir">
+<h2>Tiroir</h2>
+<p>Avec <code>data-placement="right"</code> ou <code>"left"</code>, un dialogue devient un panneau collé au bord, pour un panier, des filtres ou un menu mobile. <code>closedby="any"</code> le ferme aussi d'un clic à côté, là où le navigateur le permet.</p>
+<div data-exemple>
+<button class="outline" command="show-modal" commandfor="panier">Voir le panier</button>
+<dialog id="panier" data-placement="right" closedby="any" aria-labelledby="titre-panier">
+  <header>
+    <span id="titre-panier">Panier</span>
+    <button class="close" aria-label="Fermer" command="close" commandfor="panier"></button>
+  </header>
+  <p>Une chambre à air, 12 CHF.</p>
+  <footer><button command="close" commandfor="panier">Continuer</button></footer>
+</dialog>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;button class="outline" command="show-modal" commandfor="panier"&gt;Voir le panier&lt;/button&gt;
+&lt;dialog id="panier" data-placement="right" closedby="any" aria-labelledby="titre-panier"&gt;
+  &lt;header&gt;
+    &lt;span id="titre-panier"&gt;Panier&lt;/span&gt;
+    &lt;button class="close" aria-label="Fermer" command="close" commandfor="panier"&gt;&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;p&gt;Une chambre à air, 12 CHF.&lt;/p&gt;
+  &lt;footer&gt;&lt;button command="close" commandfor="panier"&gt;Continuer&lt;/button&gt;&lt;/footer&gt;
 &lt;/dialog&gt;</code></pre></div>
 </section>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Galet, démo du framework CSS</title>
-<meta name="description" content="Page de démonstration de Galet, un framework CSS minimal, successeur de Pico CSS. Elle montre formulaires, tableau, menu, dialogue et accordéon stylés sans classes, avec un curseur de teinte et des sélecteurs qui changent les couleurs de toute la page. Aussi appelée kitchen sink ou page de style.">
+<meta name="description" content="Page de démonstration de Galet, un framework CSS minimal, successeur de Pico CSS. Elle montre formulaires, tableau, menu, dialogue et accordéon stylés sans classes, avec un choix entre trois versions, un curseur de teinte et des sélecteurs qui changent les couleurs de toute la page. Aussi appelée kitchen sink ou page de style.">
 <link rel="stylesheet" href="galet.css">
 </head>
 <body>
@@ -47,7 +47,12 @@
         <small role="status" id="etat"></small>
       </article>
       <div>
-        <h2>Choisis tes couleurs</h2>
+        <h2>Choisis ton style</h2>
+        <div role="radiogroup" aria-label="Version de Galet" id="version">
+          <label><input id="net" type="radio" name="version" value="galet" checked> Net</label>
+          <label><input id="poli" type="radio" name="version" value="galet-poli"> Poli</label>
+          <label><input id="rond" type="radio" name="version" value="galet-rond"> Rond</label>
+        </div>
         <label>Teinte : <output id="valeur-teinte">155</output>
           <input id="teinte" type="range" min="0" max="360" value="155">
         </label>
@@ -103,7 +108,7 @@
       </div>
       <div>
         <h3>Accordéon</h3>
-        <details name="faq" open><summary>Faut-il apprendre des classes ?</summary><p>Presque pas. Il y en a huit, toutes facultatives, comme <code>.grid</code> pour les colonnes ou <code>.outline</code> pour un bouton discret.</p></details>
+        <details name="faq" open><summary>Faut-il apprendre des classes ?</summary><p>Presque pas. Il y en a dix, toutes facultatives, comme <code>.grid</code> pour les colonnes ou <code>.outline</code> pour un bouton discret.</p></details>
         <details name="faq"><summary>Comment forcer le thème sombre ?</summary><p>Ajoute <code>data-theme="dark"</code> sur <code>&lt;html&gt;</code> ou sur n'importe quel bloc.</p></details>
         <details name="faq"><summary>Comment remplacer un style ?</summary><p>Écris ta règle normalement. Les couches CSS lui donnent toujours la priorité.</p></details>
       </div>
@@ -112,6 +117,35 @@
         <p>Ce bloc reste sombre, quel que soit le thème de la page. <a href="#texte">Un lien</a> garde un bon contraste.</p>
         <button>Continuer</button>
       </article>
+    </div>
+  </section>
+
+  <section id="ajouts">
+    <h2>Messages, tiroir et carrousel</h2>
+    <div class="grid">
+      <div>
+        <div role="note"><strong>Fermé le 24 décembre.</strong> Les vélos déposés avant seront prêts le 23.</div>
+        <div role="alert"><strong>Paiement refusé.</strong> <a href="#formulaire">Essaie une autre carte</a>.</div>
+      </div>
+      <div>
+        <p>Randonneuse <span class="badge">Prêt</span></p>
+        <p>Cargo <span class="badge secondary">En attente</span></p>
+        <p><button class="outline" command="show-modal" commandfor="panier">Voir le panier</button> <button class="outline" popovertarget="enregistre">Notifier</button></p>
+        <div id="enregistre" popover role="status">Prix enregistrés</div>
+        <dialog id="panier" data-placement="right" closedby="any" aria-labelledby="pt">
+          <header><span id="pt">Panier</span><button class="close" command="close" commandfor="panier" aria-label="Fermer"></button></header>
+          <p>Une chambre à air, 12 CHF.</p>
+          <footer><button command="close" commandfor="panier">Continuer</button></footer>
+        </dialog>
+      </div>
+    </div>
+    <h3>Les vélos de prêt</h3>
+    <div class="carousel" role="region" aria-label="Vélos de prêt" tabindex="0">
+      <article><h4>Le citadin</h4><p>Trois vitesses et un panier, pour les trajets courts.</p></article>
+      <article><h4>Le cargo</h4><p>Une caisse à l'avant, pour les courses ou deux enfants.</p></article>
+      <article><h4>Le pliant</h4><p>Il monte dans le train et se range sous un bureau.</p></article>
+      <article><h4>L'électrique</h4><p>Pour les côtes, même avec des sacoches pleines.</p></article>
+      <article><h4>La randonneuse</h4><p>Porte-bagages et garde-boue, pour partir le week-end.</p></article>
     </div>
   </section>
 
@@ -183,6 +217,7 @@
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', afficher);
   afficher();
+  $('version').addEventListener('change', e => { document.querySelector('link[rel="stylesheet"]').href = `${e.target.value}.css`; });
   $('fermer').addEventListener('click', () => $('dialogue').close());
   $('ouvrir').addEventListener('click', () => $('dialogue').showModal());
   $('resa').addEventListener('submit', e => { e.preventDefault(); $('etat').textContent = 'Démonstration : rien n\'a été envoyé.'; });

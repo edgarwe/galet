@@ -39,6 +39,15 @@ export const sections = [
 - If a framework forces a wrapper (\`<div id="root">\`), put \`class="container"\` on \`header\`, \`main\` and \`footer\`.`,
   },
   {
+    id: 'versions',
+    titre: 'Choisir une version',
+    texte: `
+      <p>Galet existe en trois allures, avec le même HTML et les mêmes fonctions. <code>galet.min.css</code> est Net, plat et sobre. <code>galet-poli.min.css</code> ajoute du relief et des ombres douces. <code>galet-rond.min.css</code> passe aux grands titres, aux aplats et aux boutons en pilule.</p>
+      <p>Charge un seul des trois fichiers. La <a href="../index.html">démo</a> permet de les comparer.</p>`,
+    agent: `
+- Three looks, same HTML: \`galet.min.css\` (Net, flat, default), \`galet-poli.min.css\` (soft shadows), \`galet-rond.min.css\` (large titles, pill buttons). Load only one.`,
+  },
+  {
     id: 'colonnes',
     titre: 'Colonnes',
     texte: `<p><code>.grid</code> répartit ses enfants en colonnes égales. Une colonne passe à la ligne quand elle ferait moins de 16&nbsp;rem, donc aucun point de rupture n'est à prévoir.</p>`,
@@ -76,7 +85,7 @@ export const sections = [
     id: 'champs',
     titre: 'Champs',
     texte: `
-      <p>Mets le champ dans son <code>label</code>. Il prend toute la largeur, et le texte d'aide va dans un <code>small</code> juste après lui. Un <code>textarea</code> grandit avec son contenu dans les navigateurs qui le permettent.</p>`,
+      <p>Mets le champ dans son <code>label</code>. Il prend toute la largeur, et le texte d'aide va dans un <code>small</code> juste après lui. La liste d'un <code>&lt;select&gt;</code> prend le style de Galet dans Chrome et Edge 135 ou plus récents, et garde celui du navigateur ailleurs. Un <code>textarea</code> grandit avec son contenu dans les navigateurs qui le permettent.</p>`,
     code: `<form>
   <label>E-mail
     <input type="email" autocomplete="email" aria-describedby="aide-mail" required>
@@ -127,6 +136,19 @@ export const sections = [
 - Choices: \`<fieldset><legend>Slot</legend><label><input type="radio" name="s"> Morning</label>…</fieldset>\`, input before text. Switch: \`<input type="checkbox" role="switch">\`.`,
   },
   {
+    id: 'segments',
+    titre: 'Choix segmenté',
+    texte: `
+      <p>Pour deux à quatre choix courts, <code>role="radiogroup"</code> présente des boutons radio en une seule barre. Le clavier marche comme pour des boutons radio ordinaires.</p>`,
+    code: `<div role="radiogroup" aria-label="Moment du dépôt">
+  <label><input type="radio" name="moment" checked> Matin</label>
+  <label><input type="radio" name="moment"> Midi</label>
+  <label><input type="radio" name="moment"> Soir</label>
+</div>`,
+    agent: `
+- Segmented control, 2 to 4 short choices: \`<div role="radiogroup" aria-label="…"><label><input type="radio" name="m" checked> Day</label>…</div>\`. For a plain radio list use \`fieldset\`, without this role. Not for tabs that show panels.`,
+  },
+  {
     id: 'groupe',
     titre: 'Champ et bouton collés',
     texte: `<p><code>role="group"</code> colle ses enfants sur une ligne. Le champ occupe la place libre et le bouton garde sa taille. <code>role="search"</code> fait pareil, en arrondi, et <code>type="search"</code> ajoute la loupe.</p>
@@ -171,6 +193,43 @@ export const sections = [
 </article>`,
     agent: `
 - Card: \`<article>\` with optional \`<header>\` and \`<footer>\`. Every \`article\` is a card: use \`section\` for plain long text. Do not nest cards (same background).`,
+  },
+  {
+    id: 'badges',
+    titre: 'Badge',
+    texte: `
+      <p><code>.badge</code> met en valeur un état court. Il se combine avec <code>.secondary</code> et <code>.contrast</code>.</p>`,
+    code: `<p>Randonneuse <span class="badge">Prêt</span></p>
+<p>Cargo <span class="badge secondary">En attente</span></p>`,
+    agent: `
+- Badge: \`<span class="badge">Ready</span>\`, optional \`.secondary\` or \`.contrast\`. Short status only, not clickable.`,
+  },
+  {
+    id: 'messages',
+    titre: 'Messages',
+    texte: `
+      <p><code>role="note"</code> encadre une information et <code>role="alert"</code> une erreur, annoncée aussitôt par les lecteurs d'écran. Une notification est un <code>popover</code> avec <code>role="status"</code> : elle flotte en bas de l'écran et se ferme avec Échap ou un clic à côté.</p>`,
+    code: `<div role="note"><strong>Fermé le 24 décembre.</strong> Les vélos seront prêts le 23.</div>
+<div role="alert"><strong>Paiement refusé.</strong> Essaie une autre carte.</div>
+<button class="outline" popovertarget="enregistre">Enregistrer</button>
+<div id="enregistre" popover role="status">Prix enregistrés</div>`,
+    agent: `
+- Message box: \`<div role="note">\` (info) or \`<div role="alert">\` (error, announced at once). An empty one stays invisible: fill it from JS.
+- Toast: \`<div id="t" popover role="status">Saved</div>\`, opened by \`popovertarget="t"\` or \`showPopover()\`. It does not close by itself: call \`hidePopover()\` after a few seconds.`,
+  },
+  {
+    id: 'carrousel',
+    titre: 'Carrousel',
+    texte: `
+      <p><code>.carousel</code> aligne ses enfants sur une ligne qui défile et s'arrête sur chacun. <code>tabindex</code>, <code>role</code> et <code>aria-label</code> permettent de le faire défiler au clavier.</p>`,
+    code: `<div class="carousel" role="region" aria-label="Vélos de prêt" tabindex="0">
+  <article><h3>Le citadin</h3><p>Trois vitesses et un panier.</p></article>
+  <article><h3>Le cargo</h3><p>Une caisse à l'avant.</p></article>
+  <article><h3>Le pliant</h3><p>Il monte dans le train.</p></article>
+  <article><h3>L'électrique</h3><p>Pour les côtes.</p></article>
+</div>`,
+    agent: `
+- Carousel: \`<div class="carousel" role="region" aria-label="…" tabindex="0"><article>…</article>…</div>\`, scrolls sideways with snapping, no JS, no arrows.`,
   },
   {
     id: 'navigation',
@@ -251,6 +310,23 @@ export const sections = [
     agent: `
 - Dialog: \`<button command="show-modal" commandfor="d">…</button><dialog id="d" aria-labelledby="t"><header><span id="t">Title</span><button class="close" aria-label="Close" command="close" commandfor="d"></button></header><p>…</p><footer>buttons</footer></dialog>\`. The \`.close\` button stays empty and needs \`aria-label\`.
 - \`command\` needs Chrome 135, Firefox 144, Safari 26.2; before that, call \`showModal()\`. Never write the \`open\` attribute by hand. Buttons in \`<form method="dialog">\` close it, choice in \`returnValue\`; \`formmethod="dialog"\` closes without sending and is already outlined. \`autofocus\` on the safe choice.`,
+  },
+  {
+    id: 'tiroir',
+    titre: 'Tiroir',
+    texte: `
+      <p>Avec <code>data-placement="right"</code> ou <code>"left"</code>, un dialogue devient un panneau collé au bord, pour un panier, des filtres ou un menu mobile. <code>closedby="any"</code> le ferme aussi d'un clic à côté, là où le navigateur le permet.</p>`,
+    code: `<button class="outline" command="show-modal" commandfor="panier">Voir le panier</button>
+<dialog id="panier" data-placement="right" closedby="any" aria-labelledby="titre-panier">
+  <header>
+    <span id="titre-panier">Panier</span>
+    <button class="close" aria-label="Fermer" command="close" commandfor="panier"></button>
+  </header>
+  <p>Une chambre à air, 12 CHF.</p>
+  <footer><button command="close" commandfor="panier">Continuer</button></footer>
+</dialog>`,
+    agent: `
+- Drawer: same as a dialog plus \`data-placement="right"\` or \`"left"\`, for a cart, filters or mobile menu. \`closedby="any"\` also closes it on an outside click.`,
   },
   {
     id: 'accordeon',
@@ -392,7 +468,7 @@ export const sections = [
       <p>Il faut <code>light-dark()</code> et les couleurs relatives, donc au moins Chrome 123, Edge 123, Firefox 128 ou Safari 18. Sans positionnement par ancre, les menus s'ouvrent au centre de l'écran. Sans <code>::details-content</code>, les accordéons s'ouvrent sans animation.</p>
       <p>Galet {{version}} est une alpha, testée dans Chrome et pas encore dans Firefox ni Safari.</p>`,
     agent: `
-- Browsers: Chrome 123, Firefox 128, Safari 18. Without anchor positioning menus are centered, without \`::details-content\` accordions are not animated: no polyfill. \`prefers-reduced-motion\` is handled.`,
+- Browsers: Chrome 123, Firefox 128, Safari 18. Without anchor positioning menus are centered, without \`::details-content\` accordions are not animated, without \`base-select\` a \`select\` keeps its native list: no polyfill. Same-site page changes fade (\`@view-transition\`). \`prefers-reduced-motion\` is handled.`,
   },
   {
     id: 'agents',

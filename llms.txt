@@ -1,12 +1,13 @@
 # Galet
 
-> CSS framework without JavaScript: it styles semantic HTML and native browser components. Version 0.1.0-alpha.0, 4.6 kB gzip. This file is the complete reference. Write UI text in the project's language.
+> CSS framework without JavaScript: it styles semantic HTML and native browser components. Version 0.1.0-alpha.0, 4.9 kB gzip. This file is the complete reference. Write UI text in the project's language.
 
-- Write the right HTML element first: it is styled without classes. The only classes are `.secondary` `.contrast` `.striped` `.outline` `.close` `.grid` `.scroll` `.container`. Never invent any, nor use Pico, Bootstrap or Tailwind ones.
+- Write the right HTML element first: it is styled without classes. The only classes are `.secondary` `.contrast` `.striped` `.outline` `.close` `.grid` `.scroll` `.container` `.badge` `.carousel`. Never invent any, nor use Pico, Bootstrap or Tailwind ones.
 - State goes in attributes (`aria-invalid`, `aria-busy`, `aria-current`, `disabled`), not classes. No JS for what the browser does.
 - Setup: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css">` plus the viewport meta. `@main` changes with each release: in production, copy the file into the project.
 - Page: `<body><header>…</header><main><section>…</section></main><footer>…</footer></body>`. `header`, `main`, `footer` directly in `body` get max width and margins; `section`s are already spaced.
 - If a framework forces a wrapper (`<div id="root">`), put `class="container"` on `header`, `main` and `footer`.
+- Three looks, same HTML: `galet.min.css` (Net, flat, default), `galet-poli.min.css` (soft shadows), `galet-rond.min.css` (large titles, pill buttons). Load only one.
 - Columns: `<div class="grid">`, equal, 16rem min, wraps by itself, no media query. Unequal columns: write your own `grid-template-columns`. `.container`: centered at `--width`.
 - Buttons: solid by default. One solid per group, `.outline` for the others. `.secondary` = neutral, `.contrast` = strongest; both combine with `.outline` and work on `<a>`. `type="reset"` is already outlined. `<input type="submit">` and `type="button"` look the same as `<button>`.
 - Link as button: `<a role="button" href>`, only if the look is needed (announced as a button). Disabled link: `aria-disabled="true"` and remove `href`.
@@ -15,14 +16,20 @@
 - Disable a group: `<fieldset disabled>`.
 - Errors: native validation (`required`, `type`, `pattern`) is already styled. Server error: `aria-invalid="true"` on the field, message in the `small` after it; remove the attribute once fixed. `aria-invalid="false"` = validated, green: never set it by default.
 - Choices: `<fieldset><legend>Slot</legend><label><input type="radio" name="s"> Morning</label>…</fieldset>`, input before text. Switch: `<input type="checkbox" role="switch">`.
+- Segmented control, 2 to 4 short choices: `<div role="radiogroup" aria-label="…"><label><input type="radio" name="m" checked> Day</label>…</div>`. For a plain radio list use `fieldset`, without this role. Not for tabs that show panels.
 - Joined row: `<div role="group" aria-label="…"><input aria-label="…"><button>…</button></div>`, no `label` inside. `<form role="search">`: same, rounded, input and button directly inside. Active button: `aria-current="true"`. Any element with these two roles becomes a row.
 - `<progress value max>` for a task (no `value` = animated, unknown duration), `<meter>` for a measure (keeps browser colors), `<input type="range">`. All full width.
 - Card: `<article>` with optional `<header>` and `<footer>`. Every `article` is a card: use `section` for plain long text. Do not nest cards (same background).
+- Badge: `<span class="badge">Ready</span>`, optional `.secondary` or `.contrast`. Short status only, not clickable.
+- Message box: `<div role="note">` (info) or `<div role="alert">` (error, announced at once). An empty one stays invisible: fill it from JS.
+- Toast: `<div id="t" popover role="status">Saved</div>`, opened by `popovertarget="t"` or `showPopover()`. It does not close by itself: call `hidePopover()` after a few seconds.
+- Carousel: `<div class="carousel" role="region" aria-label="…" tabindex="0"><article>…</article>…</div>`, scrolls sideways with snapping, no JS, no arrows.
 - Nav: `<nav aria-label="…"><strong>Brand</strong><ul><li><a href aria-current="page">…</a></li></ul></nav>`. Active page: `aria-current`, never a class. Vertical: put `nav` in `<aside>`. Links wrap: no hamburger; if too many, use a menu.
 - Breadcrumb: `<nav aria-label="breadcrumb"><ol>`, this exact word, never translated.
 - Menu: `<button popovertarget="m">…</button><menu id="m" popover><li><button popovertarget="m" popovertargetaction="hide">Edit</button></li><li><a href>…</a></li></menu>`. `menu` right after its button (adds the arrow). Without `popovertargetaction="hide"` an item does not close it. Choices: `<li><label><input type="checkbox"> …</label></li>`. Active item: `aria-current="true"`. No JS, no positioning library, no `role="menu"`. `popover` also works on a `div`.
 - Dialog: `<button command="show-modal" commandfor="d">…</button><dialog id="d" aria-labelledby="t"><header><span id="t">Title</span><button class="close" aria-label="Close" command="close" commandfor="d"></button></header><p>…</p><footer>buttons</footer></dialog>`. The `.close` button stays empty and needs `aria-label`.
 - `command` needs Chrome 135, Firefox 144, Safari 26.2; before that, call `showModal()`. Never write the `open` attribute by hand. Buttons in `<form method="dialog">` close it, choice in `returnValue`; `formmethod="dialog"` closes without sending and is already outlined. `autofocus` on the safe choice.
+- Drawer: same as a dialog plus `data-placement="right"` or `"left"`, for a cart, filters or mobile menu. `closedby="any"` also closes it on an outside click.
 - Accordion: adjacent `<details name="g"><summary>…</summary>…</details>`; same `name` = one open at a time. Already animated. Button look: `<summary role="button" class="outline">`.
 - Table: `<div class="scroll" role="region" aria-label="…" tabindex="0"><table class="striped">`, with `caption`, `thead`, `tbody`, `tfoot` (total, bold), `scope`. `.scroll` makes it scroll on mobile; `.striped` is optional.
 - Text: headings, lists, `dl`, `blockquote` (source in `<footer><cite>`), `figure`, `pre`, `code`, `kbd`, `mark`, `ins`, `del`, `abbr` need nothing. Title + subtitle: `<hgroup><h1>…</h1><p>…</p></hgroup>`. Media never overflows.
@@ -34,7 +41,7 @@
 - `--accent` (links, actions) is `--color` adjusted for legibility. For an exact tone set `--accent` and `--on-accent` (text on it), contrast 4.5:1 in both themes.
 - `--hue` and `--color` only work on `:root`. On a block, set `--accent` and `--on-accent`; `--space` and `--radius` also work locally.
 - Your CSS: only if HTML and variables are not enough, outside `@layer` (it always wins, no `!important`), with variables instead of hard-coded colors. Remove any reset or normalize: it overrides Galet.
-- Browsers: Chrome 123, Firefox 128, Safari 18. Without anchor positioning menus are centered, without `::details-content` accordions are not animated: no polyfill. `prefers-reduced-motion` is handled.
+- Browsers: Chrome 123, Firefox 128, Safari 18. Without anchor positioning menus are centered, without `::details-content` accordions are not animated, without `base-select` a `select` keeps its native list: no polyfill. Same-site page changes fade (`@view-transition`). `prefers-reduced-motion` is handled.
 - Before finishing: every field has a `label` or `aria-label`; every id reference exists and is unique; check light, dark and 360px.
 
 ## Optional
