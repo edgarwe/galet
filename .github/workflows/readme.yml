@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: readme-${{ github.ref }}
   cancel-in-progress: true
@@ -32,3 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Mettre à jour le README, les docs et les fichiers générés"
           git push
+          # GitHub Pages ignore les commits faits avec GITHUB_TOKEN : demander la publication
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
