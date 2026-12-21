@@ -7,6 +7,7 @@ const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 const versions = readdirSync(root).filter(f => /^galet(-\w+)?\.css$/.test(f));
 const teintes = [155, 20, 95, 260, 320]; // vert, rouge, jaune, bleu, rose
+const couleurs = ['#ffff00', '#000000', '#ffffff', '#ff0000', '#808080']; // --color extrêmes : Galet doit les rendre lisibles
 const pages = ['index.html', 'docs/index.html'];
 
 const controler = () => {
@@ -41,12 +42,16 @@ const controler = () => {
     const s = getComputedStyle(e);
     const champ = e.matches('input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea');
     // Texte : 4,5:1, ou 3:1 en grand. Jamais sous 13px.
-    if (champ || [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) {
+    if (champ || !e.matches('progress, meter') && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) {
       const px = parseFloat(s.fontSize);
       const seuil = px >= 24 || (px >= 18.66 && s.fontWeight >= 700) ? 3 : 4.5;
       const pire = Math.min(...fonds(e).map(p => rapport(peindre(p), peindre([...p, s.color]))));
       if (pire < seuil) ecarts.push(`contraste du texte ${pire.toFixed(2)} sous ${seuil} : ${nom(e)}`);
       if (px < 13 && !e.closest('sub, sup')) ecarts.push(`texte de ${px}px : ${nom(e)}`);
+    }
+    if (e.placeholder) {
+      const pire = Math.min(...fonds(e).map(p => rapport(peindre(p), peindre([...p, getComputedStyle(e, '::placeholder').color]))));
+      if (pire < 4.5) ecarts.push(`contraste du texte d'exemple ${pire.toFixed(2)} sous 4.5 : ${nom(e)}`);
     }
     // Bord des champs : 3:1 avec ce qui l'entoure
     if (champ) {
@@ -93,6 +98,25 @@ const controler = () => {
   return ecarts;
 };
 
+// Dialogues centrés dans l'écran, et bouton de l'interrupteur dans son rail, dans les deux sens de lecture
+const controlerSens = sens => {
+  document.documentElement.dir = sens;
+  const ecarts = [];
+  for (const d of document.querySelectorAll('dialog:not([data-placement])')) {
+    d.close();
+    d.showModal();
+    const r = d.getBoundingClientRect();
+    if (Math.abs(r.top + r.bottom - innerHeight) > 2) ecarts.push(`dialogue décentré : ${d.id}`);
+    d.close();
+  }
+  for (const e of document.querySelectorAll('[role="switch"]:checked')) {
+    const rail = e.clientWidth, s = getComputedStyle(e, '::before');
+    const debut = parseFloat(s.marginInlineStart) + (s.translate === 'none' ? 0 : parseFloat(s.translate) * (sens === 'rtl' ? -1 : 1));
+    if (debut < 0 || debut + parseFloat(s.width) > rail + 1) ecarts.push(`interrupteur sorti de son rail : ${e.id}`);
+  }
+  return ecarts;
+};
+
 const navigateur = await chromium.launch({ channel: 'chrome', executablePath: process.env.CHROME });
 const resultats = await Promise.all(versions.flatMap(version => ['light', 'dark'].map(async theme => {
   const trouves = new Map();
@@ -123,6 +147,15 @@ const resultats = await Promise.all(versions.flatMap(version => ['light', 'dark'
         }
       }
     }
+    // Couleurs extrêmes, puis écriture de droite à gauche avec les dialogues en place
+    await page.setViewportSize({ width: 1200, height: 900 });
+    for (const couleur of couleurs) {
+      await page.evaluate(c => document.documentElement.style.setProperty('--color', c), couleur);
+      for (const ecart of await page.evaluate(controler)) trouves.set(`${version}, ${theme}, ${p}, ${couleur} : ${ecart}`, `${version}, ${theme}, ${p}, --color ${couleur} : ${ecart}`);
+    }
+    for (const sens of ['ltr', 'rtl']) {
+      for (const ecart of await page.evaluate(controlerSens, sens)) trouves.set(`${version}, ${p}, ${sens} : ${ecart}`, `${version}, ${p}, ${sens} : ${ecart}`);
+    }
   }
   await contexte.close();
   return [...trouves.values()];
@@ -130,4 +163,4 @@ const resultats = await Promise.all(versions.flatMap(version => ['light', 'dark'
 await navigateur.close();
 const ecarts = resultats.flat();
 if (ecarts.length) throw new Error(`${ecarts.length} écarts aux règles de design :\n- ${ecarts.join('\n- ')}`);
-console.log(`Design : ${versions.length} versions conformes, en clair et en sombre, à 360 et 1200px, sur ${teintes.length} teintes`);
+console.log(`Design : ${versions.length} versions conformes, en clair et en sombre, à 360 et 1200px, sur ${teintes.length} teintes et ${couleurs.length} couleurs extrêmes`);

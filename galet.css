@@ -20,7 +20,7 @@
 
     --surface: color-mix(in oklab, var(--bg), var(--accent) 6%);
     --line: color-mix(in oklab, var(--bg), var(--text) 18%);
-    --control: color-mix(in oklab, var(--bg), var(--text) 54%);
+    --control: color-mix(in oklab, var(--bg), var(--text) 56%);
     --muted: color-mix(in oklab, var(--bg), var(--text) 72%);
     /* La couleur choisie, assombrie ou éclaircie seulement si elle serait illisible. */
     --accent: light-dark(oklch(from var(--color) min(l, .48) c h), oklch(from var(--color) max(l, .78) c h));
@@ -37,10 +37,10 @@
 
   :where(html) {
     font: 100%/1.55 var(--font);
-    accent-color: var(--accent);
-    background: var(--bg);
     -webkit-text-size-adjust: 100%;
     interpolate-size: allow-keywords;
+    accent-color: var(--accent);
+    background: var(--bg);
     color: var(--text);
   }
 
@@ -73,7 +73,7 @@
   :where(hgroup) { margin-block-end: calc(2 * var(--space)); }
   :where(hgroup p) { font-size: 1.15rem; color: var(--muted); }
 
-  :where(a) { text-underline-offset: .2em; color: var(--accent); }
+  :where(a) { color: var(--accent); text-underline-offset: .2em; }
   :where(a:hover) { text-decoration-thickness: .125em; }
   :where(a.secondary) { color: var(--muted); }
   :where(a.contrast) { color: var(--text); }
@@ -84,7 +84,6 @@
   :where(small, figcaption, caption) { font-size: .875rem; color: var(--muted); }
   :where(ins) { color: var(--ok); text-decoration-thickness: 1px; }
   :where(del) { color: var(--danger); }
-  :where(abbr[title]) { text-decoration: underline dotted; cursor: help; }
   :where(sub, sup) { line-height: 0; }
   :where(address) { margin-block-end: var(--space); font-style: normal; }
   :where(li > :is(ul, ol)) { margin-block-end: 0; }
@@ -138,7 +137,7 @@
     font-weight: 400;
   }
   :where(textarea) { field-sizing: content; min-height: 6lh; resize: vertical; }
-  :where(::placeholder) { color: var(--muted); opacity: 1; }
+  ::placeholder { color: var(--muted); opacity: 1; }
   :where(input[type="search"]) { padding-inline-start: 2.5rem; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23808080' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat left .85rem center / 1rem; }
   :where(input[type="search"]:dir(rtl)) { background-position-x: right .85rem; }
   :where(input[type="range"], progress, meter) { display: block; width: 100%; margin-block: .5rem; }
@@ -153,16 +152,16 @@
   :where(input[type="color"]) { padding: .25rem; cursor: pointer; height: 2.75rem; }
   :where(input[type="file"]) { max-width: 100%; margin-block: .3rem; display: block; font-weight: 400; }
 
-  :where(input[type="checkbox"], input[type="radio"]) { margin: 0 .5em 0 0; width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+  :where(input[type="checkbox"], input[type="radio"]) { margin: 0; height: 1.15em; width: 1.15em; margin-inline-end: .5em; vertical-align: -.2em; }
   :where(label:has(> [type="checkbox"], > [type="radio"])) { margin-block-end: .5rem; font-weight: 400; }
 
   :where(input[role="switch"]) {
     appearance: none;
     width: 2.4em;
     height: 1.4em;
+    vertical-align: -.3em;
     border: 1px solid var(--control);
     border-radius: 1em;
-    vertical-align: -.3em;
     cursor: pointer;
     transition: background .15s;
   }
@@ -171,13 +170,13 @@
     height: 100%;
     border: .2em solid transparent;
     background: var(--control) padding-box;
+    display: block;
     border-radius: 50%;
     aspect-ratio: 1;
-    display: block;
-    transition: translate .15s;
+    transition: margin .15s;
   }
   :where(input[role="switch"]:checked) { border-color: var(--accent); background: var(--accent); }
-  :where(input[role="switch"]:checked)::before { background-color: var(--on-accent); translate: 1em; }
+  :where(input[role="switch"]:checked)::before { background-color: var(--on-accent); margin-inline-start: 1em; }
 
   :where([aria-invalid="true"]), :where(input, select, textarea):where(:user-invalid) { border-color: var(--danger); outline-color: var(--danger); }
   :where([aria-invalid="true"] + small) { color: var(--danger); }
@@ -247,9 +246,12 @@
     :where(option:is(:hover, :focus)) { background: var(--surface); }
   }
 
+  /* Contraste élevé : garder les couleurs qui portent l'état */
+  :where([role="switch"], [role="radiogroup"], progress) { forced-color-adjust: none; }
+
   /* Choix segmenté : <div role="radiogroup"> + <label><input type="radio"> … */
   :where([role="radiogroup"]) { width: fit-content; padding: .35rem; display: flex; margin-block-end: var(--space); border-radius: var(--radius); background: color-mix(in oklab, transparent, var(--text) 9%); }
-  :where([role="radiogroup"] label) { padding: .6rem .75rem; margin: 0; border-radius: calc(var(--radius) * .75); position: relative; }
+  :where([role="radiogroup"] label) { padding: .625rem .75rem; margin: 0; border-radius: calc(var(--radius) * .75); position: relative; }
   :where([role="radiogroup"] label:has(:checked)) { background: var(--bg); color: var(--accent); }
   :where([role="radiogroup"] input) { appearance: none; width: auto; position: absolute; height: auto; margin: 0; border-radius: inherit; inset: 0; cursor: pointer; }
 }
@@ -258,7 +260,7 @@
   :where(nav) { flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; display: flex; }
   :where(nav :is(ul, ol)) { flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; padding: 0; list-style: none; margin: 0; display: flex; }
   :where(nav a:not([role="button"])) { display: inline-block; text-decoration: none; color: inherit; padding-block: .5rem; }
-  :where(nav a:not([role="button"]):hover, nav [aria-current]) { text-decoration: underline; color: var(--accent); }
+  :where(nav a:not([role="button"]):hover, nav [aria-current]) { color: var(--accent); text-decoration: underline; }
   :where(nav[aria-label="breadcrumb"] li + li)::before { content: "/" / ""; margin-inline-end: 1.25rem; color: var(--muted); }
 
   :where(aside nav, aside nav :is(ul, ol)) { flex-direction: column; align-items: stretch; }
@@ -267,8 +269,8 @@
   :where(article) { padding: calc(1.25 * var(--space)); border-radius: var(--radius); background: var(--surface); }
   :where(article > header, dialog > header) { margin-block-end: var(--space); font-weight: 600; }
   :where(article > footer, dialog > footer) { margin-block-start: var(--space); }
-  :where(dialog > header) { display: flex; align-items: center; justify-content: space-between; gap: var(--space); }
-  :where(dialog > footer) { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: end; }
+  :where(dialog > header) { align-items: center; justify-content: space-between; gap: var(--space); display: flex; }
+  :where(dialog > footer) { flex-wrap: wrap; gap: .5rem; justify-content: end; display: flex; }
   :where(html:has(dialog:modal)) { overflow: hidden; scrollbar-gutter: stable; }
   :where(button.close) { width: 2.75rem; margin-block: -.5rem; padding: 0; min-height: 2.75rem; border-color: transparent; background: none; color: inherit; font-size: 1.5rem; }
   :where(button.close)::before { content: "×" / ""; }
@@ -277,19 +279,17 @@
   :where(details) { border-block-end: 1px solid var(--line); }
   :where(details + details) { margin-block-start: calc(-1 * var(--space)); }
   :where(summary) { font-weight: 550; padding-block: .75rem; cursor: pointer; }
-  :where(summary:hover) { color: var(--accent); }
+  :where(summary:not([role="button"]):hover) { color: var(--accent); }
   :where(summary)::marker { color: var(--muted); }
   :where(summary[role="button"]) { display: flex; justify-content: space-between; margin-block: 0 var(--space); padding: .5rem 1.1rem; }
-  :where(summary[role="button"]:hover) { color: var(--ink, var(--on-accent)); }
-  :where(summary[role="button"].outline:hover) { color: var(--fill, var(--accent)); }
   :where(details:has(> summary[role="button"])) { border: 0; }
   :where(summary[role="button"], button:has(+ menu[popover]))::after {
     content: "" / "";
     margin: -.2em .1em 0 .25em;
     border: solid;
     border-width: 0 2px 2px 0;
-    width: .45em;
     height: .45em;
+    width: .45em;
     rotate: 45deg;
   }
   :where(details:not([open]) > summary[role="button"])::after { rotate: -45deg; }
@@ -306,6 +306,7 @@
     color: var(--text);
     max-width: min(32rem, 100vw - 2 * var(--space));
     opacity: 0;
+    margin: auto;
   }
   :where(dialog)::backdrop { background: rgb(0 0 0 / .5); }
   :where(dialog[open], [popover]:popover-open) { opacity: 1; }
@@ -330,15 +331,15 @@
   :where(menu[popover] > li > :is(:hover, [aria-current])) { background: var(--surface); }
   :where(menu[popover]:has(label)) { max-height: 18rem; }
   @supports (position-area: bottom) {
-    :where(menu[popover]) { inset: auto; margin: .35rem 0; position-area: bottom span-right; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+    :where(menu[popover]) { inset: auto; margin: .35rem 0; position-area: block-end span-inline-end; position-try: flip-block, flip-inline, flip-block flip-inline; }
   }
 
   :where([aria-busy="true"]:not(html, input, select, textarea))::before {
     display: inline-block;
     content: "" / "";
-    width: 1em;
-    vertical-align: -.15em;
     height: 1em;
+    vertical-align: -.15em;
+    width: 1em;
     border: .15em solid;
     border-inline-end-color: transparent;
     animation: spin .8s linear infinite;
@@ -350,10 +351,9 @@
 
   /* Infobulle : data-tooltip="…", et data-placement="bottom", "left" ou "right" */
   :where([data-tooltip]) { position: relative; }
-  :where([data-tooltip]:not(a, button, input, [role="button"])) { text-decoration: underline dotted; cursor: help; }
+  :where(abbr[title], [data-tooltip]:not(a, button, input, [role="button"])) { text-decoration: underline dotted; cursor: help; }
   :where([data-tooltip]):where(:hover, :focus-visible)::after {
     content: attr(data-tooltip);
-    max-width: 16rem;
     border: 0;
     rotate: none;
     width: max-content;
@@ -364,6 +364,7 @@
     z-index: 9;
     border-radius: var(--radius);
     background: var(--text);
+    max-width: 16rem;
     inset: auto auto calc(100% + .4rem) 50%;
     color: var(--bg);
     font: 400 .875rem/1.35 var(--font);

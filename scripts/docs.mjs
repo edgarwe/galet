@@ -52,7 +52,7 @@ main section + section { margin-block-start: calc(3.5 * var(--space)); }
 main hgroup:has(h1) { margin-block-end: calc(3 * var(--space)); }
 pre:has(.phrase) { white-space: pre-wrap; }
 [data-exemple] { margin-block-end: var(--space); padding: calc(1.25 * var(--space)); border: 1px solid var(--line); border-radius: var(--radius); }
-[data-exemple] > :last-child { margin-block-end: 0; }
+[data-exemple] > :last-child:not(dialog, [popover]) { margin-block-end: 0; }
 [data-code] { position: relative; margin-block-end: var(--space); }
 [data-code] > pre { margin: 0; }
 [data-code] > button { position: absolute; inset: .4rem .4rem auto auto; min-height: 2rem; padding: .25rem .75rem; background: var(--bg); font-size: .875rem; }

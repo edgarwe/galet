@@ -2,7 +2,7 @@
   <rect width="960" height="288" rx="16" fill="#131c16"/>
   <rect x="592" y="208" width="288" height="64" rx="32" fill="#7bcc98"/>
   <rect x="640" y="144" width="208" height="64" rx="32" fill="#e3eae5"/>
-  <rect x="624" y="96" width="176" height="48" rx="24" fill="#777e79"/>
+  <rect x="624" y="96" width="176" height="48" rx="24" fill="#7b827d"/>
   <rect x="672" y="48" width="112" height="48" rx="24" fill="#2d332f"/>
   <rect x="704" y="16" width="64" height="32" rx="16" fill="#e3eae5"/>
   <text x="48" y="176" fill="#e3eae5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="120" font-weight="700" letter-spacing="-5">Galet</text>

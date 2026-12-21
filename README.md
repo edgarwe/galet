@@ -26,7 +26,7 @@
 </picture>
 
 > [!NOTE]
-> Galet est en alpha. Il est testé dans Chrome, pas encore dans Firefox ni Safari.
+> Galet est en alpha. Il est testé dans Chrome 159, Firefox 153 et WebKitGTK 2.52, qui partage le moteur de Safari. Il ne l'est pas encore dans Safari lui-même.
 
 ## Démarrer
 
@@ -43,9 +43,9 @@ Le même HTML, les mêmes fonctions, trois allures. Change de fichier, rien d'au
 <!-- auto:versions -->
 | Version | Style | Fichier | Poids |
 |---|---|---|---|
-| **Net** | Plat et sobre, la version par défaut | [`galet.min.css`](galet.min.css) | 4 914 octets |
-| **Poli** | Du relief et des ombres douces | [`galet-poli.min.css`](galet-poli.min.css) | 4 997 octets |
-| **Rond** | Grands titres, aplats et boutons en pilule | [`galet-rond.min.css`](galet-rond.min.css) | 4 958 octets |
+| **Net** | Plat et sobre, la version par défaut | [`galet.min.css`](galet.min.css) | 4 902 octets |
+| **Poli** | Du relief et des ombres douces | [`galet-poli.min.css`](galet-poli.min.css) | 4 985 octets |
+| **Rond** | Grands titres, aplats et boutons en pilule | [`galet-rond.min.css`](galet-rond.min.css) | 4 949 octets |
 <!-- /auto:versions -->
 
 Essaie-les dans la [démo](https://edgarwe.github.io/galet/).

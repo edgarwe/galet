@@ -466,7 +466,7 @@ export const sections = [
     titre: 'Navigateurs',
     texte: `
       <p>Il faut <code>light-dark()</code> et les couleurs relatives, donc au moins Chrome 123, Edge 123, Firefox 128 ou Safari 18. Sans positionnement par ancre, les menus s'ouvrent au centre de l'écran. Sans <code>::details-content</code>, les accordéons s'ouvrent sans animation.</p>
-      <p>Galet {{version}} est une alpha, testée dans Chrome et pas encore dans Firefox ni Safari.</p>`,
+      <p>Galet {{version}} est une alpha, testée dans Chrome 159, Firefox 153 et WebKitGTK 2.52, qui partage le moteur de Safari. Elle ne l'est pas encore dans Safari lui-même.</p>`,
     agent: `
 - Browsers: Chrome 123, Firefox 128, Safari 18. Without anchor positioning menus are centered, without \`::details-content\` accordions are not animated, without \`base-select\` a \`select\` keeps its native list: no polyfill. Same-site page changes fade (\`@view-transition\`). \`prefers-reduced-motion\` is handled.`,
   },
