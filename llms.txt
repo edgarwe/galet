@@ -1,11 +1,11 @@
 # Galet
 
-> Framework CSS sans JavaScript : il habille le HTML sémantique et les composants natifs du navigateur. Version 0.1.0-alpha.0 (alpha), 3,2 Ko en gzip. Ce fichier est la référence complète pour écrire une interface avec Galet.
+> Framework CSS sans JavaScript : il habille le HTML sémantique et les composants natifs du navigateur. Version 0.1.0-alpha.0 (alpha), 4,6 Ko en gzip. Ce fichier est la référence complète pour écrire une interface avec Galet.
 
 ### Règles à toujours suivre
 
 1. Écris d'abord le bon élément HTML. Galet le stylise sans classe.
-2. Seules ces classes existent : `.outline`, `.grid`, `.scroll`. N'en invente pas, et n'utilise ni celles de Pico, ni celles de Bootstrap ou Tailwind.
+2. Seules ces classes existent : `.secondary`, `.contrast`, `.striped`, `.outline`, `.close`, `.grid`, `.scroll`, `.container`. N'en invente pas, et n'utilise ni celles de Pico, ni celles de Bootstrap ou Tailwind.
 3. Utilise `dialog`, `popover` et `details` natifs. N'écris pas de JavaScript pour ce que le navigateur sait faire.
 4. Personnalise avec les variables CSS, jamais avec des couleurs en dur.
 5. Laisse ton CSS hors de `@layer` : il gagne toujours, sans `!important`.
@@ -14,7 +14,7 @@
 ### Démarrer
 
 - `header`, `main` et `footer` sont des enfants directs de `body`. Sinon la page perd sa largeur maximale et ses marges.
-- Si un framework impose un conteneur (`<div id="root">`), ajoute ce CSS : `#root > :is(header, main, footer) { width: min(100% - 2 * var(--space), var(--width)); margin-inline: auto; padding-block: var(--space); }`
+- Si un framework impose un conteneur (`<div id="root">`), mets `class="container"` sur `header`, `main` et `footer`.
 - Des `section` qui se suivent sont déjà espacées. N'ajoute pas de marge.
 - En production, copie `galet.min.css` dans le projet : l'adresse `@main` change avec chaque version.
 
@@ -41,6 +41,7 @@
 ### Colonnes
 
 - `.grid` : colonnes égales, 16rem au minimum, retour à la ligne automatique. Aucune media query à écrire.
+- `.container` : largeur maximale `--width`, centré, avec des marges. Inutile sur les `header`, `main` et `footer` placés dans `body`, qui l'ont déjà. Sans classe, un bloc prend toute la largeur de son parent.
 - Pour des colonnes inégales, écris ton propre `grid-template-columns`.
 
 ```html
@@ -53,6 +54,7 @@
 ### Boutons
 
 - Une seule action pleine par groupe, les autres en `.outline`.
+- `.secondary` : ton neutre. `.contrast` : ton le plus fort. Combinables avec `.outline`, et valables sur `<a class="secondary">` ou `<a class="contrast">`.
 - `type="reset"` est déjà discret : pas de `.outline`.
 - `<input type="submit">` et `<input type="button">` ont le même style, mais préfère `<button>`.
 - `disabled` grise et bloque le bouton. Sur un lien, `aria-disabled="true"` le grise seulement : retire aussi son `href`.
@@ -62,7 +64,11 @@
 
 ```html
 <button>Enregistrer</button>
+<button class="secondary">Dupliquer</button>
+<button class="contrast">Publier</button>
 <button class="outline">Annuler</button>
+<button class="outline secondary">Plus tard</button>
+<button class="outline contrast">Aperçu</button>
 <button type="reset">Effacer</button>
 <button aria-busy="true">Envoi en cours</button>
 <button disabled>Indisponible</button>
@@ -74,6 +80,8 @@
 - Structure : `<label>Texte <input> <small>aide</small></label>`. Le `small` suit immédiatement le champ.
 - Relie l'aide au champ avec `aria-describedby`.
 - Un `placeholder` ne remplace jamais le `label`.
+- Tous les types de champ sont stylés : `type="text"`, `type="password"`, `type="tel"`, `type="url"`, `date`, `time`, `color`, `file`, `range`, et `<select multiple>`. Galet garde les sélecteurs du navigateur.
+- Pour bloquer tout un groupe : `<fieldset disabled>`. Un `label` grisé seul : `aria-disabled="true"`.
 - `input`, `select` et `textarea` font déjà 100 % de large.
 
 ```html
@@ -86,6 +94,7 @@
     <select><option>Révision complète</option><option>Freins</option></select>
   </label>
   <label>Message <textarea></textarea></label>
+  <label>Date <input type="date"></label>
   <label>Photo <input type="file"></label>
   <button>Envoyer</button>
 </form>
@@ -95,7 +104,8 @@
 
 - Laisse d'abord faire la validation native : `required`, `type`, `pattern`, `min`, `max`.
 - Erreur venue du serveur : `aria-invalid="true"` sur le champ et message dans le `small` qui suit. Retire l'attribut une fois l'erreur corrigée.
-- `aria-invalid="false"` signifie « validé » et affiche une bordure verte. Ne le mets pas par défaut.
+- Cases et options acceptent aussi `aria-invalid="true"`. L'icône apparaît dans les champs de texte seulement.
+- `aria-invalid="false"` signifie « validé » et passe au vert, `small` compris. Ne le mets pas par défaut.
 
 ```html
 <label>E-mail
@@ -103,14 +113,17 @@
   <small id="erreur-mail">Il manque la fin de l'adresse, par exemple .ch</small>
 </label>
 <label>Nom
-  <input value="Camille Rochat" aria-invalid="false">
+  <input value="Camille Rochat" aria-invalid="false" aria-describedby="ok-nom">
+  <small id="ok-nom">C'est noté</small>
 </label>
+<label><input type="checkbox" aria-invalid="true"> J'accepte les conditions</label>
 ```
 
 ### Cases, options et interrupteurs
 
 - Le champ vient avant le texte, dans le `label`.
 - Les options d'un même groupe partagent un `name` et vont dans `<fieldset><legend>`.
+- Case « en partie cochée » : `element.indeterminate = true` en JavaScript, le navigateur l'affiche.
 - Interrupteur : `<input type="checkbox" role="switch">`, jamais une `div`.
 
 ```html
@@ -126,25 +139,38 @@
 ### Champ et bouton collés
 
 - `role="group"` : enfants collés sur une ligne. Place les champs directement dedans, sans `label` autour, et nomme-les avec `aria-label`.
-- N'utilise pas `role="group"` pour autre chose : tout élément qui le porte devient une ligne.
+- `role="search"` sur un `form` : même chose, en arrondi. Champ et bouton directement dedans, sans `div`.
+- Bouton actif d'une série : `aria-current="true"`.
+- N'utilise pas `role="group"` ou `role="search"` pour autre chose : tout élément qui les porte devient une ligne.
 
 ```html
 <form role="search">
-  <div role="group" aria-label="Recherche">
-    <input type="search" aria-label="Rechercher un vélo">
-    <button>Chercher</button>
+  <input type="search" aria-label="Rechercher un vélo">
+  <button>Chercher</button>
+</form>
+<form>
+  <div role="group" aria-label="Lettre d'information">
+    <input type="email" aria-label="E-mail" autocomplete="email">
+    <button>S'abonner</button>
   </div>
 </form>
+<div role="group" aria-label="Affichage">
+  <button class="outline" aria-current="true">Jour</button>
+  <button class="outline">Semaine</button>
+  <button class="outline">Mois</button>
+</div>
 ```
 
 ### Curseur et progression
 
+- Durée inconnue : `<progress>` sans `value`, il s'anime tout seul.
 - `progress` pour une tâche en cours, `meter` pour une mesure. Écris la valeur en texte à l'intérieur.
 - `meter` garde les couleurs du navigateur, sans suivre `--accent`.
 
 ```html
 <label>Volume <input type="range" min="0" max="10" value="6"></label>
 <label>Avancement <progress value="2" max="3">2 sur 3</progress></label>
+<label>Import en cours <progress></progress></label>
 <label>Espace utilisé <meter value="0.6">60 %</meter></label>
 ```
 
@@ -167,10 +193,12 @@
 - Structure : `nav` avec la marque, puis une liste de liens. Un `aria-label` par `nav`.
 - Page active : `aria-current="page"`, jamais une classe.
 - Fil d'Ariane : `aria-label="breadcrumb"`, mot exact à ne pas traduire.
+- Navigation verticale : place le `nav` dans un `aside`.
+- Un `nav` accepte aussi des boutons et un menu natif (`popover`).
 - Pas de menu hamburger à ajouter : les liens passent à la ligne. S'il y en a trop, utilise un menu natif (`popover`).
 
 ```html
-<nav aria-label="Principale">
+<nav aria-label="Atelier">
   <strong>Atelier</strong>
   <ul>
     <li><a href="#navigation" aria-current="page">Vélos</a></li>
@@ -183,11 +211,21 @@
     <li><a href="#navigation" aria-current="page">Vélos</a></li>
   </ol>
 </nav>
+<aside>
+  <nav aria-label="Rubriques">
+    <ul>
+      <li><a href="#navigation" aria-current="page">Réglages</a></li>
+      <li><a href="#navigation">Factures</a></li>
+    </ul>
+  </nav>
+</aside>
 ```
 
 ### Menu
 
 - Menu : `<button popovertarget="ID">` et `<menu id="ID" popover>` avec des `li` contenant un `button` ou un `a`.
+- Place le `menu` juste après son bouton : c'est ce qui ajoute la flèche.
+- Choix multiple ou unique : `<li><label><input type="checkbox">` ou `type="radio"`. Entrée active : `aria-current="true"`.
 - Aucun JavaScript pour ouvrir, fermer ou placer le menu. Pas de Floating UI ni de Popper.
 - Une entrée ne ferme le menu que si elle porte `popovertarget="ID" popovertargetaction="hide"`.
 - N'ajoute pas `role="menu"` : ce rôle exige une navigation aux flèches que le HTML natif ne fournit pas.
@@ -200,6 +238,12 @@
   <li><button popovertarget="actions" popovertargetaction="hide">Archiver</button></li>
   <li><a href="#menu">Aide</a></li>
 </menu>
+<button class="outline secondary" popovertarget="filtres">Filtrer</button>
+<menu id="filtres" popover>
+  <li><label><input type="checkbox" checked> Route</label></li>
+  <li><label><input type="checkbox"> Cargo</label></li>
+  <li><label><input type="checkbox"> Pliant</label></li>
+</menu>
 ```
 
 ### Dialogue
@@ -208,7 +252,8 @@
 - N'écris jamais l'attribut `open` à la main : le dialogue s'afficherait sans fond ni piège à focus.
 - Fermeture : un bouton dans `<form method="dialog">`. Lis le choix avec `dialog.returnValue` et la `value` du bouton.
 - Nomme le dialogue avec `aria-labelledby`. Mets `autofocus` sur le choix sans danger.
-- `<header>` et `<footer>` sont stylés dans `dialog` comme dans une carte.
+- `<header>` écarte le titre et la croix aux deux bouts, `<footer>` aligne les boutons à la fin.
+- Croix : `<button class="close" aria-label="Fermer" command="close" commandfor="ID"></button>`, vide et toujours avec `aria-label`.
 - Dans un autre formulaire du dialogue, un bouton `formmethod="dialog"` ferme sans envoyer et prend déjà le style discret.
 
 ```html
@@ -221,12 +266,22 @@
     <button class="outline" autofocus>La garder</button>
   </form>
 </dialog>
+<button class="outline" command="show-modal" commandfor="horaires">Voir les horaires</button>
+<dialog id="horaires" aria-labelledby="titre-horaires">
+  <header>
+    <span id="titre-horaires">Horaires</span>
+    <button class="close" aria-label="Fermer" command="close" commandfor="horaires"></button>
+  </header>
+  <p>Du mardi au samedi, de 9 h à 18 h.</p>
+  <footer><button command="close" commandfor="horaires">Compris</button></footer>
+</dialog>
 ```
 
 ### Accordéon
 
 - Accordéon : `<details><summary>`. Le même `name` n'en laisse qu'un d'ouvert.
 - Place les `details` côte à côte, sans élément entre eux, pour qu'ils forment un bloc.
+- Titre en forme de bouton : `<summary role="button">`, avec `.outline`, `.secondary` ou `.contrast` au besoin.
 - L'animation est déjà là. N'en ajoute pas en JavaScript.
 
 ```html
@@ -238,22 +293,29 @@
   <summary>Combien de temps dure une révision ?</summary>
   <p>Deux jours en moyenne.</p>
 </details>
+<hr>
+<details>
+  <summary role="button" class="outline">Voir les conditions</summary>
+  <p>Annulation gratuite jusqu'à la veille.</p>
+</details>
 ```
 
 ### Tableau
 
 - Entoure tout tableau large de `<div class="scroll" role="region" aria-label="…" tabindex="0">`.
+- `<table class="striped">` : une ligne sur deux colorée. `tfoot` : total, séparé et en gras.
 - Écris `thead`, `tbody`, `caption` et `scope`. Les chiffres sont déjà alignés entre eux.
 
 ```html
 <div class="scroll" role="region" aria-label="Réparations du jour" tabindex="0">
-  <table>
+  <table class="striped">
     <caption>Réparations du jour</caption>
     <thead><tr><th scope="col">Vélo</th><th scope="col">Travail</th><th scope="col">Prix</th></tr></thead>
     <tbody>
       <tr><td>Randonneuse</td><td>Révision</td><td>120 CHF</td></tr>
       <tr><td>Cargo</td><td>Freins</td><td>85 CHF</td></tr>
     </tbody>
+    <tfoot><tr><th scope="row" colspan="2">Total</th><td>205 CHF</td></tr></tfoot>
   </table>
 </div>
 ```
@@ -261,6 +323,10 @@
 ### Texte
 
 - Aussi stylés sans classe : `<h1>` à `<h6>` (`<h4>`, `<h5>`), `<ol>`, `<samp>`, `<figure>`, `<figcaption>`, `<img>`, `<svg>`, `<video>`, `<canvas>`, `<iframe>`.
+- Source d'une citation : `<blockquote>…<footer><cite>`. Texte ajouté ou retiré : `<ins>` et `<del>`. Sigle : `<abbr title="…">`.
+- Un `<svg>` sans attribut `fill` prend la couleur du texte. Pour une icône au trait, écris `fill="none"` sur le `svg`.
+- `hidden` cache toujours l'élément, même si ton CSS change son `display`.
+- Écriture de droite à gauche : `dir="rtl"` sur `html`, la mise en page suit.
 - Choisis le niveau de titre selon le plan de la page, jamais selon sa taille.
 - Les images et vidéos ne débordent jamais. N'ajoute pas `max-width`.
 
@@ -270,11 +336,28 @@
   <p>Dix minutes par mois suffisent.</p>
 </hgroup>
 <p>Un <a href="#texte">lien</a>, un mot <strong>important</strong>, un passage <mark>surligné</mark>, du <code>code</code> et la touche <kbd>Échap</kbd>.</p>
-<blockquote><p>Une chaîne propre s'use moins vite.</p></blockquote>
+<p>Prix : <del>95 CHF</del> <ins>85 CHF</ins>, <abbr title="taxe sur la valeur ajoutée">TVA</abbr> comprise. H<sub>2</sub>O, 25 m<sup>2</sup>.</p>
+<blockquote><p>Une chaîne propre s'use moins vite.</p><footer><cite>Le carnet de l'atelier</cite></footer></blockquote>
+<address>Rue du Lac 4, Lausanne</address>
 <ul><li>Dégraisser</li><li>Sécher</li><li>Huiler</li></ul>
 <dl><dt>Cassette</dt><dd>Les pignons de la roue arrière.</dd></dl>
 <hr>
 <pre><code>npm run build</code></pre>
+```
+
+### Infobulle
+
+- Infobulle : `data-tooltip="texte court"`, avec `data-placement="bottom"`, `"left"` ou `"right"` au besoin.
+- Sur un texte, ajoute `tabindex="0"` pour le clavier.
+- Ne mets jamais une information indispensable dans une infobulle : elle n'apparaît pas au toucher et n'est pas lue partout. Un bouton sans texte garde son `aria-label`.
+- Une infobulle est coupée dans un conteneur qui défile (`.scroll`) et au bord de l'écran : change alors `data-placement`. Pour un contenu riche, utilise `popover`.
+
+```html
+<button data-tooltip="Enregistre le brouillon">Haut</button>
+<button class="outline" data-tooltip="Sous le bouton" data-placement="bottom">Bas</button>
+<button class="outline" data-tooltip="Avant" data-placement="left">Gauche</button>
+<button class="outline" data-tooltip="Après" data-placement="right">Droite</button>
+<p>Le <span data-tooltip="Changement de vitesse" tabindex="0">dérailleur</span> se règle en dix minutes.</p>
 ```
 
 ### Clair et sombre

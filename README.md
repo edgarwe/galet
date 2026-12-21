@@ -6,7 +6,7 @@
   <br><br>
   <!-- auto:badges -->
   <img alt="version : 0.1.0-alpha.0" src="https://img.shields.io/badge/version-0.1.0--alpha.0-1f6b45?style=flat-square">
-  <img alt="gzip : 3,2 Ko" src="https://img.shields.io/badge/gzip-3%2C2%20Ko-1f6b45?style=flat-square">
+  <img alt="gzip : 4,6 Ko" src="https://img.shields.io/badge/gzip-4%2C6%20Ko-1f6b45?style=flat-square">
   <img alt="JavaScript : 0" src="https://img.shields.io/badge/JavaScript-0-1f6b45?style=flat-square">
   <img alt="licence : MIT" src="https://img.shields.io/badge/licence-MIT-1f6b45?style=flat-square">
   <!-- /auto:badges -->
@@ -40,11 +40,11 @@ Ou copie [`galet.min.css`](galet.min.css) dans ton projet. Il n'y a rien à inst
 
 <!-- auto:taille -->
 ```text
-Galet            ███████ 3,2 Ko
+Galet            ███████████ 4,6 Ko
 Pico sans classe ████████████████████████ 10,3 Ko
 ```
 
-Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à 2,8 Ko. Pico couvre plus de cas.
+Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à 4,1 Ko..
 <!-- /auto:taille -->
 
 Le navigateur sait déjà ouvrir un dialogue, ancrer un menu et replier un accordéon. Galet ne réécrit rien de tout cela, il l'habille.
@@ -78,9 +78,16 @@ Un champ en erreur, lisible par un lecteur d'écran :
 | Page centrée | `header`, `main` et `footer` directement dans `body` |
 | Colonnes adaptatives | `<div class="grid">` |
 | Tableau large | `<div class="scroll"><table>` |
-| Bouton secondaire | `<button class="outline">` |
+| Bouton discret, neutre ou fort | `class="outline"`, `"secondary"` ou `"contrast"`, combinables |
 | Interrupteur | `<input type="checkbox" role="switch">` |
 | Champ et bouton collés | `<div role="group"><input><button>` |
+| Recherche | `<form role="search"><input type="search"><button>` |
+| Infobulle | `data-tooltip="texte"`, avec `data-placement` |
+| Menu, cases à cocher comprises | `<button popovertarget="x">` et `<menu id="x" popover>` |
+| Navigation verticale | `<aside><nav>` |
+| Lignes alternées | `<table class="striped">` |
+| Croix de fermeture | `<button class="close" aria-label="Fermer">` |
+| Bloc centré | `<div class="container">` |
 | Carte | `<article>` |
 | Accordéon exclusif | `<details name="groupe"><summary>` |
 | Dialogue | `<dialog>`, ouvert avec `showModal()` |

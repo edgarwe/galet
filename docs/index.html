@@ -5,7 +5,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Documentation de Galet</title>
-<meta name="description" content="Apprendre Galet, le framework CSS sans classes : chaque élément avec son exemple et son code.">
 <meta name="description" content="Documentation de Galet, un framework CSS minimal sans JavaScript. Chaque élément y a son exemple affiché en vrai et son code à copier : boutons, formulaires, menus, dialogues, tableaux, thème et variables. Aussi appelée guide, référence ou manuel.">
 <link rel="stylesheet" href="../galet.min.css">
 <link rel="alternate" type="text/markdown" href="../llms.txt" title="Documentation pour agents IA">
@@ -61,6 +60,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
     <li><a href="#accordeon">Accordéon</a></li>
     <li><a href="#tableau">Tableau</a></li>
     <li><a href="#texte">Texte</a></li>
+    <li><a href="#infobulle">Infobulle</a></li>
     <li><a href="#theme">Clair et sombre</a></li>
     <li><a href="#variables">Personnaliser</a></li>
     <li><a href="#css">Ajouter ton CSS</a></li>
@@ -71,7 +71,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <div>
 <hgroup>
   <h1>Documentation de Galet</h1>
-  <p>Écris du HTML correct, Galet l'habille. Chaque exemple est affiché en vrai, suivi de son code. Version 0.1.0-alpha.0, 3,2 Ko compressé.</p>
+  <p>Écris du HTML correct, Galet l'habille. Chaque exemple est affiché en vrai, suivi de son code. Version 0.1.0-alpha.0, 4,6 Ko compressé.</p>
 </hgroup>
 
 <section id="demarrer">
@@ -111,22 +111,32 @@ pre:has(.phrase) { white-space: pre-wrap; }
   &lt;label&gt;Prénom &lt;input autocomplete="given-name"&gt;&lt;/label&gt;
   &lt;label&gt;Nom &lt;input autocomplete="family-name"&gt;&lt;/label&gt;
 &lt;/div&gt;</code></pre></div>
+<p>Pour centrer un bloc ailleurs que dans <code>body</code>, mets-lui <code>.container</code> : il prend la largeur de la page et ses marges.</p>
 </section>
 
 <section id="boutons">
 <h2>Boutons</h2>
 <p>Un bouton est plein par défaut. Garde ce style pour l'action principale et mets <code>.outline</code> sur les autres. Un bouton <code>reset</code> est déjà discret sans classe.</p>
+<p><code>.secondary</code> donne un ton neutre et <code>.contrast</code> le ton le plus fort. Les deux se combinent avec <code>.outline</code> et marchent aussi sur un lien.</p>
 <p><code>aria-busy="true"</code> affiche un indicateur de chargement, sur un bouton comme sur un texte. Il n'empêche pas de recliquer : c'est à ton code de le faire.</p>
 <div data-exemple>
 <button>Enregistrer</button>
+<button class="secondary">Dupliquer</button>
+<button class="contrast">Publier</button>
 <button class="outline">Annuler</button>
+<button class="outline secondary">Plus tard</button>
+<button class="outline contrast">Aperçu</button>
 <button type="reset">Effacer</button>
 <button aria-busy="true">Envoi en cours</button>
 <button disabled>Indisponible</button>
 <a href="#boutons" role="button">Lien en forme de bouton</a>
 </div>
 <div data-code><pre tabindex="0"><code>&lt;button&gt;Enregistrer&lt;/button&gt;
+&lt;button class="secondary"&gt;Dupliquer&lt;/button&gt;
+&lt;button class="contrast"&gt;Publier&lt;/button&gt;
 &lt;button class="outline"&gt;Annuler&lt;/button&gt;
+&lt;button class="outline secondary"&gt;Plus tard&lt;/button&gt;
+&lt;button class="outline contrast"&gt;Aperçu&lt;/button&gt;
 &lt;button type="reset"&gt;Effacer&lt;/button&gt;
 &lt;button aria-busy="true"&gt;Envoi en cours&lt;/button&gt;
 &lt;button disabled&gt;Indisponible&lt;/button&gt;
@@ -146,6 +156,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
     <select><option>Révision complète</option><option>Freins</option></select>
   </label>
   <label>Message <textarea></textarea></label>
+  <label>Date <input type="date"></label>
   <label>Photo <input type="file"></label>
   <button>Envoyer</button>
 </form>
@@ -159,6 +170,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
     &lt;select&gt;&lt;option&gt;Révision complète&lt;/option&gt;&lt;option&gt;Freins&lt;/option&gt;&lt;/select&gt;
   &lt;/label&gt;
   &lt;label&gt;Message &lt;textarea&gt;&lt;/textarea&gt;&lt;/label&gt;
+  &lt;label&gt;Date &lt;input type="date"&gt;&lt;/label&gt;
   &lt;label&gt;Photo &lt;input type="file"&gt;&lt;/label&gt;
   &lt;button&gt;Envoyer&lt;/button&gt;
 &lt;/form&gt;</code></pre></div>
@@ -167,23 +179,27 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <section id="erreurs">
 <h2>Erreurs de saisie</h2>
 <p>Avec <code>required</code> ou <code>type="email"</code>, le navigateur vérifie déjà la saisie et Galet colore le champ une fois que la personne l'a rempli.</p>
-<p>Pour une erreur trouvée par ton serveur, ajoute <code>aria-invalid="true"</code> : la bordure et le <code>small</code> qui suit passent en rouge. Avec <code>"false"</code>, la bordure devient verte.</p>
+<p>Pour une erreur trouvée par ton serveur, ajoute <code>aria-invalid="true"</code> : la bordure et le <code>small</code> qui suit passent en rouge, avec une icône. Avec <code>"false"</code>, ils passent en vert.</p>
 <div data-exemple>
 <label>E-mail
   <input type="email" value="camille@exemple" aria-invalid="true" aria-describedby="erreur-mail">
   <small id="erreur-mail">Il manque la fin de l'adresse, par exemple .ch</small>
 </label>
 <label>Nom
-  <input value="Camille Rochat" aria-invalid="false">
+  <input value="Camille Rochat" aria-invalid="false" aria-describedby="ok-nom">
+  <small id="ok-nom">C'est noté</small>
 </label>
+<label><input type="checkbox" aria-invalid="true"> J'accepte les conditions</label>
 </div>
 <div data-code><pre tabindex="0"><code>&lt;label&gt;E-mail
   &lt;input type="email" value="camille@exemple" aria-invalid="true" aria-describedby="erreur-mail"&gt;
   &lt;small id="erreur-mail"&gt;Il manque la fin de l'adresse, par exemple .ch&lt;/small&gt;
 &lt;/label&gt;
 &lt;label&gt;Nom
-  &lt;input value="Camille Rochat" aria-invalid="false"&gt;
-&lt;/label&gt;</code></pre></div>
+  &lt;input value="Camille Rochat" aria-invalid="false" aria-describedby="ok-nom"&gt;
+  &lt;small id="ok-nom"&gt;C'est noté&lt;/small&gt;
+&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" aria-invalid="true"&gt; J'accepte les conditions&lt;/label&gt;</code></pre></div>
 </section>
 
 <section id="choix">
@@ -209,21 +225,40 @@ pre:has(.phrase) { white-space: pre-wrap; }
 
 <section id="groupe">
 <h2>Champ et bouton collés</h2>
-<p><code>role="group"</code> colle ses enfants sur une ligne. Le champ occupe la place libre et le bouton garde sa taille.</p>
+<p><code>role="group"</code> colle ses enfants sur une ligne. Le champ occupe la place libre et le bouton garde sa taille. <code>role="search"</code> fait pareil, en arrondi, et <code>type="search"</code> ajoute la loupe.</p>
+<p>Pour une série de boutons, <code>aria-current="true"</code> marque celui qui est actif.</p>
 <div data-exemple>
 <form role="search">
-  <div role="group" aria-label="Recherche">
-    <input type="search" aria-label="Rechercher un vélo">
-    <button>Chercher</button>
+  <input type="search" aria-label="Rechercher un vélo">
+  <button>Chercher</button>
+</form>
+<form>
+  <div role="group" aria-label="Lettre d'information">
+    <input type="email" aria-label="E-mail" autocomplete="email">
+    <button>S'abonner</button>
   </div>
 </form>
+<div role="group" aria-label="Affichage">
+  <button class="outline" aria-current="true">Jour</button>
+  <button class="outline">Semaine</button>
+  <button class="outline">Mois</button>
+</div>
 </div>
 <div data-code><pre tabindex="0"><code>&lt;form role="search"&gt;
-  &lt;div role="group" aria-label="Recherche"&gt;
-    &lt;input type="search" aria-label="Rechercher un vélo"&gt;
-    &lt;button&gt;Chercher&lt;/button&gt;
+  &lt;input type="search" aria-label="Rechercher un vélo"&gt;
+  &lt;button&gt;Chercher&lt;/button&gt;
+&lt;/form&gt;
+&lt;form&gt;
+  &lt;div role="group" aria-label="Lettre d'information"&gt;
+    &lt;input type="email" aria-label="E-mail" autocomplete="email"&gt;
+    &lt;button&gt;S'abonner&lt;/button&gt;
   &lt;/div&gt;
-&lt;/form&gt;</code></pre></div>
+&lt;/form&gt;
+&lt;div role="group" aria-label="Affichage"&gt;
+  &lt;button class="outline" aria-current="true"&gt;Jour&lt;/button&gt;
+  &lt;button class="outline"&gt;Semaine&lt;/button&gt;
+  &lt;button class="outline"&gt;Mois&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
 </section>
 
 <section id="mesures">
@@ -232,10 +267,12 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <div data-exemple>
 <label>Volume <input type="range" min="0" max="10" value="6"></label>
 <label>Avancement <progress value="2" max="3">2 sur 3</progress></label>
+<label>Import en cours <progress></progress></label>
 <label>Espace utilisé <meter value="0.6">60 %</meter></label>
 </div>
 <div data-code><pre tabindex="0"><code>&lt;label&gt;Volume &lt;input type="range" min="0" max="10" value="6"&gt;&lt;/label&gt;
 &lt;label&gt;Avancement &lt;progress value="2" max="3"&gt;2 sur 3&lt;/progress&gt;&lt;/label&gt;
+&lt;label&gt;Import en cours &lt;progress&gt;&lt;/progress&gt;&lt;/label&gt;
 &lt;label&gt;Espace utilisé &lt;meter value="0.6"&gt;60 %&lt;/meter&gt;&lt;/label&gt;</code></pre></div>
 </section>
 
@@ -259,9 +296,9 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <section id="navigation">
 <h2>Navigation</h2>
 <p>Un <code>nav</code> place ses enfants aux deux bouts de la ligne et passe à la ligne sur mobile. Signale la page active avec <code>aria-current="page"</code>.</p>
-<p>Pour un fil d'Ariane, écris <code>aria-label="breadcrumb"</code> exactement ainsi, en anglais : c'est ce mot qui ajoute les barres obliques.</p>
+<p>Pour un fil d'Ariane, écris <code>aria-label="breadcrumb"</code> exactement ainsi, en anglais : c'est ce mot qui ajoute les barres obliques. Dans un <code>aside</code>, la navigation devient verticale.</p>
 <div data-exemple>
-<nav aria-label="Principale">
+<nav aria-label="Atelier">
   <strong>Atelier</strong>
   <ul>
     <li><a href="#navigation" aria-current="page">Vélos</a></li>
@@ -274,8 +311,16 @@ pre:has(.phrase) { white-space: pre-wrap; }
     <li><a href="#navigation" aria-current="page">Vélos</a></li>
   </ol>
 </nav>
+<aside>
+  <nav aria-label="Rubriques">
+    <ul>
+      <li><a href="#navigation" aria-current="page">Réglages</a></li>
+      <li><a href="#navigation">Factures</a></li>
+    </ul>
+  </nav>
+</aside>
 </div>
-<div data-code><pre tabindex="0"><code>&lt;nav aria-label="Principale"&gt;
+<div data-code><pre tabindex="0"><code>&lt;nav aria-label="Atelier"&gt;
   &lt;strong&gt;Atelier&lt;/strong&gt;
   &lt;ul&gt;
     &lt;li&gt;&lt;a href="#navigation" aria-current="page"&gt;Vélos&lt;/a&gt;&lt;/li&gt;
@@ -287,13 +332,21 @@ pre:has(.phrase) { white-space: pre-wrap; }
     &lt;li&gt;&lt;a href="#navigation"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#navigation" aria-current="page"&gt;Vélos&lt;/a&gt;&lt;/li&gt;
   &lt;/ol&gt;
-&lt;/nav&gt;</code></pre></div>
+&lt;/nav&gt;
+&lt;aside&gt;
+  &lt;nav aria-label="Rubriques"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#navigation" aria-current="page"&gt;Réglages&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#navigation"&gt;Factures&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/aside&gt;</code></pre></div>
 </section>
 
 <section id="menu">
 <h2>Menu</h2>
 <p>Le navigateur ouvre le menu, le ferme avec Échap ou un clic à côté, et rend le focus au bouton. Il suffit que <code>popovertarget</code> reprenne l'<code>id</code> du menu.</p>
-<p>Pour qu'un choix ferme aussi le menu, ajoute <code>popovertargetaction="hide"</code> sur l'entrée.</p>
+<p>Pour qu'un choix ferme aussi le menu, ajoute <code>popovertargetaction="hide"</code> sur l'entrée. Un menu peut aussi contenir des cases à cocher ou des options : il défile s'il est long.</p>
 <div data-exemple>
 <button class="outline" popovertarget="actions">Options</button>
 <menu id="actions" popover>
@@ -301,19 +354,31 @@ pre:has(.phrase) { white-space: pre-wrap; }
   <li><button popovertarget="actions" popovertargetaction="hide">Archiver</button></li>
   <li><a href="#menu">Aide</a></li>
 </menu>
+<button class="outline secondary" popovertarget="filtres">Filtrer</button>
+<menu id="filtres" popover>
+  <li><label><input type="checkbox" checked> Route</label></li>
+  <li><label><input type="checkbox"> Cargo</label></li>
+  <li><label><input type="checkbox"> Pliant</label></li>
+</menu>
 </div>
 <div data-code><pre tabindex="0"><code>&lt;button class="outline" popovertarget="actions"&gt;Options&lt;/button&gt;
 &lt;menu id="actions" popover&gt;
   &lt;li&gt;&lt;button popovertarget="actions" popovertargetaction="hide"&gt;Modifier&lt;/button&gt;&lt;/li&gt;
   &lt;li&gt;&lt;button popovertarget="actions" popovertargetaction="hide"&gt;Archiver&lt;/button&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#menu"&gt;Aide&lt;/a&gt;&lt;/li&gt;
+&lt;/menu&gt;
+&lt;button class="outline secondary" popovertarget="filtres"&gt;Filtrer&lt;/button&gt;
+&lt;menu id="filtres" popover&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" checked&gt; Route&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Cargo&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Pliant&lt;/label&gt;&lt;/li&gt;
 &lt;/menu&gt;</code></pre></div>
 </section>
 
 <section id="dialogue">
 <h2>Dialogue</h2>
 <p><code>command="show-modal"</code> ouvre le dialogue sans JavaScript, dans Chrome et Edge 135, Firefox 144, Safari 26.2 et les versions suivantes. Pour des navigateurs plus anciens, appelle <code>showModal()</code> depuis un script.</p>
-<p>Dans un <code>form method="dialog"</code>, chaque bouton ferme le dialogue.</p>
+<p>Dans un <code>form method="dialog"</code>, chaque bouton ferme le dialogue. <code>button.close</code> affiche une croix, à placer dans l'en-tête. La page derrière ne défile plus tant que le dialogue est ouvert.</p>
 <div data-exemple>
 <button command="show-modal" commandfor="annulation">Annuler la réservation</button>
 <dialog id="annulation" aria-labelledby="titre-annulation">
@@ -324,6 +389,15 @@ pre:has(.phrase) { white-space: pre-wrap; }
     <button class="outline" autofocus>La garder</button>
   </form>
 </dialog>
+<button class="outline" command="show-modal" commandfor="horaires">Voir les horaires</button>
+<dialog id="horaires" aria-labelledby="titre-horaires">
+  <header>
+    <span id="titre-horaires">Horaires</span>
+    <button class="close" aria-label="Fermer" command="close" commandfor="horaires"></button>
+  </header>
+  <p>Du mardi au samedi, de 9 h à 18 h.</p>
+  <footer><button command="close" commandfor="horaires">Compris</button></footer>
+</dialog>
 </div>
 <div data-code><pre tabindex="0"><code>&lt;button command="show-modal" commandfor="annulation"&gt;Annuler la réservation&lt;/button&gt;
 &lt;dialog id="annulation" aria-labelledby="titre-annulation"&gt;
@@ -333,12 +407,21 @@ pre:has(.phrase) { white-space: pre-wrap; }
     &lt;button&gt;Annuler la réservation&lt;/button&gt;
     &lt;button class="outline" autofocus&gt;La garder&lt;/button&gt;
   &lt;/form&gt;
+&lt;/dialog&gt;
+&lt;button class="outline" command="show-modal" commandfor="horaires"&gt;Voir les horaires&lt;/button&gt;
+&lt;dialog id="horaires" aria-labelledby="titre-horaires"&gt;
+  &lt;header&gt;
+    &lt;span id="titre-horaires"&gt;Horaires&lt;/span&gt;
+    &lt;button class="close" aria-label="Fermer" command="close" commandfor="horaires"&gt;&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;p&gt;Du mardi au samedi, de 9 h à 18 h.&lt;/p&gt;
+  &lt;footer&gt;&lt;button command="close" commandfor="horaires"&gt;Compris&lt;/button&gt;&lt;/footer&gt;
 &lt;/dialog&gt;</code></pre></div>
 </section>
 
 <section id="accordeon">
 <h2>Accordéon</h2>
-<p>Des <code>details</code> qui partagent le même <code>name</code> ne s'ouvrent qu'un à la fois. Sans <code>name</code>, ils sont indépendants.</p>
+<p>Des <code>details</code> qui partagent le même <code>name</code> ne s'ouvrent qu'un à la fois. Sans <code>name</code>, ils sont indépendants. Avec <code>role="button"</code>, le titre prend l'allure d'un bouton et accepte les mêmes classes.</p>
 <div data-exemple>
 <details name="faq" open>
   <summary>Faut-il réserver ?</summary>
@@ -348,6 +431,11 @@ pre:has(.phrase) { white-space: pre-wrap; }
   <summary>Combien de temps dure une révision ?</summary>
   <p>Deux jours en moyenne.</p>
 </details>
+<hr>
+<details>
+  <summary role="button" class="outline">Voir les conditions</summary>
+  <p>Annulation gratuite jusqu'à la veille.</p>
+</details>
 </div>
 <div data-code><pre tabindex="0"><code>&lt;details name="faq" open&gt;
   &lt;summary&gt;Faut-il réserver ?&lt;/summary&gt;
@@ -356,32 +444,39 @@ pre:has(.phrase) { white-space: pre-wrap; }
 &lt;details name="faq"&gt;
   &lt;summary&gt;Combien de temps dure une révision ?&lt;/summary&gt;
   &lt;p&gt;Deux jours en moyenne.&lt;/p&gt;
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;details&gt;
+  &lt;summary role="button" class="outline"&gt;Voir les conditions&lt;/summary&gt;
+  &lt;p&gt;Annulation gratuite jusqu'à la veille.&lt;/p&gt;
 &lt;/details&gt;</code></pre></div>
 </section>
 
 <section id="tableau">
 <h2>Tableau</h2>
-<p>Entoure un tableau large de <code>.scroll</code> : c'est lui qui défile sur mobile, pas la page. <code>tabindex</code>, <code>role</code> et <code>aria-label</code> permettent de le faire défiler au clavier.</p>
+<p>Entoure un tableau large de <code>.scroll</code> : c'est lui qui défile sur mobile, pas la page. <code>tabindex</code>, <code>role</code> et <code>aria-label</code> permettent de le faire défiler au clavier. <code>.striped</code> colore une ligne sur deux.</p>
 <div data-exemple>
 <div class="scroll" role="region" aria-label="Réparations du jour" tabindex="0">
-  <table>
+  <table class="striped">
     <caption>Réparations du jour</caption>
     <thead><tr><th scope="col">Vélo</th><th scope="col">Travail</th><th scope="col">Prix</th></tr></thead>
     <tbody>
       <tr><td>Randonneuse</td><td>Révision</td><td>120 CHF</td></tr>
       <tr><td>Cargo</td><td>Freins</td><td>85 CHF</td></tr>
     </tbody>
+    <tfoot><tr><th scope="row" colspan="2">Total</th><td>205 CHF</td></tr></tfoot>
   </table>
 </div>
 </div>
 <div data-code><pre tabindex="0"><code>&lt;div class="scroll" role="region" aria-label="Réparations du jour" tabindex="0"&gt;
-  &lt;table&gt;
+  &lt;table class="striped"&gt;
     &lt;caption&gt;Réparations du jour&lt;/caption&gt;
     &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Vélo&lt;/th&gt;&lt;th scope="col"&gt;Travail&lt;/th&gt;&lt;th scope="col"&gt;Prix&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
     &lt;tbody&gt;
       &lt;tr&gt;&lt;td&gt;Randonneuse&lt;/td&gt;&lt;td&gt;Révision&lt;/td&gt;&lt;td&gt;120 CHF&lt;/td&gt;&lt;/tr&gt;
       &lt;tr&gt;&lt;td&gt;Cargo&lt;/td&gt;&lt;td&gt;Freins&lt;/td&gt;&lt;td&gt;85 CHF&lt;/td&gt;&lt;/tr&gt;
     &lt;/tbody&gt;
+    &lt;tfoot&gt;&lt;tr&gt;&lt;th scope="row" colspan="2"&gt;Total&lt;/th&gt;&lt;td&gt;205 CHF&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
   &lt;/table&gt;
 &lt;/div&gt;</code></pre></div>
 </section>
@@ -395,7 +490,9 @@ pre:has(.phrase) { white-space: pre-wrap; }
   <p>Dix minutes par mois suffisent.</p>
 </hgroup>
 <p>Un <a href="#texte">lien</a>, un mot <strong>important</strong>, un passage <mark>surligné</mark>, du <code>code</code> et la touche <kbd>Échap</kbd>.</p>
-<blockquote><p>Une chaîne propre s'use moins vite.</p></blockquote>
+<p>Prix : <del>95 CHF</del> <ins>85 CHF</ins>, <abbr title="taxe sur la valeur ajoutée">TVA</abbr> comprise. H<sub>2</sub>O, 25 m<sup>2</sup>.</p>
+<blockquote><p>Une chaîne propre s'use moins vite.</p><footer><cite>Le carnet de l'atelier</cite></footer></blockquote>
+<address>Rue du Lac 4, Lausanne</address>
 <ul><li>Dégraisser</li><li>Sécher</li><li>Huiler</li></ul>
 <dl><dt>Cassette</dt><dd>Les pignons de la roue arrière.</dd></dl>
 <hr>
@@ -406,11 +503,30 @@ pre:has(.phrase) { white-space: pre-wrap; }
   &lt;p&gt;Dix minutes par mois suffisent.&lt;/p&gt;
 &lt;/hgroup&gt;
 &lt;p&gt;Un &lt;a href="#texte"&gt;lien&lt;/a&gt;, un mot &lt;strong&gt;important&lt;/strong&gt;, un passage &lt;mark&gt;surligné&lt;/mark&gt;, du &lt;code&gt;code&lt;/code&gt; et la touche &lt;kbd&gt;Échap&lt;/kbd&gt;.&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;Une chaîne propre s'use moins vite.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;Prix : &lt;del&gt;95 CHF&lt;/del&gt; &lt;ins&gt;85 CHF&lt;/ins&gt;, &lt;abbr title="taxe sur la valeur ajoutée"&gt;TVA&lt;/abbr&gt; comprise. H&lt;sub&gt;2&lt;/sub&gt;O, 25 m&lt;sup&gt;2&lt;/sup&gt;.&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Une chaîne propre s'use moins vite.&lt;/p&gt;&lt;footer&gt;&lt;cite&gt;Le carnet de l'atelier&lt;/cite&gt;&lt;/footer&gt;&lt;/blockquote&gt;
+&lt;address&gt;Rue du Lac 4, Lausanne&lt;/address&gt;
 &lt;ul&gt;&lt;li&gt;Dégraisser&lt;/li&gt;&lt;li&gt;Sécher&lt;/li&gt;&lt;li&gt;Huiler&lt;/li&gt;&lt;/ul&gt;
 &lt;dl&gt;&lt;dt&gt;Cassette&lt;/dt&gt;&lt;dd&gt;Les pignons de la roue arrière.&lt;/dd&gt;&lt;/dl&gt;
 &lt;hr&gt;
 &lt;pre&gt;&lt;code&gt;npm run build&lt;/code&gt;&lt;/pre&gt;</code></pre></div>
+</section>
+
+<section id="infobulle">
+<h2>Infobulle</h2>
+<p><code>data-tooltip</code> affiche un court texte au survol et au clavier. <code>data-placement</code> le place en bas, à gauche ou à droite, sinon il va au-dessus.</p>
+<div data-exemple>
+<button data-tooltip="Enregistre le brouillon">Haut</button>
+<button class="outline" data-tooltip="Sous le bouton" data-placement="bottom">Bas</button>
+<button class="outline" data-tooltip="Avant" data-placement="left">Gauche</button>
+<button class="outline" data-tooltip="Après" data-placement="right">Droite</button>
+<p>Le <span data-tooltip="Changement de vitesse" tabindex="0">dérailleur</span> se règle en dix minutes.</p>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;button data-tooltip="Enregistre le brouillon"&gt;Haut&lt;/button&gt;
+&lt;button class="outline" data-tooltip="Sous le bouton" data-placement="bottom"&gt;Bas&lt;/button&gt;
+&lt;button class="outline" data-tooltip="Avant" data-placement="left"&gt;Gauche&lt;/button&gt;
+&lt;button class="outline" data-tooltip="Après" data-placement="right"&gt;Droite&lt;/button&gt;
+&lt;p&gt;Le &lt;span data-tooltip="Changement de vitesse" tabindex="0"&gt;dérailleur&lt;/span&gt; se règle en dix minutes.&lt;/p&gt;</code></pre></div>
 </section>
 
 <section id="theme">

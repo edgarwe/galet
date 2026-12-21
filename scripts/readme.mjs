@@ -66,7 +66,7 @@ const bar = n => '█'.repeat(Math.max(1, Math.round((n / PICO) * 24)));
 const blocks = {
   badges: [badge('version', pkg.version, '1f6b45'), badge('gzip', ko(gzip), '1f6b45'), badge('JavaScript', '0', '1f6b45'), badge('licence', pkg.license, '1f6b45')].join('\n  '),
   taille: ['```text', `Galet            ${bar(gzip)} ${ko(gzip)}`, `Pico sans classe ${bar(PICO)} ${ko(PICO)}`, '```', '',
-    `Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à ${ko(brotli)}. Pico couvre plus de cas.`].join('\n'),
+    `Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à ${ko(brotli)}..`].join('\n'),
   variables: ['| Variable | Rôle | Valeur par défaut |', '|---|---|---|',
     ...vars.map(([, name, value]) => `| \`${name}\` | ${notes[name]} | ${value.startsWith('light-dark') ? 'Claire et sombre' : value.startsWith('color-mix') ? 'Calculée depuis `--bg`' : `\`${value}\``} |`)].join('\n'),
 };

@@ -39,7 +39,6 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Documentation de Galet</title>
-<meta name="description" content="Apprendre Galet, le framework CSS sans classes : chaque élément avec son exemple et son code.">
 <meta name="description" content="Documentation de Galet, un framework CSS minimal sans JavaScript. Chaque élément y a son exemple affiché en vrai et son code à copier : boutons, formulaires, menus, dialogues, tableaux, thème et variables. Aussi appelée guide, référence ou manuel.">
 <link rel="stylesheet" href="../galet.min.css">
 <link rel="alternate" type="text/markdown" href="../llms.txt" title="Documentation pour agents IA">
@@ -174,7 +173,7 @@ ${s.code && s.rendu !== false ? `<div data-exemple>\n${s.code}\n</div>\n` : ''}$
 `;
 
 // 2. Doc pour agents. Format de llmstxt.org : les titres de niveau 2 sont réservés aux listes de liens.
-const classes = [...new Set([...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?<![\w\d)])\.([a-z][\w-]*)/g)].map(m => m[1]))];
+const classes = [...new Set([...css.replace(/\/\*[\s\S]*?\*\/|"[^"]*"/g, '').matchAll(/\.([a-z][\w-]*)/g)].map(m => m[1]))];
 const llms = `# Galet
 
 > Framework CSS sans JavaScript : il habille le HTML sémantique et les composants natifs du navigateur. Version ${version} (alpha), ${taille} en gzip. Ce fichier est la référence complète pour écrire une interface avec Galet.
@@ -226,7 +225,7 @@ errors.push(...await page.evaluate(({ classes, source }) => {
   const walk = rules => {
     for (const rule of rules) {
       if (rule.selectorText) {
-        let s = rule.selectorText.replace(/:not\([^()]*\)/g, '');
+        let s = rule.selectorText.replace(/:(?:not|nth-child|dir)\([^()]*\)/g, '');
         s = s.replace(/\[[^\]]+\]/g, m => { tokens.add(m); return ''; });
         s = s.replace(/\.[a-z][\w-]*/g, m => { tokens.add(m); return ''; });
         for (const [tag] of s.replace(/::?[\w-]+/g, '').matchAll(/[a-z][a-z0-9]*/g)) tokens.add(tag);

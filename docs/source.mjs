@@ -35,7 +35,7 @@ export const sections = [
     apres: `<p>L'adresse ci-dessus suit la dernière version, qui peut encore changer pendant l'alpha. Pour un site en production, copie <a href="https://github.com/edgarwe/galet/blob/main/galet.min.css">galet.min.css</a> dans ton projet.</p>`,
     regles: [
       '`header`, `main` et `footer` sont des enfants directs de `body`. Sinon la page perd sa largeur maximale et ses marges.',
-      'Si un framework impose un conteneur (`<div id="root">`), ajoute ce CSS : `#root > :is(header, main, footer) { width: min(100% - 2 * var(--space), var(--width)); margin-inline: auto; padding-block: var(--space); }`',
+      'Si un framework impose un conteneur (`<div id="root">`), mets `class="container"` sur `header`, `main` et `footer`.',
       'Des `section` qui se suivent sont déjà espacées. N\'ajoute pas de marge.',
       'En production, copie `galet.min.css` dans le projet : l\'adresse `@main` change avec chaque version.',
     ],
@@ -48,8 +48,10 @@ export const sections = [
   <label>Prénom <input autocomplete="given-name"></label>
   <label>Nom <input autocomplete="family-name"></label>
 </div>`,
+    apres: `<p>Pour centrer un bloc ailleurs que dans <code>body</code>, mets-lui <code>.container</code> : il prend la largeur de la page et ses marges.</p>`,
     regles: [
       '`.grid` : colonnes égales, 16rem au minimum, retour à la ligne automatique. Aucune media query à écrire.',
+      '`.container` : largeur maximale `--width`, centré, avec des marges. Inutile sur les `header`, `main` et `footer` placés dans `body`, qui l\'ont déjà. Sans classe, un bloc prend toute la largeur de son parent.',
       'Pour des colonnes inégales, écris ton propre `grid-template-columns`.',
     ],
   },
@@ -58,15 +60,21 @@ export const sections = [
     titre: 'Boutons',
     texte: `
       <p>Un bouton est plein par défaut. Garde ce style pour l'action principale et mets <code>.outline</code> sur les autres. Un bouton <code>reset</code> est déjà discret sans classe.</p>
+      <p><code>.secondary</code> donne un ton neutre et <code>.contrast</code> le ton le plus fort. Les deux se combinent avec <code>.outline</code> et marchent aussi sur un lien.</p>
       <p><code>aria-busy="true"</code> affiche un indicateur de chargement, sur un bouton comme sur un texte. Il n'empêche pas de recliquer : c'est à ton code de le faire.</p>`,
     code: `<button>Enregistrer</button>
+<button class="secondary">Dupliquer</button>
+<button class="contrast">Publier</button>
 <button class="outline">Annuler</button>
+<button class="outline secondary">Plus tard</button>
+<button class="outline contrast">Aperçu</button>
 <button type="reset">Effacer</button>
 <button aria-busy="true">Envoi en cours</button>
 <button disabled>Indisponible</button>
 <a href="#boutons" role="button">Lien en forme de bouton</a>`,
     regles: [
       'Une seule action pleine par groupe, les autres en `.outline`.',
+      '`.secondary` : ton neutre. `.contrast` : ton le plus fort. Combinables avec `.outline`, et valables sur `<a class="secondary">` ou `<a class="contrast">`.',
       '`type="reset"` est déjà discret : pas de `.outline`.',
       '`<input type="submit">` et `<input type="button">` ont le même style, mais préfère `<button>`.',
       '`disabled` grise et bloque le bouton. Sur un lien, `aria-disabled="true"` le grise seulement : retire aussi son `href`.',
@@ -89,6 +97,7 @@ export const sections = [
     <select><option>Révision complète</option><option>Freins</option></select>
   </label>
   <label>Message <textarea></textarea></label>
+  <label>Date <input type="date"></label>
   <label>Photo <input type="file"></label>
   <button>Envoyer</button>
 </form>`,
@@ -96,6 +105,8 @@ export const sections = [
       'Structure : `<label>Texte <input> <small>aide</small></label>`. Le `small` suit immédiatement le champ.',
       'Relie l\'aide au champ avec `aria-describedby`.',
       'Un `placeholder` ne remplace jamais le `label`.',
+      'Tous les types de champ sont stylés : `type="text"`, `type="password"`, `type="tel"`, `type="url"`, `date`, `time`, `color`, `file`, `range`, et `<select multiple>`. Galet garde les sélecteurs du navigateur.',
+      'Pour bloquer tout un groupe : `<fieldset disabled>`. Un `label` grisé seul : `aria-disabled="true"`.',
       '`input`, `select` et `textarea` font déjà 100 % de large.',
     ],
   },
@@ -104,18 +115,21 @@ export const sections = [
     titre: 'Erreurs de saisie',
     texte: `
       <p>Avec <code>required</code> ou <code>type="email"</code>, le navigateur vérifie déjà la saisie et Galet colore le champ une fois que la personne l'a rempli.</p>
-      <p>Pour une erreur trouvée par ton serveur, ajoute <code>aria-invalid="true"</code> : la bordure et le <code>small</code> qui suit passent en rouge. Avec <code>"false"</code>, la bordure devient verte.</p>`,
+      <p>Pour une erreur trouvée par ton serveur, ajoute <code>aria-invalid="true"</code> : la bordure et le <code>small</code> qui suit passent en rouge, avec une icône. Avec <code>"false"</code>, ils passent en vert.</p>`,
     code: `<label>E-mail
   <input type="email" value="camille@exemple" aria-invalid="true" aria-describedby="erreur-mail">
   <small id="erreur-mail">Il manque la fin de l'adresse, par exemple .ch</small>
 </label>
 <label>Nom
-  <input value="Camille Rochat" aria-invalid="false">
-</label>`,
+  <input value="Camille Rochat" aria-invalid="false" aria-describedby="ok-nom">
+  <small id="ok-nom">C'est noté</small>
+</label>
+<label><input type="checkbox" aria-invalid="true"> J'accepte les conditions</label>`,
     regles: [
       'Laisse d\'abord faire la validation native : `required`, `type`, `pattern`, `min`, `max`.',
       'Erreur venue du serveur : `aria-invalid="true"` sur le champ et message dans le `small` qui suit. Retire l\'attribut une fois l\'erreur corrigée.',
-      '`aria-invalid="false"` signifie « validé » et affiche une bordure verte. Ne le mets pas par défaut.',
+      'Cases et options acceptent aussi `aria-invalid="true"`. L\'icône apparaît dans les champs de texte seulement.',
+      '`aria-invalid="false"` signifie « validé » et passe au vert, `small` compris. Ne le mets pas par défaut.',
     ],
   },
   {
@@ -132,22 +146,35 @@ export const sections = [
     regles: [
       'Le champ vient avant le texte, dans le `label`.',
       'Les options d\'un même groupe partagent un `name` et vont dans `<fieldset><legend>`.',
+      'Case « en partie cochée » : `element.indeterminate = true` en JavaScript, le navigateur l\'affiche.',
       'Interrupteur : `<input type="checkbox" role="switch">`, jamais une `div`.',
     ],
   },
   {
     id: 'groupe',
     titre: 'Champ et bouton collés',
-    texte: `<p><code>role="group"</code> colle ses enfants sur une ligne. Le champ occupe la place libre et le bouton garde sa taille.</p>`,
+    texte: `<p><code>role="group"</code> colle ses enfants sur une ligne. Le champ occupe la place libre et le bouton garde sa taille. <code>role="search"</code> fait pareil, en arrondi, et <code>type="search"</code> ajoute la loupe.</p>
+      <p>Pour une série de boutons, <code>aria-current="true"</code> marque celui qui est actif.</p>`,
     code: `<form role="search">
-  <div role="group" aria-label="Recherche">
-    <input type="search" aria-label="Rechercher un vélo">
-    <button>Chercher</button>
+  <input type="search" aria-label="Rechercher un vélo">
+  <button>Chercher</button>
+</form>
+<form>
+  <div role="group" aria-label="Lettre d'information">
+    <input type="email" aria-label="E-mail" autocomplete="email">
+    <button>S'abonner</button>
   </div>
-</form>`,
+</form>
+<div role="group" aria-label="Affichage">
+  <button class="outline" aria-current="true">Jour</button>
+  <button class="outline">Semaine</button>
+  <button class="outline">Mois</button>
+</div>`,
     regles: [
       '`role="group"` : enfants collés sur une ligne. Place les champs directement dedans, sans `label` autour, et nomme-les avec `aria-label`.',
-      'N\'utilise pas `role="group"` pour autre chose : tout élément qui le porte devient une ligne.',
+      '`role="search"` sur un `form` : même chose, en arrondi. Champ et bouton directement dedans, sans `div`.',
+      'Bouton actif d\'une série : `aria-current="true"`.',
+      'N\'utilise pas `role="group"` ou `role="search"` pour autre chose : tout élément qui les porte devient une ligne.',
     ],
   },
   {
@@ -156,8 +183,10 @@ export const sections = [
     texte: `<p>Ces éléments prennent toute la largeur. Le curseur et la progression suivent la couleur de la page, alors que <code>meter</code> garde celles du navigateur : vert, jaune ou rouge selon la mesure.</p>`,
     code: `<label>Volume <input type="range" min="0" max="10" value="6"></label>
 <label>Avancement <progress value="2" max="3">2 sur 3</progress></label>
+<label>Import en cours <progress></progress></label>
 <label>Espace utilisé <meter value="0.6">60 %</meter></label>`,
     regles: [
+      'Durée inconnue : `<progress>` sans `value`, il s\'anime tout seul.',
       '`progress` pour une tâche en cours, `meter` pour une mesure. Écris la valeur en texte à l\'intérieur.',
       '`meter` garde les couleurs du navigateur, sans suivre `--accent`.',
     ],
@@ -182,8 +211,8 @@ export const sections = [
     titre: 'Navigation',
     texte: `
       <p>Un <code>nav</code> place ses enfants aux deux bouts de la ligne et passe à la ligne sur mobile. Signale la page active avec <code>aria-current="page"</code>.</p>
-      <p>Pour un fil d'Ariane, écris <code>aria-label="breadcrumb"</code> exactement ainsi, en anglais : c'est ce mot qui ajoute les barres obliques.</p>`,
-    code: `<nav aria-label="Principale">
+      <p>Pour un fil d'Ariane, écris <code>aria-label="breadcrumb"</code> exactement ainsi, en anglais : c'est ce mot qui ajoute les barres obliques. Dans un <code>aside</code>, la navigation devient verticale.</p>`,
+    code: `<nav aria-label="Atelier">
   <strong>Atelier</strong>
   <ul>
     <li><a href="#navigation" aria-current="page">Vélos</a></li>
@@ -195,11 +224,21 @@ export const sections = [
     <li><a href="#navigation">Accueil</a></li>
     <li><a href="#navigation" aria-current="page">Vélos</a></li>
   </ol>
-</nav>`,
+</nav>
+<aside>
+  <nav aria-label="Rubriques">
+    <ul>
+      <li><a href="#navigation" aria-current="page">Réglages</a></li>
+      <li><a href="#navigation">Factures</a></li>
+    </ul>
+  </nav>
+</aside>`,
     regles: [
       'Structure : `nav` avec la marque, puis une liste de liens. Un `aria-label` par `nav`.',
       'Page active : `aria-current="page"`, jamais une classe.',
       'Fil d\'Ariane : `aria-label="breadcrumb"`, mot exact à ne pas traduire.',
+      'Navigation verticale : place le `nav` dans un `aside`.',
+      'Un `nav` accepte aussi des boutons et un menu natif (`popover`).',
       'Pas de menu hamburger à ajouter : les liens passent à la ligne. S\'il y en a trop, utilise un menu natif (`popover`).',
     ],
   },
@@ -208,15 +247,23 @@ export const sections = [
     titre: 'Menu',
     texte: `
       <p>Le navigateur ouvre le menu, le ferme avec Échap ou un clic à côté, et rend le focus au bouton. Il suffit que <code>popovertarget</code> reprenne l'<code>id</code> du menu.</p>
-      <p>Pour qu'un choix ferme aussi le menu, ajoute <code>popovertargetaction="hide"</code> sur l'entrée.</p>`,
+      <p>Pour qu'un choix ferme aussi le menu, ajoute <code>popovertargetaction="hide"</code> sur l'entrée. Un menu peut aussi contenir des cases à cocher ou des options : il défile s'il est long.</p>`,
     code: `<button class="outline" popovertarget="actions">Options</button>
 <menu id="actions" popover>
   <li><button popovertarget="actions" popovertargetaction="hide">Modifier</button></li>
   <li><button popovertarget="actions" popovertargetaction="hide">Archiver</button></li>
   <li><a href="#menu">Aide</a></li>
+</menu>
+<button class="outline secondary" popovertarget="filtres">Filtrer</button>
+<menu id="filtres" popover>
+  <li><label><input type="checkbox" checked> Route</label></li>
+  <li><label><input type="checkbox"> Cargo</label></li>
+  <li><label><input type="checkbox"> Pliant</label></li>
 </menu>`,
     regles: [
       'Menu : `<button popovertarget="ID">` et `<menu id="ID" popover>` avec des `li` contenant un `button` ou un `a`.',
+      'Place le `menu` juste après son bouton : c\'est ce qui ajoute la flèche.',
+      'Choix multiple ou unique : `<li><label><input type="checkbox">` ou `type="radio"`. Entrée active : `aria-current="true"`.',
       'Aucun JavaScript pour ouvrir, fermer ou placer le menu. Pas de Floating UI ni de Popper.',
       'Une entrée ne ferme le menu que si elle porte `popovertarget="ID" popovertargetaction="hide"`.',
       'N\'ajoute pas `role="menu"` : ce rôle exige une navigation aux flèches que le HTML natif ne fournit pas.',
@@ -228,7 +275,7 @@ export const sections = [
     titre: 'Dialogue',
     texte: `
       <p><code>command="show-modal"</code> ouvre le dialogue sans JavaScript, dans Chrome et Edge 135, Firefox 144, Safari 26.2 et les versions suivantes. Pour des navigateurs plus anciens, appelle <code>showModal()</code> depuis un script.</p>
-      <p>Dans un <code>form method="dialog"</code>, chaque bouton ferme le dialogue.</p>`,
+      <p>Dans un <code>form method="dialog"</code>, chaque bouton ferme le dialogue. <code>button.close</code> affiche une croix, à placer dans l'en-tête. La page derrière ne défile plus tant que le dialogue est ouvert.</p>`,
     code: `<button command="show-modal" commandfor="annulation">Annuler la réservation</button>
 <dialog id="annulation" aria-labelledby="titre-annulation">
   <h2 id="titre-annulation">Annuler la réservation ?</h2>
@@ -237,20 +284,30 @@ export const sections = [
     <button>Annuler la réservation</button>
     <button class="outline" autofocus>La garder</button>
   </form>
+</dialog>
+<button class="outline" command="show-modal" commandfor="horaires">Voir les horaires</button>
+<dialog id="horaires" aria-labelledby="titre-horaires">
+  <header>
+    <span id="titre-horaires">Horaires</span>
+    <button class="close" aria-label="Fermer" command="close" commandfor="horaires"></button>
+  </header>
+  <p>Du mardi au samedi, de 9 h à 18 h.</p>
+  <footer><button command="close" commandfor="horaires">Compris</button></footer>
 </dialog>`,
     regles: [
       'Ouverture : `command="show-modal" commandfor="ID"`, ou `element.showModal()` pour les navigateurs d\'avant Chrome 135, Firefox 144 ou Safari 26.2.',
       'N\'écris jamais l\'attribut `open` à la main : le dialogue s\'afficherait sans fond ni piège à focus.',
       'Fermeture : un bouton dans `<form method="dialog">`. Lis le choix avec `dialog.returnValue` et la `value` du bouton.',
       'Nomme le dialogue avec `aria-labelledby`. Mets `autofocus` sur le choix sans danger.',
-      '`<header>` et `<footer>` sont stylés dans `dialog` comme dans une carte.',
+      '`<header>` écarte le titre et la croix aux deux bouts, `<footer>` aligne les boutons à la fin.',
+      'Croix : `<button class="close" aria-label="Fermer" command="close" commandfor="ID"></button>`, vide et toujours avec `aria-label`.',
       'Dans un autre formulaire du dialogue, un bouton `formmethod="dialog"` ferme sans envoyer et prend déjà le style discret.',
     ],
   },
   {
     id: 'accordeon',
     titre: 'Accordéon',
-    texte: `<p>Des <code>details</code> qui partagent le même <code>name</code> ne s'ouvrent qu'un à la fois. Sans <code>name</code>, ils sont indépendants.</p>`,
+    texte: `<p>Des <code>details</code> qui partagent le même <code>name</code> ne s'ouvrent qu'un à la fois. Sans <code>name</code>, ils sont indépendants. Avec <code>role="button"</code>, le titre prend l'allure d'un bouton et accepte les mêmes classes.</p>`,
     code: `<details name="faq" open>
   <summary>Faut-il réserver ?</summary>
   <p>Oui, la veille au plus tard.</p>
@@ -258,29 +315,37 @@ export const sections = [
 <details name="faq">
   <summary>Combien de temps dure une révision ?</summary>
   <p>Deux jours en moyenne.</p>
+</details>
+<hr>
+<details>
+  <summary role="button" class="outline">Voir les conditions</summary>
+  <p>Annulation gratuite jusqu'à la veille.</p>
 </details>`,
     regles: [
       'Accordéon : `<details><summary>`. Le même `name` n\'en laisse qu\'un d\'ouvert.',
       'Place les `details` côte à côte, sans élément entre eux, pour qu\'ils forment un bloc.',
+      'Titre en forme de bouton : `<summary role="button">`, avec `.outline`, `.secondary` ou `.contrast` au besoin.',
       'L\'animation est déjà là. N\'en ajoute pas en JavaScript.',
     ],
   },
   {
     id: 'tableau',
     titre: 'Tableau',
-    texte: `<p>Entoure un tableau large de <code>.scroll</code> : c'est lui qui défile sur mobile, pas la page. <code>tabindex</code>, <code>role</code> et <code>aria-label</code> permettent de le faire défiler au clavier.</p>`,
+    texte: `<p>Entoure un tableau large de <code>.scroll</code> : c'est lui qui défile sur mobile, pas la page. <code>tabindex</code>, <code>role</code> et <code>aria-label</code> permettent de le faire défiler au clavier. <code>.striped</code> colore une ligne sur deux.</p>`,
     code: `<div class="scroll" role="region" aria-label="Réparations du jour" tabindex="0">
-  <table>
+  <table class="striped">
     <caption>Réparations du jour</caption>
     <thead><tr><th scope="col">Vélo</th><th scope="col">Travail</th><th scope="col">Prix</th></tr></thead>
     <tbody>
       <tr><td>Randonneuse</td><td>Révision</td><td>120 CHF</td></tr>
       <tr><td>Cargo</td><td>Freins</td><td>85 CHF</td></tr>
     </tbody>
+    <tfoot><tr><th scope="row" colspan="2">Total</th><td>205 CHF</td></tr></tfoot>
   </table>
 </div>`,
     regles: [
       'Entoure tout tableau large de `<div class="scroll" role="region" aria-label="…" tabindex="0">`.',
+      '`<table class="striped">` : une ligne sur deux colorée. `tfoot` : total, séparé et en gras.',
       'Écris `thead`, `tbody`, `caption` et `scope`. Les chiffres sont déjà alignés entre eux.',
     ],
   },
@@ -293,15 +358,37 @@ export const sections = [
   <p>Dix minutes par mois suffisent.</p>
 </hgroup>
 <p>Un <a href="#texte">lien</a>, un mot <strong>important</strong>, un passage <mark>surligné</mark>, du <code>code</code> et la touche <kbd>Échap</kbd>.</p>
-<blockquote><p>Une chaîne propre s'use moins vite.</p></blockquote>
+<p>Prix : <del>95 CHF</del> <ins>85 CHF</ins>, <abbr title="taxe sur la valeur ajoutée">TVA</abbr> comprise. H<sub>2</sub>O, 25 m<sup>2</sup>.</p>
+<blockquote><p>Une chaîne propre s'use moins vite.</p><footer><cite>Le carnet de l'atelier</cite></footer></blockquote>
+<address>Rue du Lac 4, Lausanne</address>
 <ul><li>Dégraisser</li><li>Sécher</li><li>Huiler</li></ul>
 <dl><dt>Cassette</dt><dd>Les pignons de la roue arrière.</dd></dl>
 <hr>
 <pre><code>npm run build</code></pre>`,
     regles: [
       'Aussi stylés sans classe : `<h1>` à `<h6>` (`<h4>`, `<h5>`), `<ol>`, `<samp>`, `<figure>`, `<figcaption>`, `<img>`, `<svg>`, `<video>`, `<canvas>`, `<iframe>`.',
+      'Source d\'une citation : `<blockquote>…<footer><cite>`. Texte ajouté ou retiré : `<ins>` et `<del>`. Sigle : `<abbr title="…">`.',
+      'Un `<svg>` sans attribut `fill` prend la couleur du texte. Pour une icône au trait, écris `fill="none"` sur le `svg`.',
+      '`hidden` cache toujours l\'élément, même si ton CSS change son `display`.',
+      'Écriture de droite à gauche : `dir="rtl"` sur `html`, la mise en page suit.',
       'Choisis le niveau de titre selon le plan de la page, jamais selon sa taille.',
       'Les images et vidéos ne débordent jamais. N\'ajoute pas `max-width`.',
+    ],
+  },
+  {
+    id: 'infobulle',
+    titre: 'Infobulle',
+    texte: `<p><code>data-tooltip</code> affiche un court texte au survol et au clavier. <code>data-placement</code> le place en bas, à gauche ou à droite, sinon il va au-dessus.</p>`,
+    code: `<button data-tooltip="Enregistre le brouillon">Haut</button>
+<button class="outline" data-tooltip="Sous le bouton" data-placement="bottom">Bas</button>
+<button class="outline" data-tooltip="Avant" data-placement="left">Gauche</button>
+<button class="outline" data-tooltip="Après" data-placement="right">Droite</button>
+<p>Le <span data-tooltip="Changement de vitesse" tabindex="0">dérailleur</span> se règle en dix minutes.</p>`,
+    regles: [
+      'Infobulle : `data-tooltip="texte court"`, avec `data-placement="bottom"`, `"left"` ou `"right"` au besoin.',
+      'Sur un texte, ajoute `tabindex="0"` pour le clavier.',
+      'Ne mets jamais une information indispensable dans une infobulle : elle n\'apparaît pas au toucher et n\'est pas lue partout. Un bouton sans texte garde son `aria-label`.',
+      'Une infobulle est coupée dans un conteneur qui défile (`.scroll`) et au bord de l\'écran : change alors `data-placement`. Pour un contenu riche, utilise `popover`.',
     ],
   },
   {

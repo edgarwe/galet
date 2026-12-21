@@ -64,7 +64,7 @@
 }</code></pre>
         <p><button class="outline" id="defaut">Couleurs par défaut</button></p>
         <div class="scroll">
-        <table>
+        <table class="striped">
           <caption>Réparations du jour (données d'exemple)</caption>
           <thead><tr><th scope="col">Vélo</th><th scope="col">Travail</th><th scope="col">Prix</th></tr></thead>
           <tbody>
@@ -72,6 +72,7 @@
             <tr><td>Cargo</td><td>Freins</td><td>85 CHF</td></tr>
             <tr><td>Pliant</td><td>Chambre à air</td><td>25 CHF</td></tr>
           </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total</th><td>230 CHF</td></tr></tfoot>
         </table>
         </div>
         <label>Avancement <progress value="2" max="3">2 sur 3</progress></label>
@@ -86,21 +87,23 @@
         <h3>Actions</h3>
         <p><button id="ouvrir">Ouvrir un dialogue</button> <button class="outline" popovertarget="menu">Ouvrir un menu</button></p>
         <p><button aria-busy="true">Envoi en cours</button> <button disabled>Indisponible</button></p>
-        <form role="search" id="recherche"><div role="group"><input id="q" type="search" aria-label="Rechercher" placeholder="Rechercher un vélo"><button>Chercher</button></div></form>
+        <p><button class="secondary">Neutre</button> <button class="contrast" data-tooltip="Une infobulle, sans JavaScript">Contraste</button></p>
+        <form role="search" id="recherche"><input id="q" type="search" aria-label="Rechercher" placeholder="Rechercher un vélo"><button>Chercher</button></form>
+        <div role="group" aria-label="Affichage"><button class="outline" aria-current="true">Jour</button><button class="outline">Semaine</button><button class="outline">Mois</button></div>
         <menu id="menu" popover>
           <li><button popovertarget="menu" popovertargetaction="hide">Modifier</button></li>
           <li><button popovertarget="menu" popovertargetaction="hide">Dupliquer</button></li>
           <li><button popovertarget="menu" popovertargetaction="hide">Archiver</button></li>
         </menu>
         <dialog id="dialogue" aria-labelledby="dt">
-          <h2 id="dt">Annuler la réservation ?</h2>
+          <header><span id="dt">Annuler la réservation ?</span><button class="close" id="fermer" aria-label="Fermer"></button></header>
           <p>Le créneau sera proposé à quelqu'un d'autre.</p>
           <form method="dialog"><button>Annuler la réservation</button> <button class="outline" autofocus>La garder</button></form>
         </dialog>
       </div>
       <div>
         <h3>Accordéon</h3>
-        <details name="faq" open><summary>Faut-il apprendre des classes ?</summary><p>Presque pas. Il y en a trois : <code>.grid</code>, <code>.outline</code> et <code>.scroll</code>.</p></details>
+        <details name="faq" open><summary>Faut-il apprendre des classes ?</summary><p>Presque pas. Il y en a huit, toutes facultatives, comme <code>.grid</code> pour les colonnes ou <code>.outline</code> pour un bouton discret.</p></details>
         <details name="faq"><summary>Comment forcer le thème sombre ?</summary><p>Ajoute <code>data-theme="dark"</code> sur <code>&lt;html&gt;</code> ou sur n'importe quel bloc.</p></details>
         <details name="faq"><summary>Comment remplacer un style ?</summary><p>Écris ta règle normalement. Les couches CSS lui donnent toujours la priorité.</p></details>
       </div>
@@ -180,6 +183,7 @@
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', afficher);
   afficher();
+  $('fermer').addEventListener('click', () => $('dialogue').close());
   $('ouvrir').addEventListener('click', () => $('dialogue').showModal());
   $('resa').addEventListener('submit', e => { e.preventDefault(); $('etat').textContent = 'Démonstration : rien n\'a été envoyé.'; });
   $('recherche').addEventListener('submit', e => e.preventDefault());
