@@ -172,38 +172,27 @@ ${s.code && s.rendu !== false ? `<div data-exemple>\n${s.code}\n</div>\n` : ''}$
 </html>
 `;
 
-// 2. Doc pour agents. Format de llmstxt.org : les titres de niveau 2 sont réservés aux listes de liens.
+// 2. Doc pour agents. En anglais et sans exemples séparés : c'est ce qui coûte le moins de tokens.
+// Format de llmstxt.org : les titres de niveau 2 sont réservés aux listes de liens.
 const classes = [...new Set([...css.replace(/\/\*[\s\S]*?\*\/|"[^"]*"/g, '').matchAll(/\.([a-z][\w-]*)/g)].map(m => m[1]))];
+const defauts = new Map([...css.matchAll(/^ {4}(--[\w-]+): (.+);$/gm)].map(m => [m[1], m[2]]));
+const agent = s => s.trim().replace(/\{\{(--[\w-]+)\}\}/g, (_, name) => {
+  if (!defauts.has(name)) throw new Error(`docs/source.mjs demande la valeur de ${name}, absente de galet.css`);
+  return defauts.get(name);
+});
 const llms = `# Galet
 
-> Framework CSS sans JavaScript : il habille le HTML sémantique et les composants natifs du navigateur. Version ${version} (alpha), ${taille} en gzip. Ce fichier est la référence complète pour écrire une interface avec Galet.
+> CSS framework without JavaScript: it styles semantic HTML and native browser components. Version ${version}, ${taille.replace(',', '.').replace('Ko', 'kB')} gzip. This file is the complete reference. Write UI text in the project's language.
 
-### Règles à toujours suivre
+- Write the right HTML element first: it is styled without classes. The only classes are ${classes.map(c => `\`.${c}\``).join(' ')}. Never invent any, nor use Pico, Bootstrap or Tailwind ones.
+- State goes in attributes (\`aria-invalid\`, \`aria-busy\`, \`aria-current\`, \`disabled\`), not classes. No JS for what the browser does.
+${sections.filter(s => s.agent).map(s => agent(s.agent)).join('\n')}
+- Before finishing: every field has a \`label\` or \`aria-label\`; every id reference exists and is unique; check light, dark and 360px.
 
-1. Écris d'abord le bon élément HTML. Galet le stylise sans classe.
-2. Seules ces classes existent : ${classes.map(c => `\`.${c}\``).join(', ')}. N'en invente pas, et n'utilise ni celles de Pico, ni celles de Bootstrap ou Tailwind.
-3. Utilise \`dialog\`, \`popover\` et \`details\` natifs. N'écris pas de JavaScript pour ce que le navigateur sait faire.
-4. Personnalise avec les variables CSS, jamais avec des couleurs en dur.
-5. Laisse ton CSS hors de \`@layer\` : il gagne toujours, sans \`!important\`.
-6. L'état passe par les attributs : \`aria-invalid\`, \`aria-busy\`, \`aria-current\`, \`disabled\`. Ils portent à la fois le style et l'accessibilité.
+## Optional
 
-${sections.filter(s => s.regles).map(s => `### ${s.titre}
-
-${s.regles.map(r => `- ${r}`).join('\n')}
-${s.code ? `\n\`\`\`${s.langue ?? 'html'}\n${s.code}\n\`\`\`\n` : ''}${s.apres?.includes('{{variables}}') ? `\n${variables}\n` : ''}`).join('\n')}
-### Avant de rendre ton travail
-
-- Aucune classe Galet inventée, aucun \`style="…"\` pour ce qu'une variable règle.
-- \`header\`, \`main\` et \`footer\` sont directement dans \`body\`, ou le conteneur a son CSS.
-- Chaque champ a un nom : un \`label\`, ou un \`aria-label\` dans un groupe.
-- Chaque \`popovertarget\`, \`commandfor\`, \`aria-describedby\` et \`aria-labelledby\` pointe vers un \`id\` qui existe et qui est unique.
-- La page est lisible en clair, en sombre et à 360 px de large.
-
-## Ressources
-
-- [CSS source](https://raw.githubusercontent.com/edgarwe/galet/main/galet.css): lisible et commenté, à lire en cas de doute sur un style
-- [CSS minifié](https://raw.githubusercontent.com/edgarwe/galet/main/galet.min.css): fichier à copier dans un projet
-- [Page de démonstration](https://raw.githubusercontent.com/edgarwe/galet/main/index.html): une page complète, à prendre comme modèle
+- [Demo page](https://raw.githubusercontent.com/edgarwe/galet/main/index.html): full example
+- [CSS source](https://raw.githubusercontent.com/edgarwe/galet/main/galet.css): if a style is unclear
 `;
 
 // 3. Vérifier que les docs et le CSS sont d'accord
@@ -212,10 +201,11 @@ const known = new Set([...css.matchAll(/^ {4}(--[\w-]+):/gm)].map(m => m[1]));
 for (const [name, text] of [['docs/index.html', html], ['llms.txt', llms]]) {
   for (const [, v] of text.matchAll(/(?<![\w-])(--[a-z][\w-]*)/g)) if (!known.has(v)) errors.push(`${name} cite ${v}, absente de galet.css`);
 }
+for (const v of known) if (!llms.includes(`\`${v}`)) errors.push(`${v} existe dans galet.css, mais aucun champ « agent » de docs/source.mjs ne l'explique`);
 const browser = await chromium.launch({ channel: 'chrome', executablePath: process.env.CHROME });
 const page = await browser.newPage();
 await page.setContent(html.replace(/<link rel="stylesheet"[^>]*>/, () => `<style id="galet">${css}</style>`));
-errors.push(...await page.evaluate(({ classes, source }) => {
+errors.push(...await page.evaluate(({ classes, source, llms }) => {
   const errors = [];
   const examples = [...document.querySelectorAll('[data-exemple]')];
   const shown = token => examples.some(e => e.querySelector(token));
@@ -235,6 +225,8 @@ errors.push(...await page.evaluate(({ classes, source }) => {
   };
   walk(document.getElementById('galet').sheet.cssRules);
   for (const token of tokens) {
+    // Les agents connaissent déjà les balises HTML, mais chaque attribut doit leur être expliqué
+    if (token.startsWith('[') && !token.match(/[\w-]+/g).every(part => llms.includes(part))) errors.push(`galet.css stylise ${token}, qu'aucun champ « agent » de docs/source.mjs n'explique`);
     const text = /^[a-z]/.test(token) ? new RegExp(`<${token}[ >]`) : token.startsWith('[') ? token.slice(1, -1) : token;
     if (!shown(token) && !(text instanceof RegExp ? text.test(source) : source.includes(text))) errors.push(`galet.css stylise ${token}, absent de docs/source.mjs`);
   }
@@ -250,7 +242,7 @@ errors.push(...await page.evaluate(({ classes, source }) => {
   }
   for (const a of document.querySelectorAll('a[href^="#"]')) if (!ids.includes(a.hash.slice(1))) errors.push(`Le lien ${a.hash} ne pointe vers rien`);
   return errors;
-}, { classes, source: sections.flatMap(s => [s.texte, s.code, s.apres, ...(s.regles ?? [])]).join('\n') }));
+}, { classes, llms, source: sections.flatMap(s => [s.texte, s.code, s.apres, s.agent]).join('\n').replaceAll('&lt;', '<').replaceAll('&gt;', '>') }));
 await browser.close();
 if (errors.length) throw new Error(`Les docs ne correspondent plus à galet.css :\n- ${[...new Set(errors)].join('\n- ')}`);
 

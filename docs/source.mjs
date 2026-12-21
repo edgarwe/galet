@@ -1,9 +1,9 @@
 // Source unique des deux docs. `npm run build` en tire docs/index.html (humains) et llms.txt (agents IA).
 //
 // texte  : HTML, pour les humains
-// regles : Markdown, pour les agents
-// code   : l'exemple, identique dans les deux docs. Il est affiché en vrai, sauf si `rendu` vaut false.
-// {{variables}}, {{version}} et {{taille}} sont remplacés à la génération.
+// agent  : Markdown très court, en anglais (moins de tokens), pour llms.txt
+// code   : l'exemple de la doc pour humains, affiché en vrai sauf si `rendu` vaut false
+// {{variables}}, {{version}}, {{taille}} et {{--nom-de-variable}} sont remplacés à la génération.
 
 const brut = 'https://raw.githubusercontent.com/edgarwe/galet/main/llms.txt';
 
@@ -33,12 +33,10 @@ export const sections = [
 </html>`,
     rendu: false,
     apres: `<p>L'adresse ci-dessus suit la dernière version, qui peut encore changer pendant l'alpha. Pour un site en production, copie <a href="https://github.com/edgarwe/galet/blob/main/galet.min.css">galet.min.css</a> dans ton projet.</p>`,
-    regles: [
-      '`header`, `main` et `footer` sont des enfants directs de `body`. Sinon la page perd sa largeur maximale et ses marges.',
-      'Si un framework impose un conteneur (`<div id="root">`), mets `class="container"` sur `header`, `main` et `footer`.',
-      'Des `section` qui se suivent sont déjà espacées. N\'ajoute pas de marge.',
-      'En production, copie `galet.min.css` dans le projet : l\'adresse `@main` change avec chaque version.',
-    ],
+    agent: `
+- Setup: \`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css">\` plus the viewport meta. \`@main\` changes with each release: in production, copy the file into the project.
+- Page: \`<body><header>…</header><main><section>…</section></main><footer>…</footer></body>\`. \`header\`, \`main\`, \`footer\` directly in \`body\` get max width and margins; \`section\`s are already spaced.
+- If a framework forces a wrapper (\`<div id="root">\`), put \`class="container"\` on \`header\`, \`main\` and \`footer\`.`,
   },
   {
     id: 'colonnes',
@@ -49,11 +47,8 @@ export const sections = [
   <label>Nom <input autocomplete="family-name"></label>
 </div>`,
     apres: `<p>Pour centrer un bloc ailleurs que dans <code>body</code>, mets-lui <code>.container</code> : il prend la largeur de la page et ses marges.</p>`,
-    regles: [
-      '`.grid` : colonnes égales, 16rem au minimum, retour à la ligne automatique. Aucune media query à écrire.',
-      '`.container` : largeur maximale `--width`, centré, avec des marges. Inutile sur les `header`, `main` et `footer` placés dans `body`, qui l\'ont déjà. Sans classe, un bloc prend toute la largeur de son parent.',
-      'Pour des colonnes inégales, écris ton propre `grid-template-columns`.',
-    ],
+    agent: `
+- Columns: \`<div class="grid">\`, equal, 16rem min, wraps by itself, no media query. Unequal columns: write your own \`grid-template-columns\`. \`.container\`: centered at \`--width\`.`,
   },
   {
     id: 'boutons',
@@ -72,16 +67,10 @@ export const sections = [
 <button aria-busy="true">Envoi en cours</button>
 <button disabled>Indisponible</button>
 <a href="#boutons" role="button">Lien en forme de bouton</a>`,
-    regles: [
-      'Une seule action pleine par groupe, les autres en `.outline`.',
-      '`.secondary` : ton neutre. `.contrast` : ton le plus fort. Combinables avec `.outline`, et valables sur `<a class="secondary">` ou `<a class="contrast">`.',
-      '`type="reset"` est déjà discret : pas de `.outline`.',
-      '`<input type="submit">` et `<input type="button">` ont le même style, mais préfère `<button>`.',
-      '`disabled` grise et bloque le bouton. Sur un lien, `aria-disabled="true"` le grise seulement : retire aussi son `href`.',
-      'Dans un formulaire, un bouton qui n\'envoie rien porte `type="button"`.',
-      'Lien en forme de bouton : `<a role="button" href="…">`. Un lecteur d\'écran l\'annonce comme un bouton, donc préfère un lien normal quand le style n\'est pas indispensable.',
-      '`aria-busy="true"` affiche l\'indicateur, y compris sur un `<p>`. Il ne bloque pas les clics : fais-le en JavaScript, et retire l\'attribut à la fin.',
-    ],
+    agent: `
+- Buttons: solid by default. One solid per group, \`.outline\` for the others. \`.secondary\` = neutral, \`.contrast\` = strongest; both combine with \`.outline\` and work on \`<a>\`. \`type="reset"\` is already outlined. \`<input type="submit">\` and \`type="button"\` look the same as \`<button>\`.
+- Link as button: \`<a role="button" href>\`, only if the look is needed (announced as a button). Disabled link: \`aria-disabled="true"\` and remove \`href\`.
+- Loading: \`aria-busy="true"\` on a button or text. It does not block clicks: do that in JS.`,
   },
   {
     id: 'champs',
@@ -101,14 +90,9 @@ export const sections = [
   <label>Photo <input type="file"></label>
   <button>Envoyer</button>
 </form>`,
-    regles: [
-      'Structure : `<label>Texte <input> <small>aide</small></label>`. Le `small` suit immédiatement le champ.',
-      'Relie l\'aide au champ avec `aria-describedby`.',
-      'Un `placeholder` ne remplace jamais le `label`.',
-      'Tous les types de champ sont stylés : `type="text"`, `type="password"`, `type="tel"`, `type="url"`, `date`, `time`, `color`, `file`, `range`, et `<select multiple>`. Galet garde les sélecteurs du navigateur.',
-      'Pour bloquer tout un groupe : `<fieldset disabled>`. Un `label` grisé seul : `aria-disabled="true"`.',
-      '`input`, `select` et `textarea` font déjà 100 % de large.',
-    ],
+    agent: `
+- Field: \`<label>Email <input type="email" aria-describedby="h"><small id="h">help</small></label>\`. \`small\` comes right after the field. Fields are already full width. All native types are styled (\`type="text"\`, \`type="password"\`, \`type="tel"\`, \`type="url"\`, date, color, file, \`<select multiple>\`…).
+- Disable a group: \`<fieldset disabled>\`.`,
   },
   {
     id: 'erreurs',
@@ -125,12 +109,8 @@ export const sections = [
   <small id="ok-nom">C'est noté</small>
 </label>
 <label><input type="checkbox" aria-invalid="true"> J'accepte les conditions</label>`,
-    regles: [
-      'Laisse d\'abord faire la validation native : `required`, `type`, `pattern`, `min`, `max`.',
-      'Erreur venue du serveur : `aria-invalid="true"` sur le champ et message dans le `small` qui suit. Retire l\'attribut une fois l\'erreur corrigée.',
-      'Cases et options acceptent aussi `aria-invalid="true"`. L\'icône apparaît dans les champs de texte seulement.',
-      '`aria-invalid="false"` signifie « validé » et passe au vert, `small` compris. Ne le mets pas par défaut.',
-    ],
+    agent: `
+- Errors: native validation (\`required\`, \`type\`, \`pattern\`) is already styled. Server error: \`aria-invalid="true"\` on the field, message in the \`small\` after it; remove the attribute once fixed. \`aria-invalid="false"\` = validated, green: never set it by default.`,
   },
   {
     id: 'choix',
@@ -143,12 +123,8 @@ export const sections = [
 </fieldset>
 <label><input type="checkbox"> J'accepte les conditions</label>
 <label><input type="checkbox" role="switch" checked> Me prévenir par SMS</label>`,
-    regles: [
-      'Le champ vient avant le texte, dans le `label`.',
-      'Les options d\'un même groupe partagent un `name` et vont dans `<fieldset><legend>`.',
-      'Case « en partie cochée » : `element.indeterminate = true` en JavaScript, le navigateur l\'affiche.',
-      'Interrupteur : `<input type="checkbox" role="switch">`, jamais une `div`.',
-    ],
+    agent: `
+- Choices: \`<fieldset><legend>Slot</legend><label><input type="radio" name="s"> Morning</label>…</fieldset>\`, input before text. Switch: \`<input type="checkbox" role="switch">\`.`,
   },
   {
     id: 'groupe',
@@ -170,12 +146,8 @@ export const sections = [
   <button class="outline">Semaine</button>
   <button class="outline">Mois</button>
 </div>`,
-    regles: [
-      '`role="group"` : enfants collés sur une ligne. Place les champs directement dedans, sans `label` autour, et nomme-les avec `aria-label`.',
-      '`role="search"` sur un `form` : même chose, en arrondi. Champ et bouton directement dedans, sans `div`.',
-      'Bouton actif d\'une série : `aria-current="true"`.',
-      'N\'utilise pas `role="group"` ou `role="search"` pour autre chose : tout élément qui les porte devient une ligne.',
-    ],
+    agent: `
+- Joined row: \`<div role="group" aria-label="…"><input aria-label="…"><button>…</button></div>\`, no \`label\` inside. \`<form role="search">\`: same, rounded, input and button directly inside. Active button: \`aria-current="true"\`. Any element with these two roles becomes a row.`,
   },
   {
     id: 'mesures',
@@ -185,11 +157,8 @@ export const sections = [
 <label>Avancement <progress value="2" max="3">2 sur 3</progress></label>
 <label>Import en cours <progress></progress></label>
 <label>Espace utilisé <meter value="0.6">60 %</meter></label>`,
-    regles: [
-      'Durée inconnue : `<progress>` sans `value`, il s\'anime tout seul.',
-      '`progress` pour une tâche en cours, `meter` pour une mesure. Écris la valeur en texte à l\'intérieur.',
-      '`meter` garde les couleurs du navigateur, sans suivre `--accent`.',
-    ],
+    agent: `
+- \`<progress value max>\` for a task (no \`value\` = animated, unknown duration), \`<meter>\` for a measure (keeps browser colors), \`<input type="range">\`. All full width.`,
   },
   {
     id: 'carte',
@@ -200,11 +169,8 @@ export const sections = [
   <p>Révision complète, prête jeudi.</p>
   <footer><button class="outline">Voir le détail</button></footer>
 </article>`,
-    regles: [
-      'Carte : `<article>`, avec `header` et `footer` facultatifs.',
-      'N\'imbrique pas les cartes : elles ont le même fond et se confondent.',
-      'Tout `article` devient une carte. Pour un long texte sans fond, utilise `section`.',
-    ],
+    agent: `
+- Card: \`<article>\` with optional \`<header>\` and \`<footer>\`. Every \`article\` is a card: use \`section\` for plain long text. Do not nest cards (same background).`,
   },
   {
     id: 'navigation',
@@ -233,14 +199,9 @@ export const sections = [
     </ul>
   </nav>
 </aside>`,
-    regles: [
-      'Structure : `nav` avec la marque, puis une liste de liens. Un `aria-label` par `nav`.',
-      'Page active : `aria-current="page"`, jamais une classe.',
-      'Fil d\'Ariane : `aria-label="breadcrumb"`, mot exact à ne pas traduire.',
-      'Navigation verticale : place le `nav` dans un `aside`.',
-      'Un `nav` accepte aussi des boutons et un menu natif (`popover`).',
-      'Pas de menu hamburger à ajouter : les liens passent à la ligne. S\'il y en a trop, utilise un menu natif (`popover`).',
-    ],
+    agent: `
+- Nav: \`<nav aria-label="…"><strong>Brand</strong><ul><li><a href aria-current="page">…</a></li></ul></nav>\`. Active page: \`aria-current\`, never a class. Vertical: put \`nav\` in \`<aside>\`. Links wrap: no hamburger; if too many, use a menu.
+- Breadcrumb: \`<nav aria-label="breadcrumb"><ol>\`, this exact word, never translated.`,
   },
   {
     id: 'menu',
@@ -260,15 +221,8 @@ export const sections = [
   <li><label><input type="checkbox"> Cargo</label></li>
   <li><label><input type="checkbox"> Pliant</label></li>
 </menu>`,
-    regles: [
-      'Menu : `<button popovertarget="ID">` et `<menu id="ID" popover>` avec des `li` contenant un `button` ou un `a`.',
-      'Place le `menu` juste après son bouton : c\'est ce qui ajoute la flèche.',
-      'Choix multiple ou unique : `<li><label><input type="checkbox">` ou `type="radio"`. Entrée active : `aria-current="true"`.',
-      'Aucun JavaScript pour ouvrir, fermer ou placer le menu. Pas de Floating UI ni de Popper.',
-      'Une entrée ne ferme le menu que si elle porte `popovertarget="ID" popovertargetaction="hide"`.',
-      'N\'ajoute pas `role="menu"` : ce rôle exige une navigation aux flèches que le HTML natif ne fournit pas.',
-      '`popover` fonctionne aussi sur une `div`, pour une bulle d\'information.',
-    ],
+    agent: `
+- Menu: \`<button popovertarget="m">…</button><menu id="m" popover><li><button popovertarget="m" popovertargetaction="hide">Edit</button></li><li><a href>…</a></li></menu>\`. \`menu\` right after its button (adds the arrow). Without \`popovertargetaction="hide"\` an item does not close it. Choices: \`<li><label><input type="checkbox"> …</label></li>\`. Active item: \`aria-current="true"\`. No JS, no positioning library, no \`role="menu"\`. \`popover\` also works on a \`div\`.`,
   },
   {
     id: 'dialogue',
@@ -294,15 +248,9 @@ export const sections = [
   <p>Du mardi au samedi, de 9 h à 18 h.</p>
   <footer><button command="close" commandfor="horaires">Compris</button></footer>
 </dialog>`,
-    regles: [
-      'Ouverture : `command="show-modal" commandfor="ID"`, ou `element.showModal()` pour les navigateurs d\'avant Chrome 135, Firefox 144 ou Safari 26.2.',
-      'N\'écris jamais l\'attribut `open` à la main : le dialogue s\'afficherait sans fond ni piège à focus.',
-      'Fermeture : un bouton dans `<form method="dialog">`. Lis le choix avec `dialog.returnValue` et la `value` du bouton.',
-      'Nomme le dialogue avec `aria-labelledby`. Mets `autofocus` sur le choix sans danger.',
-      '`<header>` écarte le titre et la croix aux deux bouts, `<footer>` aligne les boutons à la fin.',
-      'Croix : `<button class="close" aria-label="Fermer" command="close" commandfor="ID"></button>`, vide et toujours avec `aria-label`.',
-      'Dans un autre formulaire du dialogue, un bouton `formmethod="dialog"` ferme sans envoyer et prend déjà le style discret.',
-    ],
+    agent: `
+- Dialog: \`<button command="show-modal" commandfor="d">…</button><dialog id="d" aria-labelledby="t"><header><span id="t">Title</span><button class="close" aria-label="Close" command="close" commandfor="d"></button></header><p>…</p><footer>buttons</footer></dialog>\`. The \`.close\` button stays empty and needs \`aria-label\`.
+- \`command\` needs Chrome 135, Firefox 144, Safari 26.2; before that, call \`showModal()\`. Never write the \`open\` attribute by hand. Buttons in \`<form method="dialog">\` close it, choice in \`returnValue\`; \`formmethod="dialog"\` closes without sending and is already outlined. \`autofocus\` on the safe choice.`,
   },
   {
     id: 'accordeon',
@@ -321,12 +269,8 @@ export const sections = [
   <summary role="button" class="outline">Voir les conditions</summary>
   <p>Annulation gratuite jusqu'à la veille.</p>
 </details>`,
-    regles: [
-      'Accordéon : `<details><summary>`. Le même `name` n\'en laisse qu\'un d\'ouvert.',
-      'Place les `details` côte à côte, sans élément entre eux, pour qu\'ils forment un bloc.',
-      'Titre en forme de bouton : `<summary role="button">`, avec `.outline`, `.secondary` ou `.contrast` au besoin.',
-      'L\'animation est déjà là. N\'en ajoute pas en JavaScript.',
-    ],
+    agent: `
+- Accordion: adjacent \`<details name="g"><summary>…</summary>…</details>\`; same \`name\` = one open at a time. Already animated. Button look: \`<summary role="button" class="outline">\`.`,
   },
   {
     id: 'tableau',
@@ -343,16 +287,14 @@ export const sections = [
     <tfoot><tr><th scope="row" colspan="2">Total</th><td>205 CHF</td></tr></tfoot>
   </table>
 </div>`,
-    regles: [
-      'Entoure tout tableau large de `<div class="scroll" role="region" aria-label="…" tabindex="0">`.',
-      '`<table class="striped">` : une ligne sur deux colorée. `tfoot` : total, séparé et en gras.',
-      'Écris `thead`, `tbody`, `caption` et `scope`. Les chiffres sont déjà alignés entre eux.',
-    ],
+    agent: `
+- Table: \`<div class="scroll" role="region" aria-label="…" tabindex="0"><table class="striped">\`, with \`caption\`, \`thead\`, \`tbody\`, \`tfoot\` (total, bold), \`scope\`. \`.scroll\` makes it scroll on mobile; \`.striped\` is optional.`,
   },
   {
     id: 'texte',
     titre: 'Texte',
-    texte: `<p>Titres, listes, citations et code n'ont besoin de rien. Regroupe un titre et son sous-titre dans <code>hgroup</code>.</p>`,
+    texte: `<p>Titres, listes, citations et code n'ont besoin de rien. Regroupe un titre et son sous-titre dans <code>hgroup</code>.</p>
+      <p>Galet habille aussi <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>, <code>&lt;h4&gt;</code>, <code>&lt;h5&gt;</code>, <code>&lt;h6&gt;</code>, <code>&lt;samp&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code> et les médias : <code>&lt;img&gt;</code>, <code>&lt;svg&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code>, <code>&lt;iframe&gt;</code>. Un média ne déborde jamais de son conteneur.</p>`,
     code: `<hgroup>
   <h3>Entretenir sa chaîne</h3>
   <p>Dix minutes par mois suffisent.</p>
@@ -365,15 +307,9 @@ export const sections = [
 <dl><dt>Cassette</dt><dd>Les pignons de la roue arrière.</dd></dl>
 <hr>
 <pre><code>npm run build</code></pre>`,
-    regles: [
-      'Aussi stylés sans classe : `<h1>` à `<h6>` (`<h4>`, `<h5>`), `<ol>`, `<samp>`, `<figure>`, `<figcaption>`, `<img>`, `<svg>`, `<video>`, `<canvas>`, `<iframe>`.',
-      'Source d\'une citation : `<blockquote>…<footer><cite>`. Texte ajouté ou retiré : `<ins>` et `<del>`. Sigle : `<abbr title="…">`.',
-      'Un `<svg>` sans attribut `fill` prend la couleur du texte. Pour une icône au trait, écris `fill="none"` sur le `svg`.',
-      '`hidden` cache toujours l\'élément, même si ton CSS change son `display`.',
-      'Écriture de droite à gauche : `dir="rtl"` sur `html`, la mise en page suit.',
-      'Choisis le niveau de titre selon le plan de la page, jamais selon sa taille.',
-      'Les images et vidéos ne débordent jamais. N\'ajoute pas `max-width`.',
-    ],
+    agent: `
+- Text: headings, lists, \`dl\`, \`blockquote\` (source in \`<footer><cite>\`), \`figure\`, \`pre\`, \`code\`, \`kbd\`, \`mark\`, \`ins\`, \`del\`, \`abbr\` need nothing. Title + subtitle: \`<hgroup><h1>…</h1><p>…</p></hgroup>\`. Media never overflows.
+- \`<svg>\` without \`fill\` takes the text color: put \`fill="none"\` on line icons. \`hidden\` always hides, whatever your \`display\`. RTL: \`dir="rtl"\` on \`html\`.`,
   },
   {
     id: 'infobulle',
@@ -384,12 +320,8 @@ export const sections = [
 <button class="outline" data-tooltip="Avant" data-placement="left">Gauche</button>
 <button class="outline" data-tooltip="Après" data-placement="right">Droite</button>
 <p>Le <span data-tooltip="Changement de vitesse" tabindex="0">dérailleur</span> se règle en dix minutes.</p>`,
-    regles: [
-      'Infobulle : `data-tooltip="texte court"`, avec `data-placement="bottom"`, `"left"` ou `"right"` au besoin.',
-      'Sur un texte, ajoute `tabindex="0"` pour le clavier.',
-      'Ne mets jamais une information indispensable dans une infobulle : elle n\'apparaît pas au toucher et n\'est pas lue partout. Un bouton sans texte garde son `aria-label`.',
-      'Une infobulle est coupée dans un conteneur qui défile (`.scroll`) et au bord de l\'écran : change alors `data-placement`. Pour un contenu riche, utilise `popover`.',
-    ],
+    agent: `
+- Tooltip: \`data-tooltip="short text"\`, optional \`data-placement="bottom"\`, \`"left"\` or \`"right"\`. Add \`tabindex="0"\` on text. Never for essential information (absent on touch). Clipped inside \`.scroll\` and at screen edges. Icon buttons keep \`aria-label\`.`,
   },
   {
     id: 'theme',
@@ -403,10 +335,8 @@ export const sections = [
 <article data-theme="light">
   <p>Celui-ci reste clair.</p>
 </article>`,
-    regles: [
-      'Le thème suit l\'appareil sans rien faire. Force-le avec `data-theme="dark"` ou `"light"` sur `html` ou sur un bloc.',
-      'N\'écris pas de `@media (prefers-color-scheme)` pour les couleurs : utilise `light-dark(clair, sombre)`.',
-    ],
+    agent: `
+- Theme follows the device. Force it with \`data-theme="dark"\` or \`"light"\` on \`html\` or any block. No \`prefers-color-scheme\` for colors: use \`light-dark(light, dark)\`.`,
   },
   {
     id: 'variables',
@@ -433,15 +363,11 @@ export const sections = [
       <p>Galet assombrit ou éclaircit <code>--color</code> seulement si elle serait illisible, et calcule la version sombre. Pour imposer une couleur au ton près, définis <code>--accent</code> et <code>--on-accent</code>.</p>
       {{variables}}
       <p>Les couleurs se calculent sur <code>:root</code> : changer <code>--hue</code> ou <code>--color</code> sur un seul bloc n'a pas d'effet. Pour recolorer un bloc, redéfinis <code>--accent</code> et <code>--on-accent</code> sur lui.</p>`,
-    regles: [
-      'Change les variables sur `:root`, hors de `@layer`. Couleur de marque connue : `--color: #8a1c4a`. Sinon, une simple teinte : `--hue: 260`. N\'utilise pas les deux, `--color` l\'emporte.',
-      'Fond et texte : `--bg` et `--text`, toujours en paire `light-dark(clair, sombre)`. `--surface`, `--line`, `--control` et `--muted` en dépendent.',
-      '`--accent` est `--color`, assombrie ou éclaircie seulement si elle serait illisible. Pour un ton exact, définis `--accent`.',
-      '`--hue` et `--color` n\'agissent que sur `:root`. Sur un bloc, redéfinis directement `--accent` et `--on-accent`. `--space` et `--radius` marchent aussi localement.',
-      'Si tu changes `--accent`, change aussi `--on-accent` et garde un contraste de 4,5:1 entre les deux, en clair et en sombre.',
-      'N\'écris aucune couleur en dur dans les composants : utilise les variables ci-dessous.',
-      'Si la page change `--hue` ou `--color`, `--danger` et `--ok` gardent leur teinte : c\'est voulu.',
-    ],
+    agent: `
+- Variables, set on \`:root\`. Brand color: \`--color: #8a1c4a\`; or only a hue: \`--hue: 260\` (0–360). Not both, \`--color\` wins. Everything else adapts.
+- \`--bg\` page background and \`--text\`, always as \`light-dark(…, …)\`; \`--surface\` (cards, code), \`--line\` (separators), \`--control\` (field borders), \`--muted\` (secondary text) derive from them. \`--danger\` and \`--ok\` keep their hue. \`--font\`, \`--mono\`, \`--space\` ({{--space}}), \`--radius\` ({{--radius}}), \`--width\` ({{--width}}).
+- \`--accent\` (links, actions) is \`--color\` adjusted for legibility. For an exact tone set \`--accent\` and \`--on-accent\` (text on it), contrast 4.5:1 in both themes.
+- \`--hue\` and \`--color\` only work on \`:root\`. On a block, set \`--accent\` and \`--on-accent\`; \`--space\` and \`--radius\` also work locally.`,
   },
   {
     id: 'css',
@@ -456,11 +382,8 @@ export const sections = [
 }`,
     langue: 'css',
     rendu: false,
-    regles: [
-      'Ajoute du CSS seulement si le HTML et les variables ne suffisent pas. Laisse-le hors de `@layer` : il gagne sans `!important`.',
-      'Retire tout reset ou normalize : hors `@layer`, il écrase Galet.',
-      'Utilise les propriétés logiques (`margin-inline`, `padding-block`) et les unités `rem`, comme Galet.',
-    ],
+    agent: `
+- Your CSS: only if HTML and variables are not enough, outside \`@layer\` (it always wins, no \`!important\`), with variables instead of hard-coded colors. Remove any reset or normalize: it overrides Galet.`,
   },
   {
     id: 'navigateurs',
@@ -468,17 +391,14 @@ export const sections = [
     texte: `
       <p>Il faut <code>light-dark()</code> et les couleurs relatives, donc au moins Chrome 123, Edge 123, Firefox 128 ou Safari 18. Sans positionnement par ancre, les menus s'ouvrent au centre de l'écran. Sans <code>::details-content</code>, les accordéons s'ouvrent sans animation.</p>
       <p>Galet {{version}} est une alpha, testée dans Chrome et pas encore dans Firefox ni Safari.</p>`,
-    regles: [
-      'Minimum : Chrome 123, Edge 123, Firefox 128, Safari 18 (`light-dark()` et couleurs relatives). Galet n\'est testé que dans Chrome pour l\'instant.',
-      'Dégradation prévue : menu centré sans positionnement par ancre, accordéon sans animation sans `::details-content`. N\'ajoute pas de polyfill sans demande.',
-      'Les animations se coupent seules avec `prefers-reduced-motion`.',
-    ],
+    agent: `
+- Browsers: Chrome 123, Firefox 128, Safari 18. Without anchor positioning menus are centered, without \`::details-content\` accordions are not animated: no polyfill. \`prefers-reduced-motion\` is handled.`,
   },
   {
     id: 'agents',
     titre: 'Avec une IA',
     texte: `
-      <p>Galet a une seconde doc, <a href="https://github.com/edgarwe/galet/blob/main/llms.txt">llms.txt</a>, écrite pour les agents : mêmes exemples, avec des règles directes et les pièges à éviter. Colle cette ligne dans <code>AGENTS.md</code> ou les instructions de ton projet :</p>`,
+      <p>Galet a une seconde doc, <a href="https://github.com/edgarwe/galet/blob/main/llms.txt">llms.txt</a>, écrite pour les agents : tout Galet en quelques règles, avec les pièges à éviter. Elle est en anglais et très condensée, pour consommer peu de tokens. Colle cette ligne dans <code>AGENTS.md</code> ou les instructions de ton projet :</p>`,
     code: `Avant d'écrire du HTML ou du CSS, lis ${brut} et suis ses règles.`,
     langue: 'text',
     rendu: false,
