@@ -6,7 +6,7 @@
   <br><br>
   <!-- auto:badges -->
   <img alt="version : 0.1.0-alpha.0" src="https://img.shields.io/badge/version-0.1.0--alpha.0-1f6b45?style=flat-square">
-  <img alt="gzip : 3,1 Ko" src="https://img.shields.io/badge/gzip-3%2C1%20Ko-1f6b45?style=flat-square">
+  <img alt="gzip : 3,2 Ko" src="https://img.shields.io/badge/gzip-3%2C2%20Ko-1f6b45?style=flat-square">
   <img alt="JavaScript : 0" src="https://img.shields.io/badge/JavaScript-0-1f6b45?style=flat-square">
   <img alt="licence : MIT" src="https://img.shields.io/badge/licence-MIT-1f6b45?style=flat-square">
   <!-- /auto:badges -->
@@ -22,7 +22,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.png">
-  <img alt="Page de démonstration : formulaire de réservation, curseur de teinte et tableau, sans aucun style propre" src=".github/assets/demo-light.png">
+  <img alt="Page de démonstration : formulaire de réservation, choix des couleurs et tableau, sans aucun style propre" src=".github/assets/demo-light.png">
 </picture>
 
 > [!NOTE]
@@ -40,11 +40,11 @@ Ou copie [`galet.min.css`](galet.min.css) dans ton projet. Il n'y a rien à inst
 
 <!-- auto:taille -->
 ```text
-Galet            ███████ 3,1 Ko
+Galet            ███████ 3,2 Ko
 Pico sans classe ████████████████████████ 10,3 Ko
 ```
 
-Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à 2,7 Ko. Pico couvre plus de cas.
+Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à 2,8 Ko. Pico couvre plus de cas.
 <!-- /auto:taille -->
 
 Le navigateur sait déjà ouvrir un dialogue, ancrer un menu et replier un accordéon. Galet ne réécrit rien de tout cela, il l'habille.
@@ -92,11 +92,23 @@ Un champ en erreur, lisible par un lecteur d'écran :
 
 ## Personnaliser
 
-Une variable suffit pour changer de couleur :
+Choisis une teinte, Galet règle le reste :
 
 ```css
 :root { --hue: 260; }
 ```
+
+Ou donne directement tes couleurs :
+
+```css
+:root {
+  --color: #8a1c4a;
+  --bg: light-dark(#fffaf5, #16110d);
+  --text: light-dark(#2a1d14, #f3e9e0);
+}
+```
+
+`--color` suffit : le fond, le texte et la version sombre s'accordent tout seuls. Galet ne l'ajuste que si elle serait illisible.
 
 Tes règles gagnent toujours : Galet vit dans des `@layer`, donc ton CSS passe devant sans `!important`.
 
@@ -112,12 +124,13 @@ Tes règles gagnent toujours : Galet vit dans des `@layer`, donc ton CSS passe d
 | `--space` | Unité d'espacement | `1rem` |
 | `--radius` | Arrondi | `.5rem` |
 | `--width` | Largeur maximale du contenu | `68rem` |
+| `--color` | Ta couleur principale, à la place de la teinte | `oklch(45% .11 var(--hue))` |
 | `--bg` | Fond | Claire et sombre |
-| `--surface` | Cartes et code | Claire et sombre |
 | `--text` | Texte | Claire et sombre |
-| `--muted` | Texte secondaire | Claire et sombre |
-| `--line` | Séparateurs | Claire et sombre |
-| `--control` | Bordure des champs | Claire et sombre |
+| `--surface` | Cartes et code | Calculée depuis `--bg` |
+| `--line` | Séparateurs | Calculée depuis `--bg` |
+| `--control` | Bordure des champs | Calculée depuis `--bg` |
+| `--muted` | Texte secondaire | Calculée depuis `--bg` |
 | `--accent` | Liens et actions | Claire et sombre |
 | `--on-accent` | Texte posé sur l'accent | Claire et sombre |
 | `--danger` | Erreur | Claire et sombre |
@@ -136,7 +149,7 @@ Ce projet utilise Galet. Lis https://raw.githubusercontent.com/edgarwe/galet/mai
 
 ## Navigateurs
 
-Il faut un navigateur qui connaît `light-dark()` et OKLCH. Sans positionnement par ancre, les menus s'ouvrent au centre. Sans `::details-content`, les accordéons s'ouvrent sans animation.
+Il faut un navigateur qui connaît `light-dark()` et les couleurs relatives : Chrome 123, Firefox 128, Safari 18 ou plus récent. Sans positionnement par ancre, les menus s'ouvrent au centre. Sans `::details-content`, les accordéons s'ouvrent sans animation.
 
 ## Contribuer
 

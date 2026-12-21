@@ -53,7 +53,7 @@ await browser.close();
 // 3. Blocs « auto » du README
 const vars = [...css.slice(0, css.indexOf('[data-theme')).matchAll(/^ {4}(--[\w-]+): (.+);$/gm)];
 const notes = {
-  '--hue': 'Teinte de toute la page, de 0 à 360', '--font': 'Police du texte', '--mono': 'Police du code',
+  '--hue': 'Teinte de toute la page, de 0 à 360', '--color': 'Ta couleur principale, à la place de la teinte', '--font': 'Police du texte', '--mono': 'Police du code',
   '--space': "Unité d'espacement", '--radius': 'Arrondi', '--width': 'Largeur maximale du contenu',
   '--bg': 'Fond', '--surface': 'Cartes et code', '--text': 'Texte', '--muted': 'Texte secondaire',
   '--line': 'Séparateurs', '--control': 'Bordure des champs', '--accent': 'Liens et actions',
@@ -68,7 +68,7 @@ const blocks = {
   taille: ['```text', `Galet            ${bar(gzip)} ${ko(gzip)}`, `Pico sans classe ${bar(PICO)} ${ko(PICO)}`, '```', '',
     `Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à ${ko(brotli)}. Pico couvre plus de cas.`].join('\n'),
   variables: ['| Variable | Rôle | Valeur par défaut |', '|---|---|---|',
-    ...vars.map(([, name, value]) => `| \`${name}\` | ${notes[name]} | ${value.startsWith('light-dark') ? 'Claire et sombre' : `\`${value}\``} |`)].join('\n'),
+    ...vars.map(([, name, value]) => `| \`${name}\` | ${notes[name]} | ${value.startsWith('light-dark') ? 'Claire et sombre' : value.startsWith('color-mix') ? 'Calculée depuis `--bg`' : `\`${value}\``} |`)].join('\n'),
 };
 let readme = read('README.md');
 for (const [name, body] of Object.entries(blocks)) {

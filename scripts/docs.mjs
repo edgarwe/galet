@@ -117,12 +117,56 @@ ${s.code && s.rendu !== false ? `<div data-exemple>\n${s.code}\n</div>\n` : ''}$
   }
   // Les formulaires d'exemple n'envoient rien
   document.addEventListener('submit', e => { if (e.target.method !== 'dialog') e.preventDefault(); });
-  // Curseur de teinte
+  // Couleurs : la teinte recalcule tout, chaque sélecteur fixe une couleur précise
+  const racine = document.documentElement;
+  const choix = {};
+  const lire = (variable, theme) => {
+    const essai = document.body.appendChild(document.createElement('i'));
+    essai.style.cssText = \`color-scheme: \${theme}; color: \${variable}\`;
+    const pinceau = document.createElement('canvas').getContext('2d');
+    pinceau.fillStyle = getComputedStyle(essai).color;
+    essai.remove();
+    pinceau.fillRect(0, 0, 1, 1);
+    return '#' + [...pinceau.getImageData(0, 0, 1, 1).data].slice(0, 3).map(n => n.toString(16).padStart(2, '0')).join('');
+  };
+  const theme = () => {
+    const essai = document.body.appendChild(document.createElement('i'));
+    essai.style.color = 'light-dark(#fff, #000)';
+    const sombre = getComputedStyle(essai).color === 'rgb(0, 0, 0)';
+    essai.remove();
+    return sombre ? 'dark' : 'light';
+  };
+  const selecteurs = { '--color': 'couleur', '--bg': 'fond', '--text': 'encre' };
+  const afficher = () => {
+    for (const [nom, id] of Object.entries(selecteurs)) document.getElementById(id).value = lire(\`var(\${nom})\`, theme());
+    const lignes = Object.entries(choix).map(([nom, valeur]) => \`  \${nom}: \${valeur};\`);
+    document.getElementById('code-couleurs').textContent = \`:root {\\n\${(lignes.length ? lignes : ['  --hue: 155;']).join('\\n')}\\n}\`;
+  };
+  const fixer = (nom, valeur) => { choix[nom] = valeur; racine.style.setProperty(nom, valeur); };
+  const effacer = () => { for (const nom of Object.keys(choix)) { delete choix[nom]; racine.style.removeProperty(nom); } };
   const teinte = document.getElementById('teinte');
   teinte.addEventListener('input', () => {
-    document.documentElement.style.setProperty('--hue', teinte.value);
+    effacer();
+    fixer('--hue', teinte.value);
     document.getElementById('valeur-teinte').value = teinte.value;
+    afficher();
   });
+  for (const [nom, id] of Object.entries(selecteurs)) {
+    document.getElementById(id).addEventListener('input', e => {
+      const v = e.target.value;
+      // Fond et texte : garder la couleur de l'autre thème
+      if (nom === '--color') { delete choix['--hue']; racine.style.removeProperty('--hue'); fixer(nom, v); }
+      else fixer(nom, theme() === 'dark' ? \`light-dark(\${lire(\`var(\${nom})\`, 'light')}, \${v})\` : \`light-dark(\${v}, \${lire(\`var(\${nom})\`, 'dark')})\`);
+      afficher();
+    });
+  }
+  document.getElementById('defaut').addEventListener('click', () => {
+    effacer();
+    teinte.value = document.getElementById('valeur-teinte').value = 155;
+    afficher();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', afficher);
+  afficher();
 }
 </script>
 </body>

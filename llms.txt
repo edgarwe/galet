@@ -1,6 +1,6 @@
 # Galet
 
-> Framework CSS sans JavaScript : il habille le HTML sémantique et les composants natifs du navigateur. Version 0.1.0-alpha.0 (alpha), 3,1 Ko en gzip. Ce fichier est la référence complète pour écrire une interface avec Galet.
+> Framework CSS sans JavaScript : il habille le HTML sémantique et les composants natifs du navigateur. Version 0.1.0-alpha.0 (alpha), 3,2 Ko en gzip. Ce fichier est la référence complète pour écrire une interface avec Galet.
 
 ### Règles à toujours suivre
 
@@ -294,22 +294,20 @@
 
 ### Personnaliser
 
-- Change les variables sur `:root`, hors de `@layer`. Commence par `--hue`, qui suffit souvent.
-- `--hue` n'agit que sur `:root`. Sur un bloc, redéfinis directement `--accent` et `--on-accent`. `--space` et `--radius` marchent aussi localement.
+- Change les variables sur `:root`, hors de `@layer`. Couleur de marque connue : `--color: #8a1c4a`. Sinon, une simple teinte : `--hue: 260`. N'utilise pas les deux, `--color` l'emporte.
+- Fond et texte : `--bg` et `--text`, toujours en paire `light-dark(clair, sombre)`. `--surface`, `--line`, `--control` et `--muted` en dépendent.
+- `--accent` est `--color`, assombrie ou éclaircie seulement si elle serait illisible. Pour un ton exact, définis `--accent`.
+- `--hue` et `--color` n'agissent que sur `:root`. Sur un bloc, redéfinis directement `--accent` et `--on-accent`. `--space` et `--radius` marchent aussi localement.
 - Si tu changes `--accent`, change aussi `--on-accent` et garde un contraste de 4,5:1 entre les deux, en clair et en sombre.
 - N'écris aucune couleur en dur dans les composants : utilise les variables ci-dessous.
-- Si la page change `--hue`, `--danger` et `--ok` gardent leur teinte : c'est voulu.
+- Si la page change `--hue` ou `--color`, `--danger` et `--ok` gardent leur teinte : c'est voulu.
 
 ```css
 :root {
-  --hue: 260;
+  --color: #8a1c4a;
+  --bg: light-dark(#fffaf5, #16110d);
+  --text: light-dark(#2a1d14, #f3e9e0);
   --radius: .25rem;
-}
-
-/* Une couleur précise, avec le texte posé dessus */
-:root {
-  --accent: light-dark(#8a1c4a, #ffb0cc);
-  --on-accent: light-dark(#fff, #3a0a1e);
 }
 ```
 
@@ -321,12 +319,13 @@
 | `--space` | Unité d'espacement | `1rem` |
 | `--radius` | Arrondi | `.5rem` |
 | `--width` | Largeur maximale du contenu | `68rem` |
+| `--color` | Ta couleur principale, à la place de la teinte | `oklch(45% .11 var(--hue))` |
 | `--bg` | Fond | Claire et sombre |
-| `--surface` | Cartes et code | Claire et sombre |
 | `--text` | Texte | Claire et sombre |
-| `--muted` | Texte secondaire | Claire et sombre |
-| `--line` | Séparateurs | Claire et sombre |
-| `--control` | Bordure des champs | Claire et sombre |
+| `--surface` | Cartes et code | Calculée depuis `--bg` |
+| `--line` | Séparateurs | Calculée depuis `--bg` |
+| `--control` | Bordure des champs | Calculée depuis `--bg` |
+| `--muted` | Texte secondaire | Calculée depuis `--bg` |
 | `--accent` | Liens et actions | Claire et sombre |
 | `--on-accent` | Texte posé sur l'accent | Claire et sombre |
 | `--danger` | Erreur | Claire et sombre |
@@ -348,7 +347,7 @@
 
 ### Navigateurs
 
-- Minimum : Chrome 123, Edge 123, Firefox 120, Safari 17.5 (`light-dark()`). Galet n'est testé que dans Chrome pour l'instant.
+- Minimum : Chrome 123, Edge 123, Firefox 128, Safari 18 (`light-dark()` et couleurs relatives). Galet n'est testé que dans Chrome pour l'instant.
 - Dégradation prévue : menu centré sans positionnement par ancre, accordéon sans animation sans `::details-content`. N'ajoute pas de polyfill sans demande.
 - Les animations se coupent seules avec `prefers-reduced-motion`.
 

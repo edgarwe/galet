@@ -71,7 +71,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <div>
 <hgroup>
   <h1>Documentation de Galet</h1>
-  <p>Écris du HTML correct, Galet l'habille. Chaque exemple est affiché en vrai, suivi de son code. Version 0.1.0-alpha.0, 3,1 Ko compressé.</p>
+  <p>Écris du HTML correct, Galet l'habille. Chaque exemple est affiché en vrai, suivi de son code. Version 0.1.0-alpha.0, 3,2 Ko compressé.</p>
 </hgroup>
 
 <section id="demarrer">
@@ -436,18 +436,22 @@ pre:has(.phrase) { white-space: pre-wrap; }
 
 <section id="variables">
 <h2>Personnaliser</h2>
-<p>Change une variable sur <code>:root</code>, dans ton propre CSS. <code>--hue</code> recolore toute la page à elle seule : essaie avec le curseur.</p>
+<p>Change une variable sur <code>:root</code>, dans ton propre CSS. Pour les couleurs, deux façons : <code>--hue</code> choisit une teinte et Galet règle le reste, <code>--color</code> prend directement ta couleur. Ajoute <code>--bg</code> et <code>--text</code> pour choisir aussi le fond et le texte.</p>
 <label>Teinte : <output id="valeur-teinte">155</output> <input id="teinte" type="range" min="0" max="360" value="155"></label>
+<fieldset><legend>Ou des couleurs précises</legend><div role="group">
+  <label>Principale <input id="couleur" type="color" value="#036639"></label>
+  <label>Fond <input id="fond" type="color" value="#fcfefd"></label>
+  <label>Texte <input id="encre" type="color" value="#1a251d"></label>
+</div></fieldset>
+<pre tabindex="0"><code id="code-couleurs"></code></pre>
+<p><button class="outline" id="defaut">Couleurs par défaut</button></p>
 <div data-code><pre tabindex="0"><code>:root {
-  --hue: 260;
+  --color: #8a1c4a;
+  --bg: light-dark(#fffaf5, #16110d);
+  --text: light-dark(#2a1d14, #f3e9e0);
   --radius: .25rem;
-}
-
-/* Une couleur précise, avec le texte posé dessus */
-:root {
-  --accent: light-dark(#8a1c4a, #ffb0cc);
-  --on-accent: light-dark(#fff, #3a0a1e);
 }</code></pre></div>
+<p>Galet assombrit ou éclaircit <code>--color</code> seulement si elle serait illisible, et calcule la version sombre. Pour imposer une couleur au ton près, définis <code>--accent</code> et <code>--on-accent</code>.</p>
 <div class="scroll" role="region" aria-label="Variables" tabindex="0"><table>
 <thead><tr><th scope="col">Variable</th><th scope="col">Rôle</th><th scope="col">Valeur par défaut</th></tr></thead>
 <tbody>
@@ -457,18 +461,19 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <tr><td><code>--space</code></td><td>Unité d'espacement</td><td><code>1rem</code></td></tr>
 <tr><td><code>--radius</code></td><td>Arrondi</td><td><code>.5rem</code></td></tr>
 <tr><td><code>--width</code></td><td>Largeur maximale du contenu</td><td><code>68rem</code></td></tr>
+<tr><td><code>--color</code></td><td>Ta couleur principale, à la place de la teinte</td><td><code>oklch(45% .11 var(--hue))</code></td></tr>
 <tr><td><code>--bg</code></td><td>Fond</td><td>Claire et sombre</td></tr>
-<tr><td><code>--surface</code></td><td>Cartes et code</td><td>Claire et sombre</td></tr>
 <tr><td><code>--text</code></td><td>Texte</td><td>Claire et sombre</td></tr>
-<tr><td><code>--muted</code></td><td>Texte secondaire</td><td>Claire et sombre</td></tr>
-<tr><td><code>--line</code></td><td>Séparateurs</td><td>Claire et sombre</td></tr>
-<tr><td><code>--control</code></td><td>Bordure des champs</td><td>Claire et sombre</td></tr>
+<tr><td><code>--surface</code></td><td>Cartes et code</td><td>Calculée depuis <code>--bg</code></td></tr>
+<tr><td><code>--line</code></td><td>Séparateurs</td><td>Calculée depuis <code>--bg</code></td></tr>
+<tr><td><code>--control</code></td><td>Bordure des champs</td><td>Calculée depuis <code>--bg</code></td></tr>
+<tr><td><code>--muted</code></td><td>Texte secondaire</td><td>Calculée depuis <code>--bg</code></td></tr>
 <tr><td><code>--accent</code></td><td>Liens et actions</td><td>Claire et sombre</td></tr>
 <tr><td><code>--on-accent</code></td><td>Texte posé sur l'accent</td><td>Claire et sombre</td></tr>
 <tr><td><code>--danger</code></td><td>Erreur</td><td>Claire et sombre</td></tr>
 <tr><td><code>--ok</code></td><td>Validation</td><td>Claire et sombre</td></tr>
 </tbody></table></div>
-<p>Les couleurs se calculent sur <code>:root</code> : changer <code>--hue</code> sur un seul bloc n'a pas d'effet. Pour recolorer un bloc, redéfinis <code>--accent</code> et <code>--on-accent</code> sur lui.</p>
+<p>Les couleurs se calculent sur <code>:root</code> : changer <code>--hue</code> ou <code>--color</code> sur un seul bloc n'a pas d'effet. Pour recolorer un bloc, redéfinis <code>--accent</code> et <code>--on-accent</code> sur lui.</p>
 </section>
 
 <section id="css">
@@ -484,7 +489,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
 
 <section id="navigateurs">
 <h2>Navigateurs</h2>
-<p>Il faut <code>light-dark()</code>, donc au moins Chrome 123, Edge 123, Firefox 120 ou Safari 17.5. Sans positionnement par ancre, les menus s'ouvrent au centre de l'écran. Sans <code>::details-content</code>, les accordéons s'ouvrent sans animation.</p>
+<p>Il faut <code>light-dark()</code> et les couleurs relatives, donc au moins Chrome 123, Edge 123, Firefox 128 ou Safari 18. Sans positionnement par ancre, les menus s'ouvrent au centre de l'écran. Sans <code>::details-content</code>, les accordéons s'ouvrent sans animation.</p>
 <p>Galet 0.1.0-alpha.0 est une alpha, testée dans Chrome et pas encore dans Firefox ni Safari.</p>
 </section>
 
@@ -517,12 +522,56 @@ pre:has(.phrase) { white-space: pre-wrap; }
   }
   // Les formulaires d'exemple n'envoient rien
   document.addEventListener('submit', e => { if (e.target.method !== 'dialog') e.preventDefault(); });
-  // Curseur de teinte
+  // Couleurs : la teinte recalcule tout, chaque sélecteur fixe une couleur précise
+  const racine = document.documentElement;
+  const choix = {};
+  const lire = (variable, theme) => {
+    const essai = document.body.appendChild(document.createElement('i'));
+    essai.style.cssText = `color-scheme: ${theme}; color: ${variable}`;
+    const pinceau = document.createElement('canvas').getContext('2d');
+    pinceau.fillStyle = getComputedStyle(essai).color;
+    essai.remove();
+    pinceau.fillRect(0, 0, 1, 1);
+    return '#' + [...pinceau.getImageData(0, 0, 1, 1).data].slice(0, 3).map(n => n.toString(16).padStart(2, '0')).join('');
+  };
+  const theme = () => {
+    const essai = document.body.appendChild(document.createElement('i'));
+    essai.style.color = 'light-dark(#fff, #000)';
+    const sombre = getComputedStyle(essai).color === 'rgb(0, 0, 0)';
+    essai.remove();
+    return sombre ? 'dark' : 'light';
+  };
+  const selecteurs = { '--color': 'couleur', '--bg': 'fond', '--text': 'encre' };
+  const afficher = () => {
+    for (const [nom, id] of Object.entries(selecteurs)) document.getElementById(id).value = lire(`var(${nom})`, theme());
+    const lignes = Object.entries(choix).map(([nom, valeur]) => `  ${nom}: ${valeur};`);
+    document.getElementById('code-couleurs').textContent = `:root {\n${(lignes.length ? lignes : ['  --hue: 155;']).join('\n')}\n}`;
+  };
+  const fixer = (nom, valeur) => { choix[nom] = valeur; racine.style.setProperty(nom, valeur); };
+  const effacer = () => { for (const nom of Object.keys(choix)) { delete choix[nom]; racine.style.removeProperty(nom); } };
   const teinte = document.getElementById('teinte');
   teinte.addEventListener('input', () => {
-    document.documentElement.style.setProperty('--hue', teinte.value);
+    effacer();
+    fixer('--hue', teinte.value);
     document.getElementById('valeur-teinte').value = teinte.value;
+    afficher();
   });
+  for (const [nom, id] of Object.entries(selecteurs)) {
+    document.getElementById(id).addEventListener('input', e => {
+      const v = e.target.value;
+      // Fond et texte : garder la couleur de l'autre thème
+      if (nom === '--color') { delete choix['--hue']; racine.style.removeProperty('--hue'); fixer(nom, v); }
+      else fixer(nom, theme() === 'dark' ? `light-dark(${lire(`var(${nom})`, 'light')}, ${v})` : `light-dark(${v}, ${lire(`var(${nom})`, 'dark')})`);
+      afficher();
+    });
+  }
+  document.getElementById('defaut').addEventListener('click', () => {
+    effacer();
+    teinte.value = document.getElementById('valeur-teinte').value = 155;
+    afficher();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', afficher);
+  afficher();
 }
 </script>
 </body>

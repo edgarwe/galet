@@ -13,14 +13,18 @@
     --radius: .5rem;
     --width: 68rem;
 
-    --bg: light-dark(oklch(99.5% .002 var(--hue)), oklch(18% .012 var(--hue)));
-    --surface: light-dark(oklch(96.5% .008 var(--hue)), oklch(23% .015 var(--hue)));
-    --text: light-dark(oklch(25% .02 var(--hue)), oklch(93% .01 var(--hue)));
-    --muted: light-dark(oklch(47% .02 var(--hue)), oklch(74% .02 var(--hue)));
-    --line: light-dark(oklch(88% .012 var(--hue)), oklch(35% .02 var(--hue)));
-    --control: light-dark(oklch(60% .02 var(--hue)), oklch(58% .02 var(--hue)));
-    --accent: light-dark(oklch(45% .11 var(--hue)), oklch(80% .12 var(--hue)));
-    --on-accent: light-dark(#fff, oklch(20% .03 var(--hue)));
+    /* Trois couleurs à choisir, tout le reste en découle. */
+    --color: oklch(45% .11 var(--hue));
+    --bg: light-dark(oklch(from var(--color) 99.5% min(c, .002) h), oklch(from var(--color) 18% min(c, .012) h));
+    --text: light-dark(oklch(from var(--color) 25% min(c, .02) h), oklch(from var(--color) 93% min(c, .01) h));
+
+    --surface: color-mix(in oklab, var(--bg), var(--accent) 6%);
+    --line: color-mix(in oklab, var(--bg), var(--text) 18%);
+    --control: color-mix(in oklab, var(--bg), var(--text) 54%);
+    --muted: color-mix(in oklab, var(--bg), var(--text) 72%);
+    /* La couleur choisie, assombrie ou éclaircie seulement si elle serait illisible. */
+    --accent: light-dark(oklch(from var(--color) min(l, .48) c h), oklch(from var(--color) max(l, .78) c h));
+    --on-accent: light-dark(#fff, oklch(from var(--color) 20% min(c, .03) h));
     --danger: light-dark(oklch(50% .19 27), oklch(75% .14 27));
     --ok: light-dark(oklch(48% .12 150), oklch(78% .14 150));
   }
@@ -119,6 +123,17 @@
   :where(textarea) { field-sizing: content; min-height: 6lh; resize: vertical; }
   :where(::placeholder) { color: var(--muted); opacity: 1; }
   :where(input[type="range"], progress, meter) { display: block; width: 100%; margin-block: .5rem; }
+  :where(input[type="color"]) {
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    margin-block: .3rem;
+    padding: .25rem;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--bg);
+    cursor: pointer;
+  }
   :where(input[type="file"]) { display: block; max-width: 100%; margin-block: .3rem; font-weight: 400; }
 
   :where(input[type="checkbox"], input[type="radio"]) { width: 1.15em; height: 1.15em; margin: 0 .5em 0 0; vertical-align: -.2em; }
@@ -182,7 +197,7 @@
   :where(:disabled, [aria-disabled="true"]) { opacity: .5; cursor: not-allowed; }
 
   :where([role="group"]) { display: flex; }
-  :where([role="group"] > *) { margin: 0; flex: 1 1 auto; }
+  :where([role="group"] > *) { margin: 0; flex: 1 1 0; min-width: 0; }
   :where([role="group"] > button, [role="group"] > [role="button"]) { flex: none; }
   :where([role="group"] > :not(:first-child)) { margin-inline-start: -1px; border-start-start-radius: 0; border-end-start-radius: 0; }
   :where([role="group"] > :not(:last-child)) { border-start-end-radius: 0; border-end-end-radius: 0; }

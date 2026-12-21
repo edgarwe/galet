@@ -325,29 +325,35 @@ export const sections = [
     id: 'variables',
     titre: 'Personnaliser',
     texte: `
-      <p>Change une variable sur <code>:root</code>, dans ton propre CSS. <code>--hue</code> recolore toute la page à elle seule : essaie avec le curseur.</p>
-      <label>Teinte : <output id="valeur-teinte">155</output> <input id="teinte" type="range" min="0" max="360" value="155"></label>`,
+      <p>Change une variable sur <code>:root</code>, dans ton propre CSS. Pour les couleurs, deux façons : <code>--hue</code> choisit une teinte et Galet règle le reste, <code>--color</code> prend directement ta couleur. Ajoute <code>--bg</code> et <code>--text</code> pour choisir aussi le fond et le texte.</p>
+      <label>Teinte : <output id="valeur-teinte">155</output> <input id="teinte" type="range" min="0" max="360" value="155"></label>
+      <fieldset><legend>Ou des couleurs précises</legend><div role="group">
+        <label>Principale <input id="couleur" type="color" value="#036639"></label>
+        <label>Fond <input id="fond" type="color" value="#fcfefd"></label>
+        <label>Texte <input id="encre" type="color" value="#1a251d"></label>
+      </div></fieldset>
+      <pre tabindex="0"><code id="code-couleurs"></code></pre>
+      <p><button class="outline" id="defaut">Couleurs par défaut</button></p>`,
     code: `:root {
-  --hue: 260;
+  --color: #8a1c4a;
+  --bg: light-dark(#fffaf5, #16110d);
+  --text: light-dark(#2a1d14, #f3e9e0);
   --radius: .25rem;
-}
-
-/* Une couleur précise, avec le texte posé dessus */
-:root {
-  --accent: light-dark(#8a1c4a, #ffb0cc);
-  --on-accent: light-dark(#fff, #3a0a1e);
 }`,
     langue: 'css',
     rendu: false,
     apres: `
+      <p>Galet assombrit ou éclaircit <code>--color</code> seulement si elle serait illisible, et calcule la version sombre. Pour imposer une couleur au ton près, définis <code>--accent</code> et <code>--on-accent</code>.</p>
       {{variables}}
-      <p>Les couleurs se calculent sur <code>:root</code> : changer <code>--hue</code> sur un seul bloc n'a pas d'effet. Pour recolorer un bloc, redéfinis <code>--accent</code> et <code>--on-accent</code> sur lui.</p>`,
+      <p>Les couleurs se calculent sur <code>:root</code> : changer <code>--hue</code> ou <code>--color</code> sur un seul bloc n'a pas d'effet. Pour recolorer un bloc, redéfinis <code>--accent</code> et <code>--on-accent</code> sur lui.</p>`,
     regles: [
-      'Change les variables sur `:root`, hors de `@layer`. Commence par `--hue`, qui suffit souvent.',
-      '`--hue` n\'agit que sur `:root`. Sur un bloc, redéfinis directement `--accent` et `--on-accent`. `--space` et `--radius` marchent aussi localement.',
+      'Change les variables sur `:root`, hors de `@layer`. Couleur de marque connue : `--color: #8a1c4a`. Sinon, une simple teinte : `--hue: 260`. N\'utilise pas les deux, `--color` l\'emporte.',
+      'Fond et texte : `--bg` et `--text`, toujours en paire `light-dark(clair, sombre)`. `--surface`, `--line`, `--control` et `--muted` en dépendent.',
+      '`--accent` est `--color`, assombrie ou éclaircie seulement si elle serait illisible. Pour un ton exact, définis `--accent`.',
+      '`--hue` et `--color` n\'agissent que sur `:root`. Sur un bloc, redéfinis directement `--accent` et `--on-accent`. `--space` et `--radius` marchent aussi localement.',
       'Si tu changes `--accent`, change aussi `--on-accent` et garde un contraste de 4,5:1 entre les deux, en clair et en sombre.',
       'N\'écris aucune couleur en dur dans les composants : utilise les variables ci-dessous.',
-      'Si la page change `--hue`, `--danger` et `--ok` gardent leur teinte : c\'est voulu.',
+      'Si la page change `--hue` ou `--color`, `--danger` et `--ok` gardent leur teinte : c\'est voulu.',
     ],
   },
   {
@@ -373,10 +379,10 @@ export const sections = [
     id: 'navigateurs',
     titre: 'Navigateurs',
     texte: `
-      <p>Il faut <code>light-dark()</code>, donc au moins Chrome 123, Edge 123, Firefox 120 ou Safari 17.5. Sans positionnement par ancre, les menus s'ouvrent au centre de l'écran. Sans <code>::details-content</code>, les accordéons s'ouvrent sans animation.</p>
+      <p>Il faut <code>light-dark()</code> et les couleurs relatives, donc au moins Chrome 123, Edge 123, Firefox 128 ou Safari 18. Sans positionnement par ancre, les menus s'ouvrent au centre de l'écran. Sans <code>::details-content</code>, les accordéons s'ouvrent sans animation.</p>
       <p>Galet {{version}} est une alpha, testée dans Chrome et pas encore dans Firefox ni Safari.</p>`,
     regles: [
-      'Minimum : Chrome 123, Edge 123, Firefox 120, Safari 17.5 (`light-dark()`). Galet n\'est testé que dans Chrome pour l\'instant.',
+      'Minimum : Chrome 123, Edge 123, Firefox 128, Safari 18 (`light-dark()` et couleurs relatives). Galet n\'est testé que dans Chrome pour l\'instant.',
       'Dégradation prévue : menu centré sans positionnement par ancre, accordéon sans animation sans `::details-content`. N\'ajoute pas de polyfill sans demande.',
       'Les animations se coupent seules avec `prefers-reduced-motion`.',
     ],

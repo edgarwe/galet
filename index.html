@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Galet, démo du framework CSS</title>
-<meta name="description" content="Page de démonstration de Galet, un framework CSS minimal, successeur de Pico CSS. Elle montre formulaires, tableau, menu, dialogue et accordéon stylés sans classes, avec un curseur qui change la teinte de toute la page. Aussi appelée kitchen sink ou page de style.">
+<meta name="description" content="Page de démonstration de Galet, un framework CSS minimal, successeur de Pico CSS. Elle montre formulaires, tableau, menu, dialogue et accordéon stylés sans classes, avec un curseur de teinte et des sélecteurs qui changent les couleurs de toute la page. Aussi appelée kitchen sink ou page de style.">
 <link rel="stylesheet" href="galet.css">
 </head>
 <body>
@@ -47,11 +47,22 @@
         <small role="status" id="etat"></small>
       </article>
       <div>
-        <h2>Une variable change tout</h2>
-        <label>Teinte : <output id="val">155</output>
+        <h2>Choisis tes couleurs</h2>
+        <label>Teinte : <output id="valeur-teinte">155</output>
           <input id="teinte" type="range" min="0" max="360" value="155">
         </label>
-        <pre><code>:root { --hue: <span id="code">155</span>; }</code></pre>
+        <fieldset>
+          <legend>Ou des couleurs précises</legend>
+          <div role="group">
+            <label>Principale <input id="couleur" type="color" value="#036639"></label>
+            <label>Fond <input id="fond" type="color" value="#fcfefd"></label>
+            <label>Texte <input id="encre" type="color" value="#1a251d"></label>
+          </div>
+        </fieldset>
+        <pre><code id="code-couleurs">:root {
+  --hue: 155;
+}</code></pre>
+        <p><button class="outline" id="defaut">Couleurs par défaut</button></p>
         <div class="scroll">
         <table>
           <caption>Réparations du jour (données d'exemple)</caption>
@@ -119,11 +130,56 @@
 <script>
 {
   const $ = id => document.getElementById(id);
-  $('teinte').addEventListener('input', e => {
-    const v = e.target.value;
-    document.documentElement.style.setProperty('--hue', v);
-    $('val').value = v; $('code').textContent = v;
+  // Couleurs : la teinte recalcule tout, chaque sélecteur fixe une couleur précise
+  const racine = document.documentElement;
+  const choix = {};
+  const lire = (variable, theme) => {
+    const essai = document.body.appendChild(document.createElement('i'));
+    essai.style.cssText = `color-scheme: ${theme}; color: ${variable}`;
+    const pinceau = document.createElement('canvas').getContext('2d');
+    pinceau.fillStyle = getComputedStyle(essai).color;
+    essai.remove();
+    pinceau.fillRect(0, 0, 1, 1);
+    return '#' + [...pinceau.getImageData(0, 0, 1, 1).data].slice(0, 3).map(n => n.toString(16).padStart(2, '0')).join('');
+  };
+  const theme = () => {
+    const essai = document.body.appendChild(document.createElement('i'));
+    essai.style.color = 'light-dark(#fff, #000)';
+    const sombre = getComputedStyle(essai).color === 'rgb(0, 0, 0)';
+    essai.remove();
+    return sombre ? 'dark' : 'light';
+  };
+  const selecteurs = { '--color': 'couleur', '--bg': 'fond', '--text': 'encre' };
+  const afficher = () => {
+    for (const [nom, id] of Object.entries(selecteurs)) document.getElementById(id).value = lire(`var(${nom})`, theme());
+    const lignes = Object.entries(choix).map(([nom, valeur]) => `  ${nom}: ${valeur};`);
+    document.getElementById('code-couleurs').textContent = `:root {\n${(lignes.length ? lignes : ['  --hue: 155;']).join('\n')}\n}`;
+  };
+  const fixer = (nom, valeur) => { choix[nom] = valeur; racine.style.setProperty(nom, valeur); };
+  const effacer = () => { for (const nom of Object.keys(choix)) { delete choix[nom]; racine.style.removeProperty(nom); } };
+  const teinte = document.getElementById('teinte');
+  teinte.addEventListener('input', () => {
+    effacer();
+    fixer('--hue', teinte.value);
+    document.getElementById('valeur-teinte').value = teinte.value;
+    afficher();
   });
+  for (const [nom, id] of Object.entries(selecteurs)) {
+    document.getElementById(id).addEventListener('input', e => {
+      const v = e.target.value;
+      // Fond et texte : garder la couleur de l'autre thème
+      if (nom === '--color') { delete choix['--hue']; racine.style.removeProperty('--hue'); fixer(nom, v); }
+      else fixer(nom, theme() === 'dark' ? `light-dark(${lire(`var(${nom})`, 'light')}, ${v})` : `light-dark(${v}, ${lire(`var(${nom})`, 'dark')})`);
+      afficher();
+    });
+  }
+  document.getElementById('defaut').addEventListener('click', () => {
+    effacer();
+    teinte.value = document.getElementById('valeur-teinte').value = 155;
+    afficher();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', afficher);
+  afficher();
   $('ouvrir').addEventListener('click', () => $('dialogue').showModal());
   $('resa').addEventListener('submit', e => { e.preventDefault(); $('etat').textContent = 'Démonstration : rien n\'a été envoyé.'; });
   $('recherche').addEventListener('submit', e => e.preventDefault());
