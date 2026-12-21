@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<!-- Généré par scripts/docs.mjs. Modifie docs/source.mjs. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Documentation de Galet</title>
+<meta name="description" content="Apprendre Galet, le framework CSS sans classes : chaque élément avec son exemple et son code.">
+<meta name="claude:search" content="Documentation de Galet, un framework CSS minimal sans JavaScript. Chaque élément y a son exemple affiché en vrai et son code à copier : boutons, formulaires, menus, dialogues, tableaux, thème et variables. Aussi appelée guide, référence ou manuel.">
+<link rel="stylesheet" href="../galet.min.css">
+<link rel="alternate" type="text/markdown" href="../llms.txt" title="Documentation pour agents IA">
+<style>
+/* Mise en page de la doc seulement. Tout le reste vient de Galet. */
+html { scroll-padding-top: 4rem; }
+#sommaire { position: sticky; top: 0; z-index: 1; background: var(--bg); }
+#sommaire ul { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+main > div { min-width: 0; }
+main section + section { margin-block-start: calc(3.5 * var(--space)); }
+main hgroup:has(h1) { margin-block-end: calc(3 * var(--space)); }
+pre:has(.phrase) { white-space: pre-wrap; }
+[data-exemple] { margin-block-end: var(--space); padding: calc(1.25 * var(--space)); border: 1px solid var(--line); border-radius: var(--radius); }
+[data-exemple] > :last-child { margin-block-end: 0; }
+[data-code] { position: relative; margin-block-end: var(--space); }
+[data-code] > pre { margin: 0; }
+[data-code] > button { position: absolute; inset: .4rem .4rem auto auto; min-height: 2rem; padding: .25rem .75rem; background: var(--bg); font-size: .875rem; }
+[data-code]:has(> button) > pre { padding-block-start: 3.25rem; }
+@media (min-width: 60rem) {
+  html { scroll-padding-top: 2rem; }
+  main { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: calc(3 * var(--space)); }
+  #sommaire { top: var(--space); align-self: start; max-height: calc(100vh - 2 * var(--space)); overflow-y: auto; }
+  #sommaire ul { flex-direction: column; align-items: start; gap: 0; white-space: normal; }
+  #sommaire a { padding-block: .25rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Galet</strong>
+    <ul>
+      <li><a href="https://github.com/edgarwe/galet">GitHub</a></li>
+      <li><a href="https://github.com/edgarwe/galet/blob/main/llms.txt">Doc pour agents IA</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+<nav id="sommaire" aria-label="Sommaire">
+  <ul>
+    <li><a href="#demarrer">Démarrer</a></li>
+    <li><a href="#colonnes">Colonnes</a></li>
+    <li><a href="#boutons">Boutons</a></li>
+    <li><a href="#champs">Champs</a></li>
+    <li><a href="#erreurs">Erreurs de saisie</a></li>
+    <li><a href="#choix">Cases, options et interrupteurs</a></li>
+    <li><a href="#groupe">Champ et bouton collés</a></li>
+    <li><a href="#mesures">Curseur et progression</a></li>
+    <li><a href="#carte">Carte</a></li>
+    <li><a href="#navigation">Navigation</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#dialogue">Dialogue</a></li>
+    <li><a href="#accordeon">Accordéon</a></li>
+    <li><a href="#tableau">Tableau</a></li>
+    <li><a href="#texte">Texte</a></li>
+    <li><a href="#theme">Clair et sombre</a></li>
+    <li><a href="#variables">Personnaliser</a></li>
+    <li><a href="#css">Ajouter ton CSS</a></li>
+    <li><a href="#navigateurs">Navigateurs</a></li>
+    <li><a href="#agents">Avec une IA</a></li>
+  </ul>
+</nav>
+<div>
+<hgroup>
+  <h1>Documentation de Galet</h1>
+  <p>Écris du HTML correct, Galet l'habille. Chaque exemple est affiché en vrai, suivi de son code. Version 0.1.0-alpha.0, 3,1 Ko compressé.</p>
+</hgroup>
+
+<section id="demarrer">
+<h2>Démarrer</h2>
+<p>Ajoute une feuille de style, puis écris du HTML. Il n'y a rien à installer ni à compiler, et aucun JavaScript.</p>
+<p>Place <code>header</code>, <code>main</code> et <code>footer</code> directement dans <code>body</code> : c'est ce qui centre la page et lui donne ses marges.</p>
+<div data-code><pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width"&gt;
+  &lt;title&gt;Mon site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;…&lt;/header&gt;
+  &lt;main&gt;
+    &lt;section&gt;…&lt;/section&gt;
+    &lt;section&gt;…&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;…&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p>L'adresse ci-dessus suit la dernière version, qui peut encore changer pendant l'alpha. Pour un site en production, copie <a href="https://github.com/edgarwe/galet/blob/main/galet.min.css">galet.min.css</a> dans ton projet.</p>
+</section>
+
+<section id="colonnes">
+<h2>Colonnes</h2>
+<p><code>.grid</code> répartit ses enfants en colonnes égales. Une colonne passe à la ligne quand elle ferait moins de 16&nbsp;rem, donc aucun point de rupture n'est à prévoir.</p>
+<div data-exemple>
+<div class="grid">
+  <label>Prénom <input autocomplete="given-name"></label>
+  <label>Nom <input autocomplete="family-name"></label>
+</div>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;div class="grid"&gt;
+  &lt;label&gt;Prénom &lt;input autocomplete="given-name"&gt;&lt;/label&gt;
+  &lt;label&gt;Nom &lt;input autocomplete="family-name"&gt;&lt;/label&gt;
+&lt;/div&gt;</code></pre></div>
+</section>
+
+<section id="boutons">
+<h2>Boutons</h2>
+<p>Un bouton est plein par défaut. Garde ce style pour l'action principale et mets <code>.outline</code> sur les autres. Un bouton <code>reset</code> est déjà discret sans classe.</p>
+<p><code>aria-busy="true"</code> affiche un indicateur de chargement, sur un bouton comme sur un texte. Il n'empêche pas de recliquer : c'est à ton code de le faire.</p>
+<div data-exemple>
+<button>Enregistrer</button>
+<button class="outline">Annuler</button>
+<button type="reset">Effacer</button>
+<button aria-busy="true">Envoi en cours</button>
+<button disabled>Indisponible</button>
+<a href="#boutons" role="button">Lien en forme de bouton</a>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;button&gt;Enregistrer&lt;/button&gt;
+&lt;button class="outline"&gt;Annuler&lt;/button&gt;
+&lt;button type="reset"&gt;Effacer&lt;/button&gt;
+&lt;button aria-busy="true"&gt;Envoi en cours&lt;/button&gt;
+&lt;button disabled&gt;Indisponible&lt;/button&gt;
+&lt;a href="#boutons" role="button"&gt;Lien en forme de bouton&lt;/a&gt;</code></pre></div>
+</section>
+
+<section id="champs">
+<h2>Champs</h2>
+<p>Mets le champ dans son <code>label</code>. Il prend toute la largeur, et le texte d'aide va dans un <code>small</code> juste après lui. Un <code>textarea</code> grandit avec son contenu dans les navigateurs qui le permettent.</p>
+<div data-exemple>
+<form>
+  <label>E-mail
+    <input type="email" autocomplete="email" aria-describedby="aide-mail" required>
+    <small id="aide-mail">Pour la confirmation seulement</small>
+  </label>
+  <label>Intervention
+    <select><option>Révision complète</option><option>Freins</option></select>
+  </label>
+  <label>Message <textarea></textarea></label>
+  <label>Photo <input type="file"></label>
+  <button>Envoyer</button>
+</form>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;form&gt;
+  &lt;label&gt;E-mail
+    &lt;input type="email" autocomplete="email" aria-describedby="aide-mail" required&gt;
+    &lt;small id="aide-mail"&gt;Pour la confirmation seulement&lt;/small&gt;
+  &lt;/label&gt;
+  &lt;label&gt;Intervention
+    &lt;select&gt;&lt;option&gt;Révision complète&lt;/option&gt;&lt;option&gt;Freins&lt;/option&gt;&lt;/select&gt;
+  &lt;/label&gt;
+  &lt;label&gt;Message &lt;textarea&gt;&lt;/textarea&gt;&lt;/label&gt;
+  &lt;label&gt;Photo &lt;input type="file"&gt;&lt;/label&gt;
+  &lt;button&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+</section>
+
+<section id="erreurs">
+<h2>Erreurs de saisie</h2>
+<p>Avec <code>required</code> ou <code>type="email"</code>, le navigateur vérifie déjà la saisie et Galet colore le champ une fois que la personne l'a rempli.</p>
+<p>Pour une erreur trouvée par ton serveur, ajoute <code>aria-invalid="true"</code> : la bordure et le <code>small</code> qui suit passent en rouge. Avec <code>"false"</code>, la bordure devient verte.</p>
+<div data-exemple>
+<label>E-mail
+  <input type="email" value="camille@exemple" aria-invalid="true" aria-describedby="erreur-mail">
+  <small id="erreur-mail">Il manque la fin de l'adresse, par exemple .ch</small>
+</label>
+<label>Nom
+  <input value="Camille Rochat" aria-invalid="false">
+</label>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;label&gt;E-mail
+  &lt;input type="email" value="camille@exemple" aria-invalid="true" aria-describedby="erreur-mail"&gt;
+  &lt;small id="erreur-mail"&gt;Il manque la fin de l'adresse, par exemple .ch&lt;/small&gt;
+&lt;/label&gt;
+&lt;label&gt;Nom
+  &lt;input value="Camille Rochat" aria-invalid="false"&gt;
+&lt;/label&gt;</code></pre></div>
+</section>
+
+<section id="choix">
+<h2>Cases, options et interrupteurs</h2>
+<p>Ici, le champ vient avant son texte. Réunis les choix liés dans un <code>fieldset</code>. Un interrupteur est une case à cocher avec <code>role="switch"</code>, à réserver aux réglages qui s'appliquent tout de suite.</p>
+<div data-exemple>
+<fieldset>
+  <legend>Dépôt</legend>
+  <label><input type="radio" name="depot" checked> Le matin</label>
+  <label><input type="radio" name="depot"> Le soir</label>
+</fieldset>
+<label><input type="checkbox"> J'accepte les conditions</label>
+<label><input type="checkbox" role="switch" checked> Me prévenir par SMS</label>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;fieldset&gt;
+  &lt;legend&gt;Dépôt&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="depot" checked&gt; Le matin&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="depot"&gt; Le soir&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;label&gt;&lt;input type="checkbox"&gt; J'accepte les conditions&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" role="switch" checked&gt; Me prévenir par SMS&lt;/label&gt;</code></pre></div>
+</section>
+
+<section id="groupe">
+<h2>Champ et bouton collés</h2>
+<p><code>role="group"</code> colle ses enfants sur une ligne. Le champ occupe la place libre et le bouton garde sa taille.</p>
+<div data-exemple>
+<form role="search">
+  <div role="group" aria-label="Recherche">
+    <input type="search" aria-label="Rechercher un vélo">
+    <button>Chercher</button>
+  </div>
+</form>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;form role="search"&gt;
+  &lt;div role="group" aria-label="Recherche"&gt;
+    &lt;input type="search" aria-label="Rechercher un vélo"&gt;
+    &lt;button&gt;Chercher&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre></div>
+</section>
+
+<section id="mesures">
+<h2>Curseur et progression</h2>
+<p>Ces éléments prennent toute la largeur. Le curseur et la progression suivent la couleur de la page, alors que <code>meter</code> garde celles du navigateur : vert, jaune ou rouge selon la mesure.</p>
+<div data-exemple>
+<label>Volume <input type="range" min="0" max="10" value="6"></label>
+<label>Avancement <progress value="2" max="3">2 sur 3</progress></label>
+<label>Espace utilisé <meter value="0.6">60 %</meter></label>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;label&gt;Volume &lt;input type="range" min="0" max="10" value="6"&gt;&lt;/label&gt;
+&lt;label&gt;Avancement &lt;progress value="2" max="3"&gt;2 sur 3&lt;/progress&gt;&lt;/label&gt;
+&lt;label&gt;Espace utilisé &lt;meter value="0.6"&gt;60 %&lt;/meter&gt;&lt;/label&gt;</code></pre></div>
+</section>
+
+<section id="carte">
+<h2>Carte</h2>
+<p>Un <code>article</code> est une carte. Son <code>header</code> et son <code>footer</code> sont facultatifs.</p>
+<div data-exemple>
+<article>
+  <header>Randonneuse</header>
+  <p>Révision complète, prête jeudi.</p>
+  <footer><button class="outline">Voir le détail</button></footer>
+</article>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;article&gt;
+  &lt;header&gt;Randonneuse&lt;/header&gt;
+  &lt;p&gt;Révision complète, prête jeudi.&lt;/p&gt;
+  &lt;footer&gt;&lt;button class="outline"&gt;Voir le détail&lt;/button&gt;&lt;/footer&gt;
+&lt;/article&gt;</code></pre></div>
+</section>
+
+<section id="navigation">
+<h2>Navigation</h2>
+<p>Un <code>nav</code> place ses enfants aux deux bouts de la ligne et passe à la ligne sur mobile. Signale la page active avec <code>aria-current="page"</code>.</p>
+<p>Pour un fil d'Ariane, écris <code>aria-label="breadcrumb"</code> exactement ainsi, en anglais : c'est ce mot qui ajoute les barres obliques.</p>
+<div data-exemple>
+<nav aria-label="Principale">
+  <strong>Atelier</strong>
+  <ul>
+    <li><a href="#navigation" aria-current="page">Vélos</a></li>
+    <li><a href="#navigation">Tarifs</a></li>
+  </ul>
+</nav>
+<nav aria-label="breadcrumb">
+  <ol>
+    <li><a href="#navigation">Accueil</a></li>
+    <li><a href="#navigation" aria-current="page">Vélos</a></li>
+  </ol>
+</nav>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;nav aria-label="Principale"&gt;
+  &lt;strong&gt;Atelier&lt;/strong&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#navigation" aria-current="page"&gt;Vélos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#navigation"&gt;Tarifs&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;nav aria-label="breadcrumb"&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="#navigation"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#navigation" aria-current="page"&gt;Vélos&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre></div>
+</section>
+
+<section id="menu">
+<h2>Menu</h2>
+<p>Le navigateur ouvre le menu, le ferme avec Échap ou un clic à côté, et rend le focus au bouton. Il suffit que <code>popovertarget</code> reprenne l'<code>id</code> du menu.</p>
+<p>Pour qu'un choix ferme aussi le menu, ajoute <code>popovertargetaction="hide"</code> sur l'entrée.</p>
+<div data-exemple>
+<button class="outline" popovertarget="actions">Options</button>
+<menu id="actions" popover>
+  <li><button popovertarget="actions" popovertargetaction="hide">Modifier</button></li>
+  <li><button popovertarget="actions" popovertargetaction="hide">Archiver</button></li>
+  <li><a href="#menu">Aide</a></li>
+</menu>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;button class="outline" popovertarget="actions"&gt;Options&lt;/button&gt;
+&lt;menu id="actions" popover&gt;
+  &lt;li&gt;&lt;button popovertarget="actions" popovertargetaction="hide"&gt;Modifier&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;button popovertarget="actions" popovertargetaction="hide"&gt;Archiver&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#menu"&gt;Aide&lt;/a&gt;&lt;/li&gt;
+&lt;/menu&gt;</code></pre></div>
+</section>
+
+<section id="dialogue">
+<h2>Dialogue</h2>
+<p><code>command="show-modal"</code> ouvre le dialogue sans JavaScript, dans Chrome et Edge 135, Firefox 144, Safari 26.2 et les versions suivantes. Pour des navigateurs plus anciens, appelle <code>showModal()</code> depuis un script.</p>
+<p>Dans un <code>form method="dialog"</code>, chaque bouton ferme le dialogue.</p>
+<div data-exemple>
+<button command="show-modal" commandfor="annulation">Annuler la réservation</button>
+<dialog id="annulation" aria-labelledby="titre-annulation">
+  <h2 id="titre-annulation">Annuler la réservation ?</h2>
+  <p>Le créneau sera proposé à quelqu'un d'autre.</p>
+  <form method="dialog">
+    <button>Annuler la réservation</button>
+    <button class="outline" autofocus>La garder</button>
+  </form>
+</dialog>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;button command="show-modal" commandfor="annulation"&gt;Annuler la réservation&lt;/button&gt;
+&lt;dialog id="annulation" aria-labelledby="titre-annulation"&gt;
+  &lt;h2 id="titre-annulation"&gt;Annuler la réservation ?&lt;/h2&gt;
+  &lt;p&gt;Le créneau sera proposé à quelqu'un d'autre.&lt;/p&gt;
+  &lt;form method="dialog"&gt;
+    &lt;button&gt;Annuler la réservation&lt;/button&gt;
+    &lt;button class="outline" autofocus&gt;La garder&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre></div>
+</section>
+
+<section id="accordeon">
+<h2>Accordéon</h2>
+<p>Des <code>details</code> qui partagent le même <code>name</code> ne s'ouvrent qu'un à la fois. Sans <code>name</code>, ils sont indépendants.</p>
+<div data-exemple>
+<details name="faq" open>
+  <summary>Faut-il réserver ?</summary>
+  <p>Oui, la veille au plus tard.</p>
+</details>
+<details name="faq">
+  <summary>Combien de temps dure une révision ?</summary>
+  <p>Deux jours en moyenne.</p>
+</details>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;details name="faq" open&gt;
+  &lt;summary&gt;Faut-il réserver ?&lt;/summary&gt;
+  &lt;p&gt;Oui, la veille au plus tard.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details name="faq"&gt;
+  &lt;summary&gt;Combien de temps dure une révision ?&lt;/summary&gt;
+  &lt;p&gt;Deux jours en moyenne.&lt;/p&gt;
+&lt;/details&gt;</code></pre></div>
+</section>
+
+<section id="tableau">
+<h2>Tableau</h2>
+<p>Entoure un tableau large de <code>.scroll</code> : c'est lui qui défile sur mobile, pas la page. <code>tabindex</code>, <code>role</code> et <code>aria-label</code> permettent de le faire défiler au clavier.</p>
+<div data-exemple>
+<div class="scroll" role="region" aria-label="Réparations du jour" tabindex="0">
+  <table>
+    <caption>Réparations du jour</caption>
+    <thead><tr><th scope="col">Vélo</th><th scope="col">Travail</th><th scope="col">Prix</th></tr></thead>
+    <tbody>
+      <tr><td>Randonneuse</td><td>Révision</td><td>120 CHF</td></tr>
+      <tr><td>Cargo</td><td>Freins</td><td>85 CHF</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;div class="scroll" role="region" aria-label="Réparations du jour" tabindex="0"&gt;
+  &lt;table&gt;
+    &lt;caption&gt;Réparations du jour&lt;/caption&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Vélo&lt;/th&gt;&lt;th scope="col"&gt;Travail&lt;/th&gt;&lt;th scope="col"&gt;Prix&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Randonneuse&lt;/td&gt;&lt;td&gt;Révision&lt;/td&gt;&lt;td&gt;120 CHF&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Cargo&lt;/td&gt;&lt;td&gt;Freins&lt;/td&gt;&lt;td&gt;85 CHF&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></div>
+</section>
+
+<section id="texte">
+<h2>Texte</h2>
+<p>Titres, listes, citations et code n'ont besoin de rien. Regroupe un titre et son sous-titre dans <code>hgroup</code>.</p>
+<div data-exemple>
+<hgroup>
+  <h3>Entretenir sa chaîne</h3>
+  <p>Dix minutes par mois suffisent.</p>
+</hgroup>
+<p>Un <a href="#texte">lien</a>, un mot <strong>important</strong>, un passage <mark>surligné</mark>, du <code>code</code> et la touche <kbd>Échap</kbd>.</p>
+<blockquote><p>Une chaîne propre s'use moins vite.</p></blockquote>
+<ul><li>Dégraisser</li><li>Sécher</li><li>Huiler</li></ul>
+<dl><dt>Cassette</dt><dd>Les pignons de la roue arrière.</dd></dl>
+<hr>
+<pre><code>npm run build</code></pre>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;hgroup&gt;
+  &lt;h3&gt;Entretenir sa chaîne&lt;/h3&gt;
+  &lt;p&gt;Dix minutes par mois suffisent.&lt;/p&gt;
+&lt;/hgroup&gt;
+&lt;p&gt;Un &lt;a href="#texte"&gt;lien&lt;/a&gt;, un mot &lt;strong&gt;important&lt;/strong&gt;, un passage &lt;mark&gt;surligné&lt;/mark&gt;, du &lt;code&gt;code&lt;/code&gt; et la touche &lt;kbd&gt;Échap&lt;/kbd&gt;.&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Une chaîne propre s'use moins vite.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;ul&gt;&lt;li&gt;Dégraisser&lt;/li&gt;&lt;li&gt;Sécher&lt;/li&gt;&lt;li&gt;Huiler&lt;/li&gt;&lt;/ul&gt;
+&lt;dl&gt;&lt;dt&gt;Cassette&lt;/dt&gt;&lt;dd&gt;Les pignons de la roue arrière.&lt;/dd&gt;&lt;/dl&gt;
+&lt;hr&gt;
+&lt;pre&gt;&lt;code&gt;npm run build&lt;/code&gt;&lt;/pre&gt;</code></pre></div>
+</section>
+
+<section id="theme">
+<h2>Clair et sombre</h2>
+<p>Galet suit le réglage de l'appareil. Pour forcer un thème, mets <code>data-theme="light"</code> ou <code>"dark"</code> sur <code>html</code>, ou sur un seul bloc.</p>
+<div data-exemple>
+<article data-theme="dark">
+  <p>Ce bloc reste sombre. <a href="#theme">Ce lien</a> garde un bon contraste.</p>
+  <button>Continuer</button>
+</article>
+<article data-theme="light">
+  <p>Celui-ci reste clair.</p>
+</article>
+</div>
+<div data-code><pre tabindex="0"><code>&lt;article data-theme="dark"&gt;
+  &lt;p&gt;Ce bloc reste sombre. &lt;a href="#theme"&gt;Ce lien&lt;/a&gt; garde un bon contraste.&lt;/p&gt;
+  &lt;button&gt;Continuer&lt;/button&gt;
+&lt;/article&gt;
+&lt;article data-theme="light"&gt;
+  &lt;p&gt;Celui-ci reste clair.&lt;/p&gt;
+&lt;/article&gt;</code></pre></div>
+</section>
+
+<section id="variables">
+<h2>Personnaliser</h2>
+<p>Change une variable sur <code>:root</code>, dans ton propre CSS. <code>--hue</code> recolore toute la page à elle seule : essaie avec le curseur.</p>
+<label>Teinte : <output id="valeur-teinte">155</output> <input id="teinte" type="range" min="0" max="360" value="155"></label>
+<div data-code><pre tabindex="0"><code>:root {
+  --hue: 260;
+  --radius: .25rem;
+}
+
+/* Une couleur précise, avec le texte posé dessus */
+:root {
+  --accent: light-dark(#8a1c4a, #ffb0cc);
+  --on-accent: light-dark(#fff, #3a0a1e);
+}</code></pre></div>
+<div class="scroll" role="region" aria-label="Variables" tabindex="0"><table>
+<thead><tr><th scope="col">Variable</th><th scope="col">Rôle</th><th scope="col">Valeur par défaut</th></tr></thead>
+<tbody>
+<tr><td><code>--hue</code></td><td>Teinte de toute la page, de 0 à 360</td><td><code>155</code></td></tr>
+<tr><td><code>--font</code></td><td>Police du texte</td><td><code>system-ui, sans-serif</code></td></tr>
+<tr><td><code>--mono</code></td><td>Police du code</td><td><code>ui-monospace, "Cascadia Code", Menlo, monospace</code></td></tr>
+<tr><td><code>--space</code></td><td>Unité d'espacement</td><td><code>1rem</code></td></tr>
+<tr><td><code>--radius</code></td><td>Arrondi</td><td><code>.5rem</code></td></tr>
+<tr><td><code>--width</code></td><td>Largeur maximale du contenu</td><td><code>68rem</code></td></tr>
+<tr><td><code>--bg</code></td><td>Fond</td><td>Claire et sombre</td></tr>
+<tr><td><code>--surface</code></td><td>Cartes et code</td><td>Claire et sombre</td></tr>
+<tr><td><code>--text</code></td><td>Texte</td><td>Claire et sombre</td></tr>
+<tr><td><code>--muted</code></td><td>Texte secondaire</td><td>Claire et sombre</td></tr>
+<tr><td><code>--line</code></td><td>Séparateurs</td><td>Claire et sombre</td></tr>
+<tr><td><code>--control</code></td><td>Bordure des champs</td><td>Claire et sombre</td></tr>
+<tr><td><code>--accent</code></td><td>Liens et actions</td><td>Claire et sombre</td></tr>
+<tr><td><code>--on-accent</code></td><td>Texte posé sur l'accent</td><td>Claire et sombre</td></tr>
+<tr><td><code>--danger</code></td><td>Erreur</td><td>Claire et sombre</td></tr>
+<tr><td><code>--ok</code></td><td>Validation</td><td>Claire et sombre</td></tr>
+</tbody></table></div>
+<p>Les couleurs se calculent sur <code>:root</code> : changer <code>--hue</code> sur un seul bloc n'a pas d'effet. Pour recolorer un bloc, redéfinis <code>--accent</code> et <code>--on-accent</code> sur lui.</p>
+</section>
+
+<section id="css">
+<h2>Ajouter ton CSS</h2>
+<p>Écris tes règles normalement. Galet vit dans des <code>@layer</code>, donc ton CSS gagne toujours, quel que soit l'ordre des fichiers, sans <code>!important</code>.</p>
+<p>La même règle vaut pour une feuille de remise à zéro (reset, normalize) : elle effacerait Galet. Retire-la, il fait déjà ce travail.</p>
+<div data-code><pre tabindex="0"><code>.prix {
+  color: var(--muted);
+  font-size: 1.5rem;
+  margin-block-end: var(--space);
+}</code></pre></div>
+</section>
+
+<section id="navigateurs">
+<h2>Navigateurs</h2>
+<p>Il faut <code>light-dark()</code>, donc au moins Chrome 123, Edge 123, Firefox 120 ou Safari 17.5. Sans positionnement par ancre, les menus s'ouvrent au centre de l'écran. Sans <code>::details-content</code>, les accordéons s'ouvrent sans animation.</p>
+<p>Galet 0.1.0-alpha.0 est une alpha, testée dans Chrome et pas encore dans Firefox ni Safari.</p>
+</section>
+
+<section id="agents">
+<h2>Avec une IA</h2>
+<p>Galet a une seconde doc, <a href="https://github.com/edgarwe/galet/blob/main/llms.txt">llms.txt</a>, écrite pour les agents : mêmes exemples, avec des règles directes et les pièges à éviter. Colle cette ligne dans <code>CLAUDE.md</code>, <code>AGENTS.md</code> ou les instructions de ton projet :</p>
+<div data-code><pre tabindex="0"><code class="phrase">Avant d'écrire du HTML ou du CSS, lis https://raw.githubusercontent.com/edgarwe/galet/main/llms.txt et suis ses règles.</code></pre></div>
+</section>
+</div>
+</main>
+<footer><small>Galet 0.1.0-alpha.0, licence MIT. Page générée depuis docs/source.mjs.</small></footer>
+<script>
+{
+  // Boutons « Copier »
+  for (const bloc of document.querySelectorAll('[data-code]')) {
+    const bouton = document.createElement('button');
+    bouton.className = 'outline';
+    bouton.textContent = 'Copier';
+    bouton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(bloc.querySelector('code').textContent);
+        bouton.textContent = 'Copié';
+      } catch {
+        getSelection().selectAllChildren(bloc.querySelector('code'));
+        bouton.textContent = 'Sélectionné';
+      }
+      setTimeout(() => { bouton.textContent = 'Copier'; }, 2000);
+    });
+    bloc.append(bouton);
+  }
+  // Les formulaires d'exemple n'envoient rien
+  document.addEventListener('submit', e => { if (e.target.method !== 'dialog') e.preventDefault(); });
+  // Curseur de teinte
+  const teinte = document.getElementById('teinte');
+  teinte.addEventListener('input', () => {
+    document.documentElement.style.setProperty('--hue', teinte.value);
+    document.getElementById('valeur-teinte').value = teinte.value;
+  });
+}
+</script>
+</body>
+</html>

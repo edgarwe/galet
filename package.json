@@ -10,7 +10,7 @@
     "galet.min.css"
   ],
   "scripts": {
-    "build": "node scripts/readme.mjs"
+    "build": "node scripts/readme.mjs && node scripts/docs.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
