@@ -44,7 +44,7 @@ Galet            ███████████ 4,6 Ko
 Pico sans classe ████████████████████████ 10,3 Ko
 ```
 
-Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à 4,1 Ko..
+Fichiers minifiés, compressés en gzip. En Brotli, Galet descend à 4,0 Ko..
 <!-- /auto:taille -->
 
 Le navigateur sait déjà ouvrir un dialogue, ancrer un menu et replier un accordéon. Galet ne réécrit rien de tout cela, il l'habille.
