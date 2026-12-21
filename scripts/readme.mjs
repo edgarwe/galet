@@ -26,6 +26,7 @@ const browser = await chromium.launch({ channel: 'chrome', executablePath: proce
 for (const theme of ['light', 'dark']) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 860 }, colorScheme: theme, reducedMotion: 'reduce' });
   await page.goto(new URL('index.html', root).href);
+  await page.addStyleTag({ content: ':root { --font: Inter, system-ui, sans-serif }' }); // même rendu partout
   await page.screenshot({ path: new URL(`.github/assets/demo-${theme}.png`, root).pathname });
   const c = await page.evaluate(() => {
     const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });

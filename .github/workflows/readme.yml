@@ -20,11 +20,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Installer une police soignée pour les captures
-        run: |
-          sudo apt-get update -q && sudo apt-get install -yq fonts-inter
-          mkdir -p ~/.config/fontconfig
-          echo '<fontconfig><match target="pattern"><test name="family"><string>system-ui</string></test><edit name="family" mode="prepend" binding="strong"><string>Inter</string></edit></match></fontconfig>' > ~/.config/fontconfig/fonts.conf
-          fc-match system-ui
+        run: sudo apt-get update -q && sudo apt-get install -yq fonts-inter
       - run: npm ci
       - run: npm run build
       - name: Enregistrer les changements
