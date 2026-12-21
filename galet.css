@@ -1,4 +1,4 @@
-/*! Galet 0.1.0-alpha | MIT | Successeur non officiel de Pico CSS, réécrit en CSS natif */
+/*! Galet 0.1.0-alpha | MIT */
 @layer base, forms, components, helpers;
 
 /* Réglages : redéfinis ces variables dans ton propre CSS, hors @layer. */
@@ -295,9 +295,10 @@
     background: var(--bg);
     color: var(--text);
     box-shadow: 0 1rem 3rem rgb(0 0 0 / .2);
+    opacity: 0;
+    transition: opacity .15s, translate .15s, display .15s allow-discrete, overlay .15s allow-discrete;
   }
   :where(dialog)::backdrop { background: rgb(0 0 0 / .5); }
-  :where(dialog, [popover]) { opacity: 0; transition: opacity .15s, translate .15s, display .15s allow-discrete, overlay .15s allow-discrete; }
   :where(dialog[open], [popover]:popover-open) { opacity: 1; }
   @starting-style { :where(dialog[open], [popover]:popover-open) { opacity: 0; translate: 0 .5rem; } }
 
