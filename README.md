@@ -11,9 +11,9 @@
   <img alt="licence : MIT" src="https://img.shields.io/badge/licence-MIT-1f6b45?style=flat-square">
   <!-- /auto:badges -->
   <p>
+    <a href="https://edgarwe.github.io/galet/"><strong>Démo</strong></a> ·
+    <a href="https://edgarwe.github.io/galet/docs/"><strong>Documentation</strong></a> ·
     <a href="#démarrer">Démarrer</a> ·
-    <a href="#ce-que-tu-écris">Exemples</a> ·
-    <a href="#personnaliser">Personnaliser</a> ·
     <a href="#pour-les-agents-ia">Agents IA</a>
   </p>
 </div>
@@ -128,13 +128,10 @@ Tes règles gagnent toujours : Galet vit dans des `@layer`, donc ton CSS passe d
 
 ## Pour les agents IA
 
-Colle ceci dans tes instructions de projet :
+Une [documentation dédiée](https://edgarwe.github.io/galet/llms.txt) leur donne les règles et les pièges à éviter. Colle cette ligne dans `AGENTS.md` ou les instructions de ton projet :
 
 ```text
-Utilise Galet (galet.min.css). Écris du HTML sémantique et n'invente pas de classes :
-seules .grid, .outline et .scroll existent. Utilise dialog, popover et details natifs.
-Personnalise avec les variables CSS (--hue, --space, --radius), jamais avec des couleurs en dur.
-Tout CSS ajouté reste hors de @layer.
+Ce projet utilise Galet. Lis https://raw.githubusercontent.com/edgarwe/galet/main/llms.txt avant d'écrire du HTML.
 ```
 
 ## Navigateurs
