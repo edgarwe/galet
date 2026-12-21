@@ -1,0 +1,11 @@
+{
+  "name": "galet",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "description": "Framework CSS minimal : HTML sémantique, CSS natif, sans JavaScript",
+  "license": "MIT",
+  "style": "galet.css",
+  "files": ["galet.css", "galet.min.css"],
+  "scripts": { "build": "esbuild galet.css --minify --outfile=galet.min.css" },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}
