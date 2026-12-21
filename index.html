@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Galet, démo du framework CSS</title>
+<meta name="description" content="Page de démonstration de Galet, un framework CSS minimal, successeur de Pico CSS. Elle montre formulaires, tableau, menu, dialogue et accordéon stylés sans classes, avec un curseur qui change la teinte de toute la page. Aussi appelée kitchen sink ou page de style.">
+<link rel="stylesheet" href="galet.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Galet</strong>
+    <ul>
+      <li><a href="#formulaire">Formulaire</a></li>
+      <li><a href="#composants">Composants</a></li>
+      <li><a href="#texte">Texte</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section>
+    <hgroup>
+      <h1>Du HTML bien écrit suffit</h1>
+      <p>Un seul fichier CSS natif, sans JavaScript ni compilation. Cette page n'a aucun style propre : tout vient de Galet.</p>
+    </hgroup>
+    <div class="grid">
+      <article id="formulaire">
+        <h2>Déposer un vélo</h2>
+        <form id="resa">
+          <label>Nom <input id="nom" name="nom" autocomplete="name" required placeholder="Camille Rochat"></label>
+          <label>E-mail
+            <input id="mail" type="email" value="camille@exemple" aria-invalid="true" aria-describedby="mail-aide">
+            <small id="mail-aide">Il manque la fin de l'adresse, par exemple .ch</small>
+          </label>
+          <label>Intervention
+            <select id="type"><option>Révision complète</option><option>Freins</option><option>Transmission</option></select>
+          </label>
+          <fieldset>
+            <legend>Dépôt</legend>
+            <label><input id="matin" type="radio" name="depot" checked> Le matin</label>
+            <label><input id="soir" type="radio" name="depot"> Le soir</label>
+          </fieldset>
+          <label><input id="sms" type="checkbox" role="switch" checked> Me prévenir par SMS</label>
+          <button>Réserver</button> <button type="reset">Effacer</button>
+        </form>
+        <small role="status" id="etat"></small>
+      </article>
+      <div>
+        <h2>Une variable change tout</h2>
+        <label>Teinte : <output id="val">155</output>
+          <input id="teinte" type="range" min="0" max="360" value="155">
+        </label>
+        <pre><code>:root { --hue: <span id="code">155</span>; }</code></pre>
+        <div class="scroll">
+        <table>
+          <caption>Réparations du jour (données d'exemple)</caption>
+          <thead><tr><th scope="col">Vélo</th><th scope="col">Travail</th><th scope="col">Prix</th></tr></thead>
+          <tbody>
+            <tr><td>Randonneuse</td><td>Révision</td><td>120 CHF</td></tr>
+            <tr><td>Cargo</td><td>Freins</td><td>85 CHF</td></tr>
+            <tr><td>Pliant</td><td>Chambre à air</td><td>25 CHF</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <label>Avancement <progress value="2" max="3">2 sur 3</progress></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="composants">
+    <h2>Composants natifs du navigateur</h2>
+    <div class="grid">
+      <div>
+        <h3>Actions</h3>
+        <p><button id="ouvrir">Ouvrir un dialogue</button> <button class="outline" popovertarget="menu">Ouvrir un menu</button></p>
+        <p><button aria-busy="true">Envoi en cours</button> <button disabled>Indisponible</button></p>
+        <form role="search" id="recherche"><div role="group"><input id="q" type="search" aria-label="Rechercher" placeholder="Rechercher un vélo"><button>Chercher</button></div></form>
+        <menu id="menu" popover>
+          <li><button popovertarget="menu" popovertargetaction="hide">Modifier</button></li>
+          <li><button popovertarget="menu" popovertargetaction="hide">Dupliquer</button></li>
+          <li><button popovertarget="menu" popovertargetaction="hide">Archiver</button></li>
+        </menu>
+        <dialog id="dialogue" aria-labelledby="dt">
+          <h2 id="dt">Annuler la réservation ?</h2>
+          <p>Le créneau sera proposé à quelqu'un d'autre.</p>
+          <form method="dialog"><button>Annuler la réservation</button> <button class="outline" autofocus>La garder</button></form>
+        </dialog>
+      </div>
+      <div>
+        <h3>Accordéon</h3>
+        <details name="faq" open><summary>Faut-il apprendre des classes ?</summary><p>Presque pas. Il y en a trois : <code>.grid</code>, <code>.outline</code> et <code>.scroll</code>.</p></details>
+        <details name="faq"><summary>Comment forcer le thème sombre ?</summary><p>Ajoute <code>data-theme="dark"</code> sur <code>&lt;html&gt;</code> ou sur n'importe quel bloc.</p></details>
+        <details name="faq"><summary>Comment remplacer un style ?</summary><p>Écris ta règle normalement. Les couches CSS lui donnent toujours la priorité.</p></details>
+      </div>
+      <article data-theme="dark">
+        <h3>Thème local</h3>
+        <p>Ce bloc reste sombre, quel que soit le thème de la page. <a href="#texte">Un lien</a> garde un bon contraste.</p>
+        <button>Continuer</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="texte">
+    <h2>Texte courant</h2>
+    <div class="grid">
+      <div>
+        <p>Un paragraphe avec un <a href="#formulaire">lien</a>, du texte <strong>important</strong>, un passage <mark>surligné</mark>, du <code>code</code> et un raccourci <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+        <blockquote><p>Ne jamais ajouter de complexité pour résoudre un problème que le navigateur sait déjà résoudre.</p></blockquote>
+      </div>
+      <div>
+        <ul><li>HTML sémantique</li><li>CSS natif</li><li>Rien de superflu</li></ul>
+        <dl><dt>Navigateur récent</dt><dd>Menus ancrés et accordéon animé.</dd><dt>Navigateur un peu plus ancien</dt><dd>Mêmes fonctions, sans l'ancrage ni l'animation.</dd></dl>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><small>Galet alpha 0.1.0, licence MIT. Projet indépendant, sans lien avec l'équipe de Pico CSS.</small></footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  $('teinte').addEventListener('input', e => {
+    const v = e.target.value;
+    document.documentElement.style.setProperty('--hue', v);
+    $('val').value = v; $('code').textContent = v;
+  });
+  $('ouvrir').addEventListener('click', () => $('dialogue').showModal());
+  $('resa').addEventListener('submit', e => { e.preventDefault(); $('etat').textContent = 'Démonstration : rien n\'a été envoyé.'; });
+  $('recherche').addEventListener('submit', e => e.preventDefault());
+}
+</script>
+</body>
+</html>
