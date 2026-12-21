@@ -1,0 +1,367 @@
+# Galet
+
+> Framework CSS sans JavaScript : il habille le HTML sémantique et les composants natifs du navigateur. Version 0.1.0-alpha.0 (alpha), 3,1 Ko en gzip. Ce fichier est la référence complète pour écrire une interface avec Galet.
+
+### Règles à toujours suivre
+
+1. Écris d'abord le bon élément HTML. Galet le stylise sans classe.
+2. Seules ces classes existent : `.outline`, `.grid`, `.scroll`. N'en invente pas, et n'utilise ni celles de Pico, ni celles de Bootstrap ou Tailwind.
+3. Utilise `dialog`, `popover` et `details` natifs. N'écris pas de JavaScript pour ce que le navigateur sait faire.
+4. Personnalise avec les variables CSS, jamais avec des couleurs en dur.
+5. Laisse ton CSS hors de `@layer` : il gagne toujours, sans `!important`.
+6. L'état passe par les attributs : `aria-invalid`, `aria-busy`, `aria-current`, `disabled`. Ils portent à la fois le style et l'accessibilité.
+
+### Démarrer
+
+- `header`, `main` et `footer` sont des enfants directs de `body`. Sinon la page perd sa largeur maximale et ses marges.
+- Si un framework impose un conteneur (`<div id="root">`), ajoute ce CSS : `#root > :is(header, main, footer) { width: min(100% - 2 * var(--space), var(--width)); margin-inline: auto; padding-block: var(--space); }`
+- Des `section` qui se suivent sont déjà espacées. N'ajoute pas de marge.
+- En production, copie `galet.min.css` dans le projet : l'adresse `@main` change avec chaque version.
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Mon site</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css">
+</head>
+<body>
+  <header>…</header>
+  <main>
+    <section>…</section>
+    <section>…</section>
+  </main>
+  <footer>…</footer>
+</body>
+</html>
+```
+
+### Colonnes
+
+- `.grid` : colonnes égales, 16rem au minimum, retour à la ligne automatique. Aucune media query à écrire.
+- Pour des colonnes inégales, écris ton propre `grid-template-columns`.
+
+```html
+<div class="grid">
+  <label>Prénom <input autocomplete="given-name"></label>
+  <label>Nom <input autocomplete="family-name"></label>
+</div>
+```
+
+### Boutons
+
+- Une seule action pleine par groupe, les autres en `.outline`.
+- `type="reset"` est déjà discret : pas de `.outline`.
+- `<input type="submit">` et `<input type="button">` ont le même style, mais préfère `<button>`.
+- `disabled` grise et bloque le bouton. Sur un lien, `aria-disabled="true"` le grise seulement : retire aussi son `href`.
+- Dans un formulaire, un bouton qui n'envoie rien porte `type="button"`.
+- Lien en forme de bouton : `<a role="button" href="…">`. Un lecteur d'écran l'annonce comme un bouton, donc préfère un lien normal quand le style n'est pas indispensable.
+- `aria-busy="true"` affiche l'indicateur, y compris sur un `<p>`. Il ne bloque pas les clics : fais-le en JavaScript, et retire l'attribut à la fin.
+
+```html
+<button>Enregistrer</button>
+<button class="outline">Annuler</button>
+<button type="reset">Effacer</button>
+<button aria-busy="true">Envoi en cours</button>
+<button disabled>Indisponible</button>
+<a href="#boutons" role="button">Lien en forme de bouton</a>
+```
+
+### Champs
+
+- Structure : `<label>Texte <input> <small>aide</small></label>`. Le `small` suit immédiatement le champ.
+- Relie l'aide au champ avec `aria-describedby`.
+- Un `placeholder` ne remplace jamais le `label`.
+- `input`, `select` et `textarea` font déjà 100 % de large.
+
+```html
+<form>
+  <label>E-mail
+    <input type="email" autocomplete="email" aria-describedby="aide-mail" required>
+    <small id="aide-mail">Pour la confirmation seulement</small>
+  </label>
+  <label>Intervention
+    <select><option>Révision complète</option><option>Freins</option></select>
+  </label>
+  <label>Message <textarea></textarea></label>
+  <label>Photo <input type="file"></label>
+  <button>Envoyer</button>
+</form>
+```
+
+### Erreurs de saisie
+
+- Laisse d'abord faire la validation native : `required`, `type`, `pattern`, `min`, `max`.
+- Erreur venue du serveur : `aria-invalid="true"` sur le champ et message dans le `small` qui suit. Retire l'attribut une fois l'erreur corrigée.
+- `aria-invalid="false"` signifie « validé » et affiche une bordure verte. Ne le mets pas par défaut.
+
+```html
+<label>E-mail
+  <input type="email" value="camille@exemple" aria-invalid="true" aria-describedby="erreur-mail">
+  <small id="erreur-mail">Il manque la fin de l'adresse, par exemple .ch</small>
+</label>
+<label>Nom
+  <input value="Camille Rochat" aria-invalid="false">
+</label>
+```
+
+### Cases, options et interrupteurs
+
+- Le champ vient avant le texte, dans le `label`.
+- Les options d'un même groupe partagent un `name` et vont dans `<fieldset><legend>`.
+- Interrupteur : `<input type="checkbox" role="switch">`, jamais une `div`.
+
+```html
+<fieldset>
+  <legend>Dépôt</legend>
+  <label><input type="radio" name="depot" checked> Le matin</label>
+  <label><input type="radio" name="depot"> Le soir</label>
+</fieldset>
+<label><input type="checkbox"> J'accepte les conditions</label>
+<label><input type="checkbox" role="switch" checked> Me prévenir par SMS</label>
+```
+
+### Champ et bouton collés
+
+- `role="group"` : enfants collés sur une ligne. Place les champs directement dedans, sans `label` autour, et nomme-les avec `aria-label`.
+- N'utilise pas `role="group"` pour autre chose : tout élément qui le porte devient une ligne.
+
+```html
+<form role="search">
+  <div role="group" aria-label="Recherche">
+    <input type="search" aria-label="Rechercher un vélo">
+    <button>Chercher</button>
+  </div>
+</form>
+```
+
+### Curseur et progression
+
+- `progress` pour une tâche en cours, `meter` pour une mesure. Écris la valeur en texte à l'intérieur.
+- `meter` garde les couleurs du navigateur, sans suivre `--accent`.
+
+```html
+<label>Volume <input type="range" min="0" max="10" value="6"></label>
+<label>Avancement <progress value="2" max="3">2 sur 3</progress></label>
+<label>Espace utilisé <meter value="0.6">60 %</meter></label>
+```
+
+### Carte
+
+- Carte : `<article>`, avec `header` et `footer` facultatifs.
+- N'imbrique pas les cartes : elles ont le même fond et se confondent.
+- Tout `article` devient une carte. Pour un long texte sans fond, utilise `section`.
+
+```html
+<article>
+  <header>Randonneuse</header>
+  <p>Révision complète, prête jeudi.</p>
+  <footer><button class="outline">Voir le détail</button></footer>
+</article>
+```
+
+### Navigation
+
+- Structure : `nav` avec la marque, puis une liste de liens. Un `aria-label` par `nav`.
+- Page active : `aria-current="page"`, jamais une classe.
+- Fil d'Ariane : `aria-label="breadcrumb"`, mot exact à ne pas traduire.
+- Pas de menu hamburger à ajouter : les liens passent à la ligne. S'il y en a trop, utilise un menu natif (`popover`).
+
+```html
+<nav aria-label="Principale">
+  <strong>Atelier</strong>
+  <ul>
+    <li><a href="#navigation" aria-current="page">Vélos</a></li>
+    <li><a href="#navigation">Tarifs</a></li>
+  </ul>
+</nav>
+<nav aria-label="breadcrumb">
+  <ol>
+    <li><a href="#navigation">Accueil</a></li>
+    <li><a href="#navigation" aria-current="page">Vélos</a></li>
+  </ol>
+</nav>
+```
+
+### Menu
+
+- Menu : `<button popovertarget="ID">` et `<menu id="ID" popover>` avec des `li` contenant un `button` ou un `a`.
+- Aucun JavaScript pour ouvrir, fermer ou placer le menu. Pas de Floating UI ni de Popper.
+- Une entrée ne ferme le menu que si elle porte `popovertarget="ID" popovertargetaction="hide"`.
+- N'ajoute pas `role="menu"` : ce rôle exige une navigation aux flèches que le HTML natif ne fournit pas.
+- `popover` fonctionne aussi sur une `div`, pour une bulle d'information.
+
+```html
+<button class="outline" popovertarget="actions">Options</button>
+<menu id="actions" popover>
+  <li><button popovertarget="actions" popovertargetaction="hide">Modifier</button></li>
+  <li><button popovertarget="actions" popovertargetaction="hide">Archiver</button></li>
+  <li><a href="#menu">Aide</a></li>
+</menu>
+```
+
+### Dialogue
+
+- Ouverture : `command="show-modal" commandfor="ID"`, ou `element.showModal()` pour les navigateurs d'avant Chrome 135, Firefox 144 ou Safari 26.2.
+- N'écris jamais l'attribut `open` à la main : le dialogue s'afficherait sans fond ni piège à focus.
+- Fermeture : un bouton dans `<form method="dialog">`. Lis le choix avec `dialog.returnValue` et la `value` du bouton.
+- Nomme le dialogue avec `aria-labelledby`. Mets `autofocus` sur le choix sans danger.
+- `<header>` et `<footer>` sont stylés dans `dialog` comme dans une carte.
+- Dans un autre formulaire du dialogue, un bouton `formmethod="dialog"` ferme sans envoyer et prend déjà le style discret.
+
+```html
+<button command="show-modal" commandfor="annulation">Annuler la réservation</button>
+<dialog id="annulation" aria-labelledby="titre-annulation">
+  <h2 id="titre-annulation">Annuler la réservation ?</h2>
+  <p>Le créneau sera proposé à quelqu'un d'autre.</p>
+  <form method="dialog">
+    <button>Annuler la réservation</button>
+    <button class="outline" autofocus>La garder</button>
+  </form>
+</dialog>
+```
+
+### Accordéon
+
+- Accordéon : `<details><summary>`. Le même `name` n'en laisse qu'un d'ouvert.
+- Place les `details` côte à côte, sans élément entre eux, pour qu'ils forment un bloc.
+- L'animation est déjà là. N'en ajoute pas en JavaScript.
+
+```html
+<details name="faq" open>
+  <summary>Faut-il réserver ?</summary>
+  <p>Oui, la veille au plus tard.</p>
+</details>
+<details name="faq">
+  <summary>Combien de temps dure une révision ?</summary>
+  <p>Deux jours en moyenne.</p>
+</details>
+```
+
+### Tableau
+
+- Entoure tout tableau large de `<div class="scroll" role="region" aria-label="…" tabindex="0">`.
+- Écris `thead`, `tbody`, `caption` et `scope`. Les chiffres sont déjà alignés entre eux.
+
+```html
+<div class="scroll" role="region" aria-label="Réparations du jour" tabindex="0">
+  <table>
+    <caption>Réparations du jour</caption>
+    <thead><tr><th scope="col">Vélo</th><th scope="col">Travail</th><th scope="col">Prix</th></tr></thead>
+    <tbody>
+      <tr><td>Randonneuse</td><td>Révision</td><td>120 CHF</td></tr>
+      <tr><td>Cargo</td><td>Freins</td><td>85 CHF</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+### Texte
+
+- Aussi stylés sans classe : `<h1>` à `<h6>` (`<h4>`, `<h5>`), `<ol>`, `<samp>`, `<figure>`, `<figcaption>`, `<img>`, `<svg>`, `<video>`, `<canvas>`, `<iframe>`.
+- Choisis le niveau de titre selon le plan de la page, jamais selon sa taille.
+- Les images et vidéos ne débordent jamais. N'ajoute pas `max-width`.
+
+```html
+<hgroup>
+  <h3>Entretenir sa chaîne</h3>
+  <p>Dix minutes par mois suffisent.</p>
+</hgroup>
+<p>Un <a href="#texte">lien</a>, un mot <strong>important</strong>, un passage <mark>surligné</mark>, du <code>code</code> et la touche <kbd>Échap</kbd>.</p>
+<blockquote><p>Une chaîne propre s'use moins vite.</p></blockquote>
+<ul><li>Dégraisser</li><li>Sécher</li><li>Huiler</li></ul>
+<dl><dt>Cassette</dt><dd>Les pignons de la roue arrière.</dd></dl>
+<hr>
+<pre><code>npm run build</code></pre>
+```
+
+### Clair et sombre
+
+- Le thème suit l'appareil sans rien faire. Force-le avec `data-theme="dark"` ou `"light"` sur `html` ou sur un bloc.
+- N'écris pas de `@media (prefers-color-scheme)` pour les couleurs : utilise `light-dark(clair, sombre)`.
+
+```html
+<article data-theme="dark">
+  <p>Ce bloc reste sombre. <a href="#theme">Ce lien</a> garde un bon contraste.</p>
+  <button>Continuer</button>
+</article>
+<article data-theme="light">
+  <p>Celui-ci reste clair.</p>
+</article>
+```
+
+### Personnaliser
+
+- Change les variables sur `:root`, hors de `@layer`. Commence par `--hue`, qui suffit souvent.
+- `--hue` n'agit que sur `:root`. Sur un bloc, redéfinis directement `--accent` et `--on-accent`. `--space` et `--radius` marchent aussi localement.
+- Si tu changes `--accent`, change aussi `--on-accent` et garde un contraste de 4,5:1 entre les deux, en clair et en sombre.
+- N'écris aucune couleur en dur dans les composants : utilise les variables ci-dessous.
+- Si la page change `--hue`, `--danger` et `--ok` gardent leur teinte : c'est voulu.
+
+```css
+:root {
+  --hue: 260;
+  --radius: .25rem;
+}
+
+/* Une couleur précise, avec le texte posé dessus */
+:root {
+  --accent: light-dark(#8a1c4a, #ffb0cc);
+  --on-accent: light-dark(#fff, #3a0a1e);
+}
+```
+
+| Variable | Rôle | Valeur par défaut |
+|---|---|---|
+| `--hue` | Teinte de toute la page, de 0 à 360 | `155` |
+| `--font` | Police du texte | `system-ui, sans-serif` |
+| `--mono` | Police du code | `ui-monospace, "Cascadia Code", Menlo, monospace` |
+| `--space` | Unité d'espacement | `1rem` |
+| `--radius` | Arrondi | `.5rem` |
+| `--width` | Largeur maximale du contenu | `68rem` |
+| `--bg` | Fond | Claire et sombre |
+| `--surface` | Cartes et code | Claire et sombre |
+| `--text` | Texte | Claire et sombre |
+| `--muted` | Texte secondaire | Claire et sombre |
+| `--line` | Séparateurs | Claire et sombre |
+| `--control` | Bordure des champs | Claire et sombre |
+| `--accent` | Liens et actions | Claire et sombre |
+| `--on-accent` | Texte posé sur l'accent | Claire et sombre |
+| `--danger` | Erreur | Claire et sombre |
+| `--ok` | Validation | Claire et sombre |
+
+### Ajouter ton CSS
+
+- Ajoute du CSS seulement si le HTML et les variables ne suffisent pas. Laisse-le hors de `@layer` : il gagne sans `!important`.
+- Retire tout reset ou normalize : hors `@layer`, il écrase Galet.
+- Utilise les propriétés logiques (`margin-inline`, `padding-block`) et les unités `rem`, comme Galet.
+
+```css
+.prix {
+  color: var(--muted);
+  font-size: 1.5rem;
+  margin-block-end: var(--space);
+}
+```
+
+### Navigateurs
+
+- Minimum : Chrome 123, Edge 123, Firefox 120, Safari 17.5 (`light-dark()`). Galet n'est testé que dans Chrome pour l'instant.
+- Dégradation prévue : menu centré sans positionnement par ancre, accordéon sans animation sans `::details-content`. N'ajoute pas de polyfill sans demande.
+- Les animations se coupent seules avec `prefers-reduced-motion`.
+
+### Avant de rendre ton travail
+
+- Aucune classe Galet inventée, aucun `style="…"` pour ce qu'une variable règle.
+- `header`, `main` et `footer` sont directement dans `body`, ou le conteneur a son CSS.
+- Chaque champ a un nom : un `label`, ou un `aria-label` dans un groupe.
+- Chaque `popovertarget`, `commandfor`, `aria-describedby` et `aria-labelledby` pointe vers un `id` qui existe et qui est unique.
+- La page est lisible en clair, en sombre et à 360 px de large.
+
+## Ressources
+
+- [CSS source](https://raw.githubusercontent.com/edgarwe/galet/main/galet.css): lisible et commenté, à lire en cas de doute sur un style
+- [CSS minifié](https://raw.githubusercontent.com/edgarwe/galet/main/galet.min.css): fichier à copier dans un projet
+- [Page de démonstration](https://raw.githubusercontent.com/edgarwe/galet/main/index.html): une page complète, à prendre comme modèle
