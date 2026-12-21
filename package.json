@@ -5,7 +5,15 @@
   "description": "Framework CSS minimal : HTML sémantique, CSS natif, sans JavaScript",
   "license": "MIT",
   "style": "galet.css",
-  "files": ["galet.css", "galet.min.css"],
-  "scripts": { "build": "esbuild galet.css --minify --outfile=galet.min.css" },
-  "devDependencies": { "esbuild": "^0.28.2" }
+  "files": [
+    "galet.css",
+    "galet.min.css"
+  ],
+  "scripts": {
+    "build": "node scripts/readme.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
 }
