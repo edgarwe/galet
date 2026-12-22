@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Passer de Pico CSS à Galet</title>
+<meta name="description" content="Guide de migration de Pico CSS 2 vers Galet : ce qui marche sans retouche, ce qui change, les équivalences de classes et de variables, avec le code avant et après.">
+<link rel="stylesheet" href="../galet.min.css">
+<style>
+/* Mise en page de la doc seulement, comme docs/index.html. Tout le reste vient de Galet. */
+html { scroll-padding-top: 4rem; }
+#sommaire { position: sticky; top: 0; z-index: 1; background: var(--bg); }
+#sommaire ul { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+main > div { min-width: 0; }
+main section + section { margin-block-start: calc(3.5 * var(--space)); }
+main hgroup:has(h1) { margin-block-end: calc(3 * var(--space)); }
+section h3 { margin-block: calc(1.25 * var(--space)) calc(.5 * var(--space)); font-size: 1rem; }
+pre:has(.phrase) { white-space: pre-wrap; }
+[data-exemple] { margin-block-end: var(--space); padding: calc(1.25 * var(--space)); border: 1px solid var(--line); border-radius: var(--radius); }
+[data-exemple] > :last-child:not(dialog, [popover]) { margin-block-end: 0; }
+[data-code] { position: relative; margin-block-end: var(--space); }
+[data-code] > pre { margin: 0; }
+[data-code] > button { position: absolute; inset: .4rem .4rem auto auto; min-height: 2rem; padding: .25rem .75rem; background: var(--bg); font-size: .875rem; }
+[data-code]:has(> button) > pre { padding-block-start: 3.25rem; }
+@media (min-width: 60rem) {
+  html { scroll-padding-top: 2rem; }
+  main { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: calc(3 * var(--space)); }
+  #sommaire { top: var(--space); align-self: start; max-height: calc(100vh - 2 * var(--space)); overflow-y: auto; }
+  #sommaire ul { flex-direction: column; align-items: start; gap: 0; white-space: normal; }
+  #sommaire a { padding-block: .25rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Galet</strong>
+    <ul>
+      <li><a href="index.html">Documentation</a></li>
+      <li><a href="https://github.com/edgarwe/galet">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+<nav id="sommaire" aria-label="Sommaire">
+  <ul>
+    <li><a href="#essentiel">En bref</a></li>
+    <li><a href="#fichier">Changer de fichier</a></li>
+    <li><a href="#reperer">Repérer ce qui doit changer</a></li>
+    <li><a href="#identique">Ce qui ne change pas</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#menus">Menus</a></li>
+    <li><a href="#dialogues">Dialogues</a></li>
+    <li><a href="#cases">Cases et boutons radio</a></li>
+    <li><a href="#variables">Variables</a></li>
+    <li><a href="#couleurs">Thèmes de couleur</a></li>
+    <li><a href="#allure">Ce qui change à l'écran</a></li>
+    <li><a href="#css">Ton propre CSS</a></li>
+    <li><a href="#navigateurs">Navigateurs</a></li>
+    <li><a href="#ia">Avec une IA</a></li>
+    <li><a href="#verifier">Vérifier</a></li>
+  </ul>
+</nav>
+<div>
+<hgroup>
+  <h1>Passer de Pico à Galet</h1>
+  <p>Ce qui marche tel quel, ce qui change, et le code avant et après.</p>
+</hgroup>
+
+<section id="essentiel">
+<h2>En bref</h2>
+<p>Pico CSS est arrêté : la version 2.1.1 est la dernière. Galet reprend la même idée, du HTML correct habillé sans JavaScript, dans un fichier moitié moins lourd. Il n'est pas une copie de Pico, et une page change donc un peu d'allure.</p>
+<p>L'essentiel de ton HTML reste tel quel. Cinq choses sont à reprendre à la main :</p>
+<ol>
+<li><a href="#menus">Les menus</a> <code>details.dropdown</code></li>
+<li><a href="#dialogues">Les dialogues</a>, leur structure et leur ouverture</li>
+<li><a href="#cases">Les cases et boutons radio</a> placés hors de leur <code>label</code></li>
+<li><a href="#classes">Deux classes</a>, <code>.overflow-auto</code> et <code>.container-fluid</code></li>
+<li><a href="#variables">Les variables</a> <code>--pico-*</code></li>
+</ol>
+<p>Ce guide part de Pico 2. Galet est encore en alpha : essaie-le sur une branche avant de le mettre en production.</p>
+</section>
+
+<section id="fichier">
+<h2>Changer de fichier</h2>
+<h3>Avant, avec Pico</h3>
+<div data-code><pre tabindex="0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"&gt;</code></pre></div>
+<h3>Après, avec Galet</h3>
+<div data-code><pre tabindex="0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css"&gt;</code></pre></div>
+<p>Ne charge jamais les deux ensemble : les règles de Pico l'emporteraient partout.</p>
+<p>Pour la même raison, retire toute feuille de remise à zéro (reset, normalize).</p>
+<p>L'adresse suit la dernière version. En production, copie plutôt <a href="https://github.com/edgarwe/galet/blob/main/galet.min.css">galet.min.css</a> dans ton projet. Il n'y a pas encore de paquet npm.</p>
+</section>
+
+<section id="reperer">
+<h2>Repérer ce qui doit changer</h2>
+<p>Lance cette commande à la racine du projet. Elle liste les lignes à regarder, pas toutes à modifier : une case déjà dans son <code>label</code> ou un <code>article</code> hors d'un dialogue ne bouge pas.</p>
+<div data-code><pre tabindex="0"><code>grep -rnE 'dropdown|overflow-auto|container-fluid|modal-is-|pico|rel="prev"|&lt;dialog[^&gt;]* open|&lt;/?article|type="(checkbox|radio)"' \
+  --include='*.html' --include='*.css' --include='*.scss' --include='*.js' --include='*.jsx' --include='*.tsx' --include='*.vue' --include='*.svelte' --include='*.php' \
+  --exclude-dir=node_modules .</code></pre></div>
+</section>
+
+<section id="identique">
+<h2>Ce qui ne change pas</h2>
+<p>Ces écritures de Pico marchent sans retouche :</p>
+<ul>
+<li><code>.grid</code>, <code>.outline</code>, <code>.secondary</code>, <code>.contrast</code> et <code>table.striped</code></li>
+<li><code>.container</code> sur <code>header</code>, <code>main</code> et <code>footer</code></li>
+<li><code>nav</code> avec ses listes, et <code>aria-label="breadcrumb"</code></li>
+<li><code>article</code> avec <code>header</code> et <code>footer</code> pour une carte</li>
+<li><code>details</code>, y compris avec <code>name</code> ou <code>summary role="button"</code></li>
+<li><code>role="group"</code>, <code>role="search"</code> et <code>role="switch"</code></li>
+<li><code>aria-invalid</code>, <code>aria-busy</code> et <code>aria-current</code></li>
+<li><code>data-tooltip</code> et <code>data-placement</code></li>
+<li><code>data-theme="light"</code> ou <code>"dark"</code>, donc aussi ton script de changement de thème</li>
+</ul>
+</section>
+
+<section id="classes">
+<h2>Classes</h2>
+<div class="scroll" role="region" aria-label="Classes de Pico et leur équivalent" tabindex="0"><table>
+<thead><tr><th scope="col">Pico</th><th scope="col">Galet</th></tr></thead>
+<tbody>
+<tr><td><code>.overflow-auto</code></td><td><code>.scroll</code></td></tr>
+<tr><td><code>.container-fluid</code></td><td>À retirer, voir ci-dessous</td></tr>
+<tr><td><code>details.dropdown</code></td><td><a href="#menus">Un menu natif</a></td></tr>
+<tr><td><code>.modal-is-open</code>, <code>.modal-is-opening</code>, <code>.modal-is-closing</code></td><td>À retirer, le navigateur s'en charge</td></tr>
+<tr><td><code>button[rel="prev"]</code></td><td><code>button.close</code></td></tr>
+<tr><td><code>.pico</code> (version conditionnelle)</td><td>Pas d'équivalent : Galet habille toute la page</td></tr>
+<tr><td><code>.pico-color-*</code>, <code>.pico-background-*</code></td><td>Pas d'équivalent : écris ta propre classe</td></tr>
+</tbody></table></div>
+<p>Galet centre toujours <code>header</code>, <code>main</code> et <code>footer</code> placés dans <code>body</code>. Pour une page sur toute la largeur, ajoute ceci à ton CSS :</p>
+<div data-code><pre tabindex="0"><code>body &gt; header, body &gt; main, body &gt; footer {
+  width: auto;
+  margin-inline: var(--space);
+}</code></pre></div>
+<p>Un <code>.container</code> placé dans <code>main</code> ajouterait une seconde marge. Enlève-le.</p>
+</section>
+
+<section id="menus">
+<h2>Menus</h2>
+<p>Le menu natif se ferme avec Échap ou d'un clic à côté, sans script. Sans changement, un <code>details.dropdown</code> s'affiche comme un accordéon et pousse le reste de la page.</p>
+<h3>Avant, avec Pico</h3>
+<div data-code><pre tabindex="0"><code>&lt;details class="dropdown"&gt;
+  &lt;summary role="button" class="outline"&gt;Compte&lt;/summary&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Profil&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Factures&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/details&gt;</code></pre></div>
+<h3>Après, avec Galet</h3>
+<div data-code><pre tabindex="0"><code>&lt;button class="outline" popovertarget="compte"&gt;Compte&lt;/button&gt;
+&lt;menu id="compte" popover&gt;
+  &lt;li&gt;&lt;a href="#menus"&gt;Profil&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#menus"&gt;Factures&lt;/a&gt;&lt;/li&gt;
+&lt;/menu&gt;</code></pre></div>
+<div data-exemple>
+<button class="outline" popovertarget="compte">Compte</button>
+<menu id="compte" popover>
+  <li><a href="#menus">Profil</a></li>
+  <li><a href="#menus">Factures</a></li>
+</menu>
+</div>
+<p>Chaque <code>id</code> doit être unique dans la page. Des cases à cocher vont aussi dans un menu, une par <code>li</code>. Pour choisir une seule valeur dans une liste, un <code>select</code> suffit.</p>
+</section>
+
+<section id="dialogues">
+<h2>Dialogues</h2>
+<p>Le contenu va directement dans <code>dialog</code>, sans <code>article</code>. Le bouton de fermeture passe après le titre et prend la classe <code>.close</code>.</p>
+<h3>Avant, avec Pico</h3>
+<div data-code><pre tabindex="0"><code>&lt;button onclick="openModal()"&gt;Supprimer&lt;/button&gt;
+&lt;dialog id="suppression"&gt;
+  &lt;article&gt;
+    &lt;header&gt;
+      &lt;button aria-label="Fermer" rel="prev"&gt;&lt;/button&gt;
+      &lt;p&gt;&lt;strong&gt;Supprimer le projet ?&lt;/strong&gt;&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;p&gt;Ses fichiers seront perdus.&lt;/p&gt;
+    &lt;footer&gt;
+      &lt;button class="secondary"&gt;Le garder&lt;/button&gt;
+      &lt;button&gt;Supprimer&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/article&gt;
+&lt;/dialog&gt;</code></pre></div>
+<h3>Après, avec Galet</h3>
+<div data-code><pre tabindex="0"><code>&lt;button command="show-modal" commandfor="suppression"&gt;Supprimer&lt;/button&gt;
+&lt;dialog id="suppression" aria-labelledby="titre-suppression"&gt;
+  &lt;header&gt;
+    &lt;span id="titre-suppression"&gt;Supprimer le projet ?&lt;/span&gt;
+    &lt;button class="close" aria-label="Fermer" command="close" commandfor="suppression"&gt;&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;p&gt;Ses fichiers seront perdus.&lt;/p&gt;
+  &lt;footer&gt;
+    &lt;button class="outline" command="close" commandfor="suppression" autofocus&gt;Le garder&lt;/button&gt;
+    &lt;button command="close" commandfor="suppression"&gt;Supprimer&lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></div>
+<div data-exemple>
+<button command="show-modal" commandfor="suppression">Supprimer</button>
+<dialog id="suppression" aria-labelledby="titre-suppression">
+  <header>
+    <span id="titre-suppression">Supprimer le projet ?</span>
+    <button class="close" aria-label="Fermer" command="close" commandfor="suppression"></button>
+  </header>
+  <p>Ses fichiers seront perdus.</p>
+  <footer>
+    <button class="outline" command="close" commandfor="suppression" autofocus>Le garder</button>
+    <button command="close" commandfor="suppression">Supprimer</button>
+  </footer>
+</dialog>
+</div>
+<p>N'écris plus l'attribut <code>open</code> : le dialogue s'afficherait dans la page, sans fond assombri. Le script <code>modal.js</code> de Pico n'est plus utile, la page se bloque derrière le dialogue sans lui.</p>
+<p><code>command</code> demande Chrome ou Edge 135, Firefox 144 ou Safari 26.2. Pour des navigateurs plus anciens, garde un script qui appelle <code>showModal()</code> et <code>close()</code>.</p>
+</section>
+
+<section id="cases">
+<h2>Cases et boutons radio</h2>
+<p>Pico accepte un <code>label</code> placé à côté de sa case. Avec Galet, il passerait à la ligne : mets la case dedans. Les autres champs peuvent garder leur <code>label for</code>.</p>
+<h3>Avant, avec Pico</h3>
+<div data-code><pre tabindex="0"><code>&lt;fieldset&gt;
+  &lt;legend&gt;Langues&lt;/legend&gt;
+  &lt;input type="checkbox" id="fr" name="fr"&gt;
+  &lt;label for="fr"&gt;Français&lt;/label&gt;
+  &lt;input type="checkbox" id="de" name="de"&gt;
+  &lt;label for="de"&gt;Allemand&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre></div>
+<h3>Après, avec Galet</h3>
+<div data-code><pre tabindex="0"><code>&lt;fieldset&gt;
+  &lt;legend&gt;Langues&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="fr"&gt; Français&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="de"&gt; Allemand&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre></div>
+<div data-exemple>
+<fieldset>
+  <legend>Langues</legend>
+  <label><input type="checkbox" name="fr"> Français</label>
+  <label><input type="checkbox" name="de"> Allemand</label>
+</fieldset>
+</div>
+</section>
+
+<section id="variables">
+<h2>Variables</h2>
+<p>Pico compte plus de cent variables, Galet dix-sept. La plupart des autres se déduisent de <code>--color</code>, <code>--bg</code> et <code>--text</code>, et tu peux donc supprimer celles qui ne sont pas dans ce tableau.</p>
+<div class="scroll" role="region" aria-label="Variables de Pico et leur équivalent" tabindex="0"><table>
+<thead><tr><th scope="col">Pico</th><th scope="col">Galet</th></tr></thead>
+<tbody>
+<tr><td><code>--pico-primary</code>, <code>--pico-primary-background</code></td><td><code>--color</code></td></tr>
+<tr><td><code>--pico-primary-inverse</code></td><td><code>--on-accent</code></td></tr>
+<tr><td><code>--pico-background-color</code></td><td><code>--bg</code></td></tr>
+<tr><td><code>--pico-color</code></td><td><code>--text</code></td></tr>
+<tr><td><code>--pico-muted-color</code></td><td><code>--muted</code></td></tr>
+<tr><td><code>--pico-muted-border-color</code>, <code>--pico-table-border-color</code></td><td><code>--line</code></td></tr>
+<tr><td><code>--pico-form-element-border-color</code></td><td><code>--control</code></td></tr>
+<tr><td><code>--pico-card-background-color</code>, <code>--pico-code-background-color</code></td><td><code>--surface</code></td></tr>
+<tr><td><code>--pico-form-element-invalid-border-color</code>, <code>--pico-del-color</code></td><td><code>--danger</code></td></tr>
+<tr><td><code>--pico-form-element-valid-border-color</code>, <code>--pico-ins-color</code></td><td><code>--ok</code></td></tr>
+<tr><td><code>--pico-font-family</code></td><td><code>--font</code></td></tr>
+<tr><td><code>--pico-font-family-monospace</code></td><td><code>--mono</code></td></tr>
+<tr><td><code>--pico-spacing</code></td><td><code>--space</code></td></tr>
+<tr><td><code>--pico-border-radius</code></td><td><code>--radius</code></td></tr>
+</tbody></table></div>
+<p>Pico demande de répéter les couleurs pour le mode sombre. Galet déduit la version sombre de <code>--color</code>. Pour le fond et le texte, donne les deux valeurs ensemble :</p>
+<h3>Avant, avec Pico</h3>
+<div data-code><pre tabindex="0"><code>[data-theme="light"],
+:root:not([data-theme="dark"]) {
+  --pico-primary: #8a1c4a;
+  --pico-background-color: #fffaf5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --pico-primary: #e58fb0;
+    --pico-background-color: #16110d;
+  }
+}</code></pre></div>
+<h3>Après, avec Galet</h3>
+<div data-code><pre tabindex="0"><code>:root {
+  --color: #8a1c4a;
+  --bg: light-dark(#fffaf5, #16110d);
+}</code></pre></div>
+<p>Pour la taille du texte ou l'interligne, règle <code>font-size</code> et <code>line-height</code> sur <code>html</code>.</p>
+</section>
+
+<section id="couleurs">
+<h2>Thèmes de couleur</h2>
+<p>Un fichier comme <code>pico.jade.min.css</code> devient une ligne : <code>:root { --color: #007a50; }</code>. Voici la valeur de chaque thème de Pico.</p>
+<div class="scroll" role="region" aria-label="Couleur de chaque thème de Pico" tabindex="0"><table>
+<thead><tr><th scope="col">Thème de Pico</th><th scope="col"><code>--color</code></th></tr></thead>
+<tbody>
+<tr><td>amber</td><td><code>#876400</code></td></tr>
+<tr><td>azure (par défaut)</td><td><code>#0172ad</code></td></tr>
+<tr><td>blue</td><td><code>#2060df</code></td></tr>
+<tr><td>cyan</td><td><code>#047878</code></td></tr>
+<tr><td>fuchsia</td><td><code>#c1208b</code></td></tr>
+<tr><td>green</td><td><code>#33790f</code></td></tr>
+<tr><td>grey</td><td><code>#6a6a6a</code></td></tr>
+<tr><td>indigo</td><td><code>#655cd6</code></td></tr>
+<tr><td>jade</td><td><code>#007a50</code></td></tr>
+<tr><td>lime</td><td><code>#577400</code></td></tr>
+<tr><td>orange</td><td><code>#bd3c13</code></td></tr>
+<tr><td>pink</td><td><code>#c72259</code></td></tr>
+<tr><td>pumpkin</td><td><code>#9c5900</code></td></tr>
+<tr><td>purple</td><td><code>#aa40bf</code></td></tr>
+<tr><td>red</td><td><code>#c52f21</code></td></tr>
+<tr><td>sand</td><td><code>#6e6a60</code></td></tr>
+<tr><td>slate</td><td><code>#5d6b89</code></td></tr>
+<tr><td>violet</td><td><code>#8352c5</code></td></tr>
+<tr><td>yellow</td><td><code>#756b00</code></td></tr>
+<tr><td>zinc</td><td><code>#646b79</code></td></tr>
+</tbody></table></div>
+<p>Galet assombrit ou éclaircit cette couleur quand il le faut pour qu'elle reste lisible. Les boutons vifs à texte noir de <code>amber</code>, <code>grey</code>, <code>lime</code>, <code>pumpkin</code>, <code>sand</code> et <code>yellow</code> deviennent donc plus foncés, avec un texte blanc en mode clair.</p>
+</section>
+
+<section id="allure">
+<h2>Ce qui change à l'écran</h2>
+<p>Même sans erreur, tu verras ces différences :</p>
+<ul>
+<li>Le texte reste à 16&nbsp;px, alors que Pico l'agrandit jusqu'à 21&nbsp;px sur grand écran.</li>
+<li>La page s'arrête à 1088&nbsp;px de large, contre 1450&nbsp;px au plus.</li>
+<li>Un bouton d'envoi prend la largeur de son texte, et non celle du formulaire.</li>
+<li>Un bouton <code>reset</code> est discret au lieu d'être gris plein.</li>
+<li><code>.grid</code> passe à la ligne quand une colonne ferait moins de 16&nbsp;rem.</li>
+<li>Les cartes sont un aplat, sans ombre.</li>
+<li>Le fil d'Ariane utilise une barre oblique au lieu d'un chevron.</li>
+</ul>
+<p>Pour te rapprocher de Pico, ajoute ce CSS et garde seulement ce qui te manque :</p>
+<div data-code><pre tabindex="0"><code>:root {
+  --color: #0172ad;  /* le bleu de Pico */
+  --radius: .25rem;
+  --width: 1200px;
+}
+
+/* Texte qui grandit avec l'écran */
+html { font-size: clamp(100%, .9375rem + .4vw, 131.25%); }
+
+/* Bouton d'envoi sur toute la largeur */
+form:not([role="search"]) &gt; [type="submit"] { width: 100%; }
+
+/* Colonnes égales sur une seule ligne dès 768 px */
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+}</code></pre></div>
+</section>
+
+<section id="css">
+<h2>Ton propre CSS</h2>
+<p>Galet vit dans des <code>@layer</code> : tes règles passent toujours devant, et tu peux retirer les <code>!important</code> ajoutés contre Pico. Relis aussi les règles qui visent la structure des anciens dialogues et menus, comme <code>dialog article</code>.</p>
+<p>Si tu compiles Pico avec Sass pour choisir ses modules, tu peux supprimer cette étape. Galet est un seul fichier CSS, sans version Sass.</p>
+</section>
+
+<section id="navigateurs">
+<h2>Navigateurs</h2>
+<p>Galet demande des navigateurs plus récents que Pico : Chrome et Edge 123, Firefox 128 ou Safari 18 au minimum. Si une part de ton public utilise des versions plus anciennes, reste sur Pico pour l'instant.</p>
+</section>
+
+<section id="ia">
+<h2>Avec une IA</h2>
+<p>Un agent peut faire l'essentiel du travail. Donne-lui cette consigne à la racine du projet, puis relis ses changements :</p>
+<div data-code><pre tabindex="0"><code class="phrase">Fais passer ce projet de Pico CSS v2 à Galet.
+Lis d'abord https://raw.githubusercontent.com/edgarwe/galet/main/llms.txt et suis ses règles.
+Puis :
+1. Remplace la feuille de style de Pico par celle de Galet. Retire le paquet @picocss/pico et tout reset.
+2. .overflow-auto devient .scroll. Retire .container-fluid.
+3. Chaque details.dropdown devient un bouton popovertarget suivi d'un menu popover. S'il sert à choisir une seule valeur, utilise select.
+4. Dans chaque dialog, retire l'article intermédiaire, l'attribut open, les classes modal-is-* et leur script. La croix devient button.close, avec son aria-label.
+5. Place chaque case et chaque bouton radio à l'intérieur de son label.
+6. Remplace les variables --pico-* : primary par --color, background-color par --bg, color par --text, muted-color par --muted, border-radius par --radius, spacing par --space, font-family par --font. Supprime celles qui n'ont pas d'équivalent et donne-m'en la liste.
+7. Ne touche ni aux textes, ni aux id existants, ni aux name, ni au comportement.
+À la fin, vérifie chaque page en clair, en sombre et à 360 px de large, puis liste ce qui a changé d'aspect.</code></pre></div>
+</section>
+
+<section id="verifier">
+<h2>Vérifier</h2>
+<ul>
+<li>Relance la commande de recherche : plus de <code>dropdown</code>, d'<code>overflow-auto</code> ni de <code>--pico-</code>.</li>
+<li>Ouvre et ferme chaque menu et chaque dialogue, à la souris puis au clavier.</li>
+<li>Envoie un formulaire avec une erreur.</li>
+<li>Regarde chaque page en clair, en sombre et à 360&nbsp;px de large.</li>
+</ul>
+<p>La <a href="index.html">documentation</a> montre tous les éléments. Si quelque chose de Pico te manque, <a href="https://github.com/edgarwe/galet/issues">signale-le</a>.</p>
+</section>
+</div>
+</main>
+<footer><small>Galet, licence MIT. Sans lien avec l'équipe de Pico CSS.</small></footer>
+<script>
+for (const bloc of document.querySelectorAll('[data-code]')) {
+  const bouton = document.createElement('button');
+  bouton.className = 'outline';
+  bouton.textContent = 'Copier';
+  bouton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(bloc.querySelector('code').textContent);
+      bouton.textContent = 'Copié';
+    } catch {
+      getSelection().selectAllChildren(bloc.querySelector('code'));
+      bouton.textContent = 'Sélectionné';
+    }
+    setTimeout(() => { bouton.textContent = 'Copier'; }, 2000);
+  });
+  bloc.append(bouton);
+}
+</script>
+</body>
+</html>

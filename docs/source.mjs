@@ -32,7 +32,8 @@ export const sections = [
 </body>
 </html>`,
     rendu: false,
-    apres: `<p>L'adresse ci-dessus suit la dernière version, qui peut encore changer pendant l'alpha. Pour un site en production, copie <a href="https://github.com/edgarwe/galet/blob/main/galet.min.css">galet.min.css</a> dans ton projet.</p>`,
+    apres: `<p>L'adresse ci-dessus suit la dernière version, qui peut encore changer pendant l'alpha. Pour un site en production, copie <a href="https://github.com/edgarwe/galet/blob/main/galet.min.css">galet.min.css</a> dans ton projet.</p>
+      <p>Tu utilises déjà Pico CSS ? Suis le <a href="pico.html">guide pour passer de Pico à Galet</a>.</p>`,
     agent: `
 - Setup: \`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css">\` plus the viewport meta. In production, copy the file into the project: \`@main\` changes.
 - Page: \`<body><header>…</header><main><section>…</section></main><footer>…</footer></body>\`. \`header\`, \`main\`, \`footer\` directly in \`body\` get max width and margins; \`section\`s are already spaced. Long article: \`main { --width: 44rem }\`.

@@ -37,6 +37,8 @@
 
 Ou copie [`galet.min.css`](galet.min.css) dans ton projet. Il n'y a rien à installer ni à compiler.
 
+Tu viens de Pico CSS ? Suis le [guide de migration](https://edgarwe.github.io/galet/docs/pico.html).
+
 ## Trois versions
 
 Le même HTML, les mêmes fonctions, trois allures. Change de fichier, rien d'autre.
