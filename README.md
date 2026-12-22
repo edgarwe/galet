@@ -13,6 +13,7 @@
   <p>
     <a href="https://edgarwe.github.io/galet/"><strong>Démo</strong></a> ·
     <a href="https://edgarwe.github.io/galet/docs/"><strong>Documentation</strong></a> ·
+    <a href="https://edgarwe.github.io/galet/exemples/"><strong>Exemples</strong></a> ·
     <a href="https://edgarwe.github.io/galet/theme/"><strong>Générateur de thème</strong></a> ·
     <a href="#démarrer">Démarrer</a> ·
     <a href="#pour-les-agents-ia">Agents IA</a>
@@ -36,6 +37,8 @@
 ```
 
 Ou copie [`galet.min.css`](galet.min.css) dans ton projet. Il n'y a rien à installer ni à compiler.
+
+Pour partir d'une page complète, reprends un des [exemples](https://edgarwe.github.io/galet/exemples/) : connexion, tableau de bord, article ou tarifs.
 
 Tu viens de Pico CSS ? Suis le [guide de migration](https://edgarwe.github.io/galet/docs/pico.html).
 

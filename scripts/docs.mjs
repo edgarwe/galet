@@ -192,6 +192,7 @@ ${sections.filter(s => s.agent).map(s => agent(s.agent)).join('\n')}
 ## Optional
 
 - [Demo page](https://raw.githubusercontent.com/edgarwe/galet/main/index.html): full example
+- [Dashboard page](https://raw.githubusercontent.com/edgarwe/galet/main/exemples/tableau-de-bord.html): layout, chart, filters, drawer. Same folder: \`connexion.html\` (login), \`article.html\`, \`tarifs.html\` (pricing)
 - [CSS source](https://raw.githubusercontent.com/edgarwe/galet/main/galet.css): if a style is unclear
 `;
 

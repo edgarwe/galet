@@ -45,7 +45,8 @@ export const sections = [
     texte: `
       <p>Galet existe en trois allures, avec le même HTML et les mêmes fonctions. <code>galet.min.css</code> est Net, plat et sobre. <code>galet-poli.min.css</code> ajoute du relief et des ombres douces. <code>galet-rond.min.css</code> passe aux grands titres, aux aplats et aux boutons en pilule.</p>
       <p>Charge un seul des trois fichiers. La <a href="../index.html">démo</a> permet de les comparer.</p>
-      <p>Tu n'utilises que quelques fonctions ? <a href="../a-la-carte/index.html">Galet à la carte</a> compose un fichier plus léger.</p>`,
+      <p>Tu n'utilises que quelques fonctions ? <a href="../a-la-carte/index.html">Galet à la carte</a> compose un fichier plus léger.</p>
+      <p>Pour partir d'une page complète, reprends un des <a href="../exemples/index.html">exemples</a> : connexion, tableau de bord, article ou tarifs.</p>`,
     agent: `
 - Three looks, same HTML: \`galet.min.css\` (Net, flat, default), \`galet-poli.min.css\` (soft shadows), \`galet-rond.min.css\` (large titles, pill buttons). Same URL, load only one.`,
   },
