@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tableau de bord, exemple Galet</title>
+<meta name="description" content="Tableau de bord d'exemple fait avec Galet : chiffres clés, graphique en CSS, tableau filtrable, menu et tiroir d'ajout.">
+<link rel="stylesheet" href="../galet.css">
+<style>
+  h1 { margin-block-end: 3rem; }
+  /* Titre et action sur une même ligne, si la place le permet. */
+  .titre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; margin-block-end: 1rem; }
+  .titre > * { margin-block: 0; }
+  #chiffres strong { display: block; font-size: 2rem; line-height: 1.2; }
+  #chiffres + .grid { margin-block-start: 1.5rem; }
+  #reparations td:last-child, #reparations th:last-child { padding-inline-end: 0; text-align: end; white-space: nowrap; }
+  #reparations .scroll { margin-block-start: 1rem; }
+  #reparations tbody td { white-space: nowrap; }
+
+  /* Graphique : une colonne par jour, sa hauteur vient de --n. */
+  #jours { display: flex; padding: 0; margin-block: 1rem; list-style: none; }
+  #jours li { flex: 1; text-align: center; text-decoration: none; cursor: default; }
+  #jours li::before { content: attr(data-n); display: flex; flex-direction: column; justify-content: end; height: calc(12rem - var(--n) * .7rem); font-weight: 600; }
+  #jours i { display: block; width: 1.5rem; height: calc(var(--n) * .7rem); margin-inline: auto; border-radius: 4px 4px 0 0; background: var(--accent); }
+  #jours li:hover i { background: color-mix(in oklab, var(--accent), var(--bg) 25%); }
+  #jours span { display: block; padding-block-start: .35rem; border-block-start: 1px solid var(--control); font-size: .875rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Rayon</strong>
+    <ul>
+      <li><a href="#activite">Activité</a></li>
+      <li><a href="#reparations">Réparations</a></li>
+      <li>
+        <button class="outline secondary" popovertarget="compte">Nadia</button>
+        <menu id="compte" popover>
+          <li><a href="tarifs.html">Changer de formule</a></li>
+          <li><a href="connexion.html">Se déconnecter</a></li>
+        </menu>
+      </li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Bonjour Nadia</h1>
+
+  <section id="activite">
+    <div class="titre">
+      <h2>Activité</h2>
+      <div role="radiogroup" aria-label="Période">
+        <label><input type="radio" name="periode" value="0" checked> 14 au 19 déc.</label>
+        <label><input type="radio" name="periode" value="1"> 7 au 12 déc.</label>
+      </div>
+    </div>
+    <div class="grid" id="chiffres" aria-live="polite">
+      <article>Réparations terminées <strong id="total">60</strong> <small id="total-ecart">7 de plus que la semaine d'avant</small></article>
+      <article>Chiffre d'affaires <strong id="ca">5 540 CHF</strong> <small id="ca-ecart">680 CHF de plus que la semaine d'avant</small></article>
+      <article>Délai moyen <strong id="delai">2,4 jours</strong> <small id="delai-ecart">0,5 jour de moins que la semaine d'avant</small></article>
+    </div>
+    <div class="grid">
+      <article>
+        <h3>Réparations terminées par jour</h3>
+        <ul id="jours">
+          <li tabindex="0" data-n="9" data-tooltip="780 CHF" style="--n: 9"><i></i><span>Lun</span></li>
+          <li tabindex="0" data-n="11" data-tooltip="1 040 CHF" style="--n: 11"><i></i><span>Mar</span></li>
+          <li tabindex="0" data-n="8" data-tooltip="690 CHF" style="--n: 8"><i></i><span>Mer</span></li>
+          <li tabindex="0" data-n="12" data-tooltip="1 120 CHF" style="--n: 12"><i></i><span>Jeu</span></li>
+          <li tabindex="0" data-n="14" data-tooltip="1 390 CHF" style="--n: 14"><i></i><span>Ven</span></li>
+          <li tabindex="0" data-n="6" data-tooltip="520 CHF" style="--n: 6"><i></i><span>Sam</span></li>
+        </ul>
+        <details>
+          <summary>Voir les chiffres</summary>
+          <table>
+            <thead><tr><th scope="col">Jour</th><th scope="col">Réparations</th><th scope="col">Recette</th></tr></thead>
+            <tbody id="detail">
+              <tr><th scope="row">Lun</th><td>9</td><td>780 CHF</td></tr>
+              <tr><th scope="row">Mar</th><td>11</td><td>1 040 CHF</td></tr>
+              <tr><th scope="row">Mer</th><td>8</td><td>690 CHF</td></tr>
+              <tr><th scope="row">Jeu</th><td>12</td><td>1 120 CHF</td></tr>
+              <tr><th scope="row">Ven</th><td>14</td><td>1 390 CHF</td></tr>
+              <tr><th scope="row">Sam</th><td>6</td><td>520 CHF</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </article>
+      <article id="equipe">
+        <h3>Heures faites sur heures prévues</h3>
+        <label>Nadia, <output>31 h sur 36</output> <progress value="31" max="36"></progress></label>
+        <label>Yann, <output>24 h sur 32</output> <progress value="24" max="32"></progress></label>
+        <label>Inès, <output>18 h sur 20</output> <progress value="18" max="20"></progress></label>
+      </article>
+    </div>
+  </section>
+
+  <section id="reparations">
+    <div class="titre">
+      <h2>Réparations en cours</h2>
+      <button command="show-modal" commandfor="ajout">Ajouter une réparation</button>
+    </div>
+    <div class="grid">
+      <label>Chercher un vélo ou un client <input id="cherche" type="search"></label>
+      <label>Statut
+        <select id="statut"><option value="">Tous</option><option>À faire</option><option>Pièce attendue</option><option>Prêt</option></select>
+      </label>
+    </div>
+    <div class="scroll" role="region" aria-label="Réparations en cours" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Vélo</th><th scope="col">Client</th><th scope="col">Travail</th><th scope="col">Statut</th><th scope="col">Retrait</th></tr></thead>
+        <tbody id="lignes">
+          <tr><td>Randonneuse bleue</td><td>Camille Rochat</td><td>Révision complète</td><td><span class="badge">Prêt</span></td><td>22 déc.</td></tr>
+          <tr><td>Cargo électrique</td><td>Karim Benali</td><td>Freins</td><td><span class="badge contrast">Pièce attendue</span></td><td>23 déc.</td></tr>
+          <tr><td>Pliant rouge</td><td>Lucie Favre</td><td>Chambre à air</td><td><span class="badge">Prêt</span></td><td>22 déc.</td></tr>
+          <tr><td>VTT noir</td><td>Tiago Moreira</td><td>Transmission</td><td><span class="badge secondary">À faire</span></td><td>29 déc.</td></tr>
+          <tr><td>Vélo d'enfant</td><td>Anne Dubuis</td><td>Freins</td><td><span class="badge secondary">À faire</span></td><td>30 déc.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="vide" role="status"></p>
+  </section>
+
+  <dialog id="ajout" data-placement="right" aria-labelledby="ajout-titre">
+    <header><span id="ajout-titre">Ajouter une réparation</span><button class="close" aria-label="Fermer" command="close" commandfor="ajout"></button></header>
+    <form id="ajout-form" method="dialog">
+      <label>Vélo <input name="velo" required placeholder="Randonneuse bleue"></label>
+      <label>Client <input name="client" autocomplete="off" required></label>
+      <label>Travail
+        <select name="travail"><option>Révision complète</option><option>Freins</option><option>Transmission</option><option>Chambre à air</option></select>
+      </label>
+      <label>Date de retrait <input name="retrait" type="date" required value="2026-12-29"></label>
+      <button>Ajouter</button> <button formmethod="dialog" formnovalidate value="annuler">Annuler</button>
+    </form>
+  </dialog>
+  <div id="ajoute" popover="manual" role="status">Réparation ajoutée</div>
+</main>
+<footer><small>Page d'exemple de <a href="https://github.com/edgarwe/galet">Galet</a>. Rayon est une entreprise fictive, ses chiffres et ses clients aussi.</small></footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // Navigateurs sans l'attribut command
+  if (!('command' in HTMLButtonElement.prototype)) for (const b of document.querySelectorAll('[commandfor]')) {
+    b.addEventListener('click', () => $(b.getAttribute('commandfor'))[b.getAttribute('command') === 'close' ? 'close' : 'showModal']());
+  }
+
+  // Une période par entrée ; la dernière sert seulement de comparaison
+  const semaines = [
+    { jours: [9, 11, 8, 12, 14, 6], recettes: [780, 1040, 690, 1120, 1390, 520], delai: 2.4, heures: [31, 24, 18] },
+    { jours: [8, 10, 9, 9, 12, 5], recettes: [700, 930, 810, 840, 1150, 430], delai: 2.9, heures: [36, 32, 19] },
+    { jours: [51], recettes: [4720], delai: 3.1 },
+  ];
+  const somme = liste => liste.reduce((a, b) => a + b, 0);
+  const nombre = n => n.toLocaleString('fr-FR');
+  const comparer = (ecart, unite = '') => `${nombre(Math.abs(ecart))}${unite} de ${ecart < 0 ? 'moins' : 'plus'} que la semaine d'avant`;
+  const afficher = i => {
+    const s = semaines[i], avant = semaines[i + 1];
+    $('total').textContent = somme(s.jours);
+    $('total-ecart').textContent = comparer(somme(s.jours) - somme(avant.jours));
+    $('ca').textContent = `${nombre(somme(s.recettes))} CHF`;
+    $('ca-ecart').textContent = comparer(somme(s.recettes) - somme(avant.recettes), ' CHF');
+    $('delai').textContent = `${nombre(s.delai)} jours`;
+    $('delai-ecart').textContent = comparer(Math.round((s.delai - avant.delai) * 10) / 10, ' jour');
+    s.jours.forEach((n, j) => {
+      const recette = `${nombre(s.recettes[j])} CHF`, colonne = $('jours').children[j], cases = $('detail').rows[j].cells;
+      colonne.style.setProperty('--n', n);
+      colonne.dataset.n = cases[1].textContent = n;
+      colonne.dataset.tooltip = cases[2].textContent = recette;
+    });
+    s.heures.forEach((h, j) => {
+      const barre = $('equipe').querySelectorAll('progress')[j];
+      barre.value = h;
+      barre.previousElementSibling.value = `${h} h sur ${barre.max}`;
+    });
+  };
+  for (const r of document.getElementsByName('periode')) r.addEventListener('change', () => afficher(+r.value));
+
+  // Filtres du tableau
+  const simple = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const filtrer = () => {
+    let visibles = 0;
+    for (const l of $('lignes').rows) {
+      l.hidden = !simple(`${l.cells[0].textContent} ${l.cells[1].textContent}`).includes(simple($('cherche').value.trim()))
+        || ($('statut').value && l.cells[3].textContent !== $('statut').value);
+      visibles += !l.hidden;
+    }
+    $('vide').textContent = visibles ? '' : 'Aucune réparation ne correspond. Change la recherche ou le statut.';
+  };
+  $('cherche').addEventListener('input', filtrer);
+  $('statut').addEventListener('change', filtrer);
+
+  // Ajout d'une ligne depuis le tiroir
+  $('ajout-form').addEventListener('submit', e => {
+    if (e.submitter?.value === 'annuler') return;
+    const d = new FormData(e.target), ligne = $('lignes').insertRow(0);
+    for (const cle of ['velo', 'client', 'travail']) ligne.insertCell().textContent = d.get(cle);
+    ligne.insertCell().innerHTML = '<span class="badge secondary">À faire</span>';
+    ligne.insertCell().textContent = new Date(`${d.get('retrait')}T12:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+    e.target.reset();
+    $('cherche').value = $('statut').value = '';
+    filtrer();
+    $('ajoute').showPopover();
+    setTimeout(() => $('ajoute').hidePopover(), 4000);
+  });
+}
+</script>
+</body>
+</html>

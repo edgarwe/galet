@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Préparer son vélo pour l'hiver, exemple Galet</title>
+<meta name="description" content="Article d'exemple fait avec Galet : fil d'Ariane, sommaire, schéma, tableau, citation et articles liés.">
+<link rel="stylesheet" href="../galet.css">
+<style>
+  /* Sommaire à côté du texte sur grand écran, au-dessus sur mobile. */
+  #colonnes > aside { margin-block-end: 2rem; }
+  @media (min-width: 56rem) {
+    #colonnes { display: grid; grid-template-columns: minmax(0, 36rem) 14rem; justify-content: space-between; gap: 3rem; }
+    #colonnes > aside { order: 1; position: sticky; top: 2rem; align-self: start; }
+  }
+  main > section { margin-block-start: 4rem; }
+  figure svg { display: block; width: 100%; padding: 1rem; border-radius: var(--radius); background: var(--surface); }
+  figure circle.repere { fill: var(--accent); }
+  figure text { fill: var(--on-accent); font: 600 15px var(--font); text-anchor: middle; }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Rayon</strong>
+    <ul>
+      <li><a href="tarifs.html">Tarifs</a></li>
+      <li><a href="article.html" aria-current="page">Conseils</a></li>
+      <li><a href="connexion.html">Connexion</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <hgroup>
+    <h1>Préparer son vélo pour l'hiver</h1>
+    <p>Quatre contrôles à faire chez soi, en une demi-heure, avant les premiers matins de gel.</p>
+  </hgroup>
+  <p><small>Par Nadia Keller, mécanicienne. Publié le <time datetime="2026-11-09">9 novembre 2026</time>, 3 minutes de lecture.</small></p>
+
+  <div id="colonnes">
+    <aside>
+      <nav aria-label="Sommaire">
+        <strong>Sommaire</strong>
+        <ul>
+          <li><a href="#pneus">Les pneus</a></li>
+          <li><a href="#freins">Les freins</a></li>
+          <li><a href="#chaine">La chaîne</a></li>
+          <li><a href="#eclairage">L'éclairage</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <div>
+      <p>En hiver, un vélo souffre surtout de trois choses : l'eau, le sel et l'obscurité. Rien de tout cela n'oblige à le laisser à la cave. Il suffit de vérifier les pièces qui s'usent avant qu'elles ne lâchent.</p>
+      <figure>
+        <svg viewBox="0 0 480 260" role="img" aria-label="Schéma d'un vélo avec quatre repères : les pneus, les freins, la chaîne et l'éclairage" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="110" cy="180" r="62"/><circle cx="370" cy="180" r="62"/>
+          <path d="M110 180 185 85h140L225 180H110M178 62l47 118M160 62h38M370 180 318 55h28"/>
+          <circle cx="225" cy="180" r="14"/>
+          <path d="m225 180 14 26M230 206h18" />
+          <g stroke="none">
+            <circle class="repere" cx="65" cy="223" r="14"/><text x="65" y="228">1</text>
+            <circle class="repere" cx="346" cy="122" r="14"/><text x="346" y="127">2</text>
+            <circle class="repere" cx="168" cy="180" r="14"/><text x="168" y="185">3</text>
+            <circle class="repere" cx="372" cy="55" r="14"/><text x="372" y="60">4</text>
+          </g>
+        </svg>
+        <figcaption>1. Pneus, 2. freins, 3. chaîne, 4. éclairage.</figcaption>
+      </figure>
+
+      <h2 id="pneus">Les pneus</h2>
+      <p>Cherche les coupures, les éclats de verre et les flancs craquelés. Un pneu dont la bande de roulement est devenue plate au milieu est à changer.</p>
+      <p>Sur sol mouillé, roule un peu moins gonflé que d'habitude : le pneu s'écrase davantage et accroche mieux. Reste toujours entre les deux pressions écrites sur le flanc.</p>
+
+      <h2 id="freins">Les freins</h2>
+      <p>Regarde l'épaisseur des plaquettes ou des patins. S'il reste environ un millimètre de garniture, change-les tout de suite : l'eau et le sel les usent bien plus vite.</p>
+      <div role="note"><strong>Attention au lubrifiant.</strong> Une goutte sur un disque ou une jante suffit à faire perdre une grande partie du freinage.</div>
+
+      <h2 id="chaine">La chaîne</h2>
+      <p>Une chaîne s'allonge en s'usant, et abîme alors les pignons. Un calibre d'usure coûte quelques francs et donne la réponse en cinq secondes.</p>
+      <div class="scroll" role="region" aria-label="Seuils d'usure de la chaîne" tabindex="0">
+        <table>
+          <caption>Quand changer la chaîne</caption>
+          <thead><tr><th scope="col">Transmission</th><th scope="col">Usure maximale</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10 vitesses ou moins</th><td>0,75 %</td></tr>
+            <tr><th scope="row">11 vitesses ou plus</th><td>0,5 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Pour l'entretien, trois gestes suffisent :</p>
+      <ol>
+        <li>Essuie la chaîne avec un chiffon sec après chaque sortie sous la pluie.</li>
+        <li>Mets une goutte de lubrifiant pour temps humide sur chaque maillon.</li>
+        <li>Attends quelques minutes, puis essuie l'excédent.</li>
+      </ol>
+      <blockquote>
+        <p>Une chaîne propre et peu huilée dure plus longtemps qu'une chaîne sale et bien grasse.</p>
+        <footer><cite>Nadia Keller</cite></footer>
+      </blockquote>
+
+      <h2 id="eclairage">L'éclairage</h2>
+      <p>Charge les lampes et vérifie qu'elles éclairent la route sans éblouir. Le froid réduit l'autonomie des batteries : garde un câble au travail.</p>
+      <p>En Suisse, l'éclairage est obligatoire de nuit pour tous les vélos, et aussi de jour pour les vélos électriques.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Et après ?</h2>
+    <div class="grid">
+      <article>
+        <h3>Tu tiens un atelier ?</h3>
+        <p>Rayon prévient tes clients par SMS dès que leur vélo est prêt.</p>
+        <p><a href="tarifs.html">Voir les tarifs</a></p>
+      </article>
+      <article>
+        <h3>Tu as déjà un compte ?</h3>
+        <p>Retrouve tes réparations en cours et le planning de l'équipe.</p>
+        <p><a href="connexion.html">Se connecter</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer><small>Page d'exemple de <a href="https://github.com/edgarwe/galet">Galet</a>. Rayon est une entreprise fictive.</small></footer>
+</body>
+</html>

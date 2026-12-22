@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Pages d'exemple de Galet</title>
+<meta name="description" content="Quatre pages complètes faites avec Galet : connexion, tableau de bord, article et tarifs.">
+<link rel="stylesheet" href="../galet.css">
+<style>
+  /* Deux colonnes, pour quatre cartes. */
+  .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Galet</strong>
+    <ul>
+      <li><a href="../">Démo</a></li>
+      <li><a href="../docs/">Documentation</a></li>
+      <li><a href="./" aria-current="page">Exemples</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <hgroup>
+    <h1>Quatre pages à copier</h1>
+    <p>Le site et l'application d'une entreprise fictive, faits avec Galet. Chaque page est un seul fichier HTML.</p>
+  </hgroup>
+  <div class="grid">
+    <article><h2><a href="tarifs.html">Tarifs</a></h2><p>Trois formules, prix par mois ou par an sans JavaScript, comparatif et questions fréquentes.</p></article>
+    <article><h2><a href="article.html">Article</a></h2><p>Un long texte avec sommaire, schéma, tableau et citation.</p></article>
+    <article><h2><a href="connexion.html">Connexion</a></h2><p>Formulaire, erreur de saisie, chargement et mot de passe oublié.</p></article>
+    <article><h2><a href="tableau-de-bord.html">Tableau de bord</a></h2><p>Chiffres clés, graphique, tableau à filtrer, menu et tiroir d'ajout.</p></article>
+  </div>
+</main>
+<footer><small>Pour reprendre une page ailleurs, change le lien vers galet.css. Licence MIT.</small></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tarifs, exemple Galet</title>
+<meta name="description" content="Page de tarifs d'exemple faite avec Galet : choix mensuel ou annuel sans JavaScript, trois formules, comparatif et questions fréquentes.">
+<link rel="stylesheet" href="../galet.css">
+<style>
+  /* Prix : le choix mensuel ou annuel se fait en CSS, sans JavaScript. */
+  main:has(#an:checked) .mois, main:has(#mois:checked) .an { display: none; }
+  #formules strong { font-size: 2rem; line-height: 1.2; }
+  /* Cartes de même hauteur, boutons alignés en bas. */
+  #formules article { display: flex; flex-direction: column; }
+  #formules article > footer { margin-top: auto; }
+  #formules h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 1.25rem; }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Rayon</strong>
+    <ul>
+      <li><a href="tarifs.html" aria-current="page">Tarifs</a></li>
+      <li><a href="article.html">Conseils</a></li>
+      <li><a href="connexion.html">Connexion</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section>
+    <hgroup>
+      <h1>Un prix par atelier, pas par personne</h1>
+      <p>Rayon suit les réparations de vélos, du dépôt au retrait. Change de formule quand tu veux.</p>
+    </hgroup>
+    <div role="radiogroup" aria-label="Paiement">
+      <label><input id="mois" type="radio" name="paiement" checked> Par mois</label>
+      <label><input id="an" type="radio" name="paiement"> Par an, 2 mois offerts</label>
+    </div>
+    <div class="grid" id="formules">
+      <article>
+        <h2>Solo</h2>
+        <p><strong>0 CHF</strong><br>pour toujours</p>
+        <ul><li>20 réparations par mois</li><li>1 personne</li><li>Fiches de dépôt à imprimer</li></ul>
+        <footer><a role="button" class="outline" href="connexion.html">Commencer avec Solo</a></footer>
+      </article>
+      <article>
+        <h2>Atelier <span class="badge contrast">Conseillé</span></h2>
+        <p class="mois"><strong>29 CHF</strong><br>par mois</p>
+        <p class="an"><strong>290 CHF</strong><br>par an</p>
+        <ul><li>Réparations illimitées</li><li>Toute l'équipe</li><li>SMS quand le vélo est prêt</li></ul>
+        <footer><a role="button" href="connexion.html">Choisir Atelier</a></footer>
+      </article>
+      <article>
+        <h2>Réseau</h2>
+        <p class="mois"><strong>79 CHF</strong><br>par mois</p>
+        <p class="an"><strong>790 CHF</strong><br>par an</p>
+        <ul><li>Tout ce qu'offre Atelier</li><li>Jusqu'à 5 adresses</li><li>Stock de pièces partagé</li></ul>
+        <footer><a role="button" class="outline" href="connexion.html">Choisir Réseau</a></footer>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Comparer les formules</h2>
+    <div class="scroll" role="region" aria-label="Comparatif des formules" tabindex="0">
+      <table class="striped">
+        <thead><tr><th scope="col">Fonction</th><th scope="col">Solo</th><th scope="col">Atelier</th><th scope="col">Réseau</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Réparations par mois</th><td>20</td><td>Illimitées</td><td>Illimitées</td></tr>
+          <tr><th scope="row">Personnes</th><td>1</td><td>Illimitées</td><td>Illimitées</td></tr>
+          <tr><th scope="row">Adresses</th><td>1</td><td>1</td><td>5</td></tr>
+          <tr><th scope="row">SMS aux clients</th><td>Non</td><td>Oui</td><td>Oui</td></tr>
+          <tr><th scope="row">Stock partagé</th><td>Non</td><td>Non</td><td>Oui</td></tr>
+          <tr><th scope="row">Aide</th><td>Par écrit</td><td>Par écrit</td><td>Par téléphone</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions fréquentes</h2>
+    <details name="faq" open><summary>Que se passe-t-il à la 21<sup>e</sup> réparation avec Solo ?</summary><p>Les fiches ouvertes restent accessibles. Pour en créer une nouvelle, attends le mois suivant ou passe à Atelier.</p></details>
+    <details name="faq"><summary>Puis-je arrêter en cours d'année ?</summary><p>Oui. Les mois entiers qui restent sont remboursés.</p></details>
+    <details name="faq"><summary>Puis-je récupérer mes données ?</summary><p>Oui, à tout moment et avec toutes les formules, dans un fichier lisible par un tableur.</p></details>
+  </section>
+</main>
+<footer><small>Page d'exemple de <a href="https://github.com/edgarwe/galet">Galet</a>. Rayon est une entreprise fictive, ses prix aussi.</small></footer>
+</body>
+</html>

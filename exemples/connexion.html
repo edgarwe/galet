@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Connexion, exemple Galet</title>
+<meta name="description" content="Page de connexion d'exemple faite avec Galet : formulaire, erreur de saisie, chargement et dialogue de mot de passe oublié.">
+<link rel="stylesheet" href="../galet.css">
+<style>
+  /* Le seul style propre à cette page : une colonne étroite. */
+  main { max-width: 26rem; }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Rayon</strong>
+    <ul>
+      <li><a href="tarifs.html">Tarifs</a></li>
+      <li><a href="article.html">Conseils</a></li>
+      <li><a href="connexion.html" aria-current="page">Connexion</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <hgroup>
+    <h1>Connexion</h1>
+    <p>Retrouve les réparations de ton atelier.</p>
+  </hgroup>
+  <article>
+    <form id="connexion" method="post">
+      <label>E-mail <input type="email" name="email" autocomplete="username" required placeholder="nadia@exemple.ch"></label>
+      <label>Mot de passe
+        <input id="passe" type="password" name="passe" autocomplete="current-password" required aria-describedby="passe-aide">
+        <small id="passe-aide">8 caractères au moins</small>
+      </label>
+      <label><input type="checkbox" name="rester"> Rester connecté sur cet appareil</label>
+      <p><button id="entrer">Se connecter</button></p>
+    </form>
+  </article>
+  <p><button class="outline secondary" command="show-modal" commandfor="oubli">Mot de passe oublié</button></p>
+  <p>Pas encore de compte ? <a href="tarifs.html">Choisis une formule</a>.</p>
+
+  <dialog id="oubli" aria-labelledby="oubli-titre">
+    <header><span id="oubli-titre">Mot de passe oublié</span><button class="close" aria-label="Fermer" command="close" commandfor="oubli"></button></header>
+    <form id="oubli-form" method="dialog">
+      <label>E-mail du compte
+        <input type="email" autocomplete="email" required aria-describedby="oubli-aide">
+        <small id="oubli-aide">Tu recevras un lien pour en choisir un nouveau.</small>
+      </label>
+      <button>Envoyer le lien</button> <button formmethod="dialog" formnovalidate value="annuler">Annuler</button>
+    </form>
+  </dialog>
+  <div id="envoye" popover="manual" role="status">Démonstration : aucun lien n'a été envoyé.</div>
+</main>
+<footer><small>Page d'exemple de <a href="https://github.com/edgarwe/galet">Galet</a>. Rayon est une entreprise fictive : rien n'est envoyé ni enregistré.</small></footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // Navigateurs sans l'attribut command
+  if (!('command' in HTMLButtonElement.prototype)) for (const b of document.querySelectorAll('[commandfor]')) {
+    b.addEventListener('click', () => $(b.getAttribute('commandfor'))[b.getAttribute('command') === 'close' ? 'close' : 'showModal']());
+  }
+  // Simule la réponse d'un serveur : un mot de passe trop court est refusé
+  $('connexion').addEventListener('submit', e => {
+    e.preventDefault();
+    $('entrer').ariaBusy = 'true';
+    setTimeout(() => {
+      $('entrer').ariaBusy = null;
+      if ($('passe').value.length >= 8) return location.assign('tableau-de-bord.html');
+      $('passe').setAttribute('aria-invalid', 'true');
+      $('passe-aide').textContent = 'Mot de passe trop court : il en faut 8 caractères au moins.';
+      $('passe').focus();
+    }, 700);
+  });
+  $('passe').addEventListener('input', () => {
+    $('passe').removeAttribute('aria-invalid');
+    $('passe-aide').textContent = '8 caractères au moins';
+  });
+  $('oubli-form').addEventListener('submit', e => {
+    if (e.submitter?.value === 'annuler') return;
+    $('envoye').showPopover();
+    setTimeout(() => $('envoye').hidePopover(), 4000);
+  });
+}
+</script>
+</body>
+</html>
