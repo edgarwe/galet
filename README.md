@@ -49,9 +49,9 @@ Le même HTML, les mêmes fonctions, trois allures. Change de fichier, rien d'au
 <!-- auto:versions -->
 | Version | Style | Fichier | Poids |
 |---|---|---|---|
-| **Net** | Plat et sobre, la version par défaut | [`galet.min.css`](galet.min.css) | 4 902 octets |
-| **Poli** | Du relief et des ombres douces | [`galet-poli.min.css`](galet-poli.min.css) | 4 985 octets |
-| **Rond** | Grands titres, aplats et boutons en pilule | [`galet-rond.min.css`](galet-rond.min.css) | 4 949 octets |
+| **Net** | Plat et sobre, la version par défaut | [`galet.min.css`](galet.min.css) | 4 913 octets |
+| **Poli** | Du relief et des ombres douces | [`galet-poli.min.css`](galet-poli.min.css) | 4 994 octets |
+| **Rond** | Grands titres, aplats et boutons en pilule | [`galet-rond.min.css`](galet-rond.min.css) | 4 962 octets |
 <!-- /auto:versions -->
 
 Essaie-les dans la [démo](https://edgarwe.github.io/galet/).

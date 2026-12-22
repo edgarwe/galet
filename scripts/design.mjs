@@ -7,8 +7,8 @@ const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 const versions = readdirSync(root).filter(f => /^galet(-\w+)?\.css$/.test(f));
 const teintes = [155, 20, 95, 260, 320]; // vert, rouge, jaune, bleu, rose
-const couleurs = ['#ffff00', '#000000', '#ffffff', '#ff0000', '#808080']; // --color extrêmes : Galet doit les rendre lisibles
-const pages = ['index.html', 'docs/index.html', 'theme/index.html', 'theme/apercu.html', 'a-la-carte/index.html'];
+const couleurs = ['#ffff00', '#000000', '#ffffff', '#ff0000', '#00ff00', '#808080']; // --color extrêmes : Galet doit les rendre lisibles
+const pages = ['index.html', 'docs/index.html', 'theme/index.html', 'theme/apercu.html', 'a-la-carte/index.html', ...readdirSync(new URL('exemples/', root)).filter(f => f.endsWith('.html')).map(f => `exemples/${f}`)];
 
 const controler = () => {
   const ecarts = [];
@@ -69,7 +69,7 @@ const controler = () => {
       if (ecart < 7.5 && ecart > -40) ecarts.push(`${ecart.toFixed(1)}px entre deux boutons : ${nom(e)}`);
     }
     // Arrondis imbriqués : l'intérieur ne dépasse pas l'extérieur
-    const parent = e.parentElement.closest('article, [role="radiogroup"], menu, dialog, [popover]');
+    const parent = e.parentElement.closest('article, [role="radiogroup"], menu, dialog:not([data-placement]), [popover]');
     if (parent && e.matches('input:not([type="radio"], [type="checkbox"], [type="range"]), select, textarea, pre, [role="radiogroup"] label, menu li > *')) {
       const a = parseFloat(s.borderTopLeftRadius), b = parseFloat(getComputedStyle(parent).borderTopLeftRadius);
       if (a > b && !e.closest('[role="search"]')) ecarts.push(`arrondi ${a}px dans ${b}px : ${nom(e)}`);
@@ -132,6 +132,9 @@ const resultats = await Promise.all(versions.flatMap(version => ['light', 'dark'
     }, read(version));
     // Ouvrir ce qui est caché, pour le contrôler aussi
     await page.evaluate(() => {
+      // Cas qu'aucune page ne montre forcément : badge et lien dans une carte ou un message
+      (document.querySelector('main') ?? document.body).insertAdjacentHTML('beforeend', `<article><p><span class="badge">Badge</span> <a href="#">Lien</a></p></article>
+        <div role="note"><a href="#">Lien</a> <span class="badge">Badge</span></div><div role="alert"><a href="#">Lien</a> <span class="badge">Badge</span></div>`);
       for (const d of document.querySelectorAll('details')) { d.removeAttribute('name'); d.open = true; }
       for (const d of document.querySelectorAll('dialog')) d.show();
       for (const d of document.querySelectorAll('[popover]')) { d.popover = 'manual'; d.showPopover(); }

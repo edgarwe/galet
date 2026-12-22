@@ -2,7 +2,7 @@
 
 > CSS framework without JavaScript: it styles semantic HTML and native browser components. Version 0.1.0-alpha.0, 4.9 kB gzip. This file is the complete reference. Write UI text in the project's language.
 
-- Write the right HTML element first: it is styled without classes. The only classes are `.secondary` `.contrast` `.striped` `.outline` `.close` `.grid` `.scroll` `.container` `.badge` `.carousel`. Never invent any, nor use Pico, Bootstrap or Tailwind ones. Hook your own CSS on ids.
+- Write the right HTML element first: it is styled without classes. The only classes are `.grid` `.secondary` `.contrast` `.striped` `.outline` `.close` `.scroll` `.container` `.badge` `.carousel`. Never invent any, nor use Pico, Bootstrap or Tailwind ones. Hook your own CSS on ids.
 - State goes in attributes (`aria-invalid`, `aria-busy`, `aria-current`, `disabled`), not classes. No JS for what the browser does.
 - Setup: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css">` plus the viewport meta. In production, copy the file into the project: `@main` changes.
 - Page: `<body><header>…</header><main><section>…</section></main><footer>…</footer></body>`. `header`, `main`, `footer` directly in `body` get max width and margins; `section`s are already spaced. Long article: `main { --width: 44rem }`.
