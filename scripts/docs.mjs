@@ -184,7 +184,7 @@ const llms = `# Galet
 
 > CSS framework without JavaScript: it styles semantic HTML and native browser components. Version ${version}, ${taille.replace(',', '.').replace('Ko', 'kB')} gzip. This file is the complete reference. Write UI text in the project's language.
 
-- Write the right HTML element first: it is styled without classes. The only classes are ${classes.map(c => `\`.${c}\``).join(' ')}. Never invent any, nor use Pico, Bootstrap or Tailwind ones.
+- Write the right HTML element first: it is styled without classes. The only classes are ${classes.map(c => `\`.${c}\``).join(' ')}. Never invent any, nor use Pico, Bootstrap or Tailwind ones. Hook your own CSS on ids.
 - State goes in attributes (\`aria-invalid\`, \`aria-busy\`, \`aria-current\`, \`disabled\`), not classes. No JS for what the browser does.
 ${sections.filter(s => s.agent).map(s => agent(s.agent)).join('\n')}
 - Before finishing: every field has a \`label\` or \`aria-label\`; every id reference exists and is unique; check light, dark and 360px.

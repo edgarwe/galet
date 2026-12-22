@@ -130,7 +130,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <h2>Boutons</h2>
 <p>Un bouton est plein par défaut. Garde ce style pour l'action principale et mets <code>.outline</code> sur les autres. Un bouton <code>reset</code> est déjà discret sans classe.</p>
 <p><code>.secondary</code> donne un ton neutre et <code>.contrast</code> le ton le plus fort. Les deux se combinent avec <code>.outline</code> et marchent aussi sur un lien.</p>
-<p><code>aria-busy="true"</code> affiche un indicateur de chargement, sur un bouton comme sur un texte. Il n'empêche pas de recliquer : c'est à ton code de le faire.</p>
+<p><code>aria-busy="true"</code> affiche un indicateur de chargement, sur un bouton comme sur un texte. Il bloque la souris, mais pas le clavier : ton code doit ignorer un second envoi.</p>
 <div data-exemple>
 <button>Enregistrer</button>
 <button class="secondary">Dupliquer</button>
@@ -452,7 +452,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <section id="dialogue">
 <h2>Dialogue</h2>
 <p><code>command="show-modal"</code> ouvre le dialogue sans JavaScript, dans Chrome et Edge 135, Firefox 144, Safari 26.2 et les versions suivantes. Pour des navigateurs plus anciens, appelle <code>showModal()</code> depuis un script.</p>
-<p>Dans un <code>form method="dialog"</code>, chaque bouton ferme le dialogue. <code>button.close</code> affiche une croix, à placer dans l'en-tête. La page derrière ne défile plus tant que le dialogue est ouvert.</p>
+<p>Dans un <code>form method="dialog"</code>, chaque bouton ferme le dialogue. Si des champs sont obligatoires, mets <code>command="close"</code> ou <code>formnovalidate</code> sur le bouton Annuler, sinon la validation l'empêche de fermer. <code>button.close</code> affiche une croix, à placer dans l'en-tête. La page derrière ne défile plus tant que le dialogue est ouvert.</p>
 <div data-exemple>
 <button command="show-modal" commandfor="annulation">Annuler la réservation</button>
 <dialog id="annulation" aria-labelledby="titre-annulation">

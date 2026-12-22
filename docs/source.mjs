@@ -34,8 +34,8 @@ export const sections = [
     rendu: false,
     apres: `<p>L'adresse ci-dessus suit la dernière version, qui peut encore changer pendant l'alpha. Pour un site en production, copie <a href="https://github.com/edgarwe/galet/blob/main/galet.min.css">galet.min.css</a> dans ton projet.</p>`,
     agent: `
-- Setup: \`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css">\` plus the viewport meta. \`@main\` changes with each release: in production, copy the file into the project.
-- Page: \`<body><header>…</header><main><section>…</section></main><footer>…</footer></body>\`. \`header\`, \`main\`, \`footer\` directly in \`body\` get max width and margins; \`section\`s are already spaced.
+- Setup: \`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css">\` plus the viewport meta. In production, copy the file into the project: \`@main\` changes.
+- Page: \`<body><header>…</header><main><section>…</section></main><footer>…</footer></body>\`. \`header\`, \`main\`, \`footer\` directly in \`body\` get max width and margins; \`section\`s are already spaced. Long article: \`main { --width: 44rem }\`.
 - If a framework forces a wrapper (\`<div id="root">\`), put \`class="container"\` on \`header\`, \`main\` and \`footer\`.`,
   },
   {
@@ -45,7 +45,7 @@ export const sections = [
       <p>Galet existe en trois allures, avec le même HTML et les mêmes fonctions. <code>galet.min.css</code> est Net, plat et sobre. <code>galet-poli.min.css</code> ajoute du relief et des ombres douces. <code>galet-rond.min.css</code> passe aux grands titres, aux aplats et aux boutons en pilule.</p>
       <p>Charge un seul des trois fichiers. La <a href="../index.html">démo</a> permet de les comparer.</p>`,
     agent: `
-- Three looks, same HTML: \`galet.min.css\` (Net, flat, default), \`galet-poli.min.css\` (soft shadows), \`galet-rond.min.css\` (large titles, pill buttons). Load only one.`,
+- Three looks, same HTML: \`galet.min.css\` (Net, flat, default), \`galet-poli.min.css\` (soft shadows), \`galet-rond.min.css\` (large titles, pill buttons). Same URL, load only one.`,
   },
   {
     id: 'colonnes',
@@ -57,7 +57,7 @@ export const sections = [
 </div>`,
     apres: `<p>Pour centrer un bloc ailleurs que dans <code>body</code>, mets-lui <code>.container</code> : il prend la largeur de la page et ses marges.</p>`,
     agent: `
-- Columns: \`<div class="grid">\`, equal, 16rem min, wraps by itself, no media query. Unequal columns: write your own \`grid-template-columns\`. \`.container\`: centered at \`--width\`.`,
+- Columns: \`<div class="grid">\`, equal, 16rem min, wraps by itself, no media query, no margin below. Unequal columns: write your own \`grid-template-columns\`. \`.container\`: centered at \`--width\`.`,
   },
   {
     id: 'boutons',
@@ -65,7 +65,7 @@ export const sections = [
     texte: `
       <p>Un bouton est plein par défaut. Garde ce style pour l'action principale et mets <code>.outline</code> sur les autres. Un bouton <code>reset</code> est déjà discret sans classe.</p>
       <p><code>.secondary</code> donne un ton neutre et <code>.contrast</code> le ton le plus fort. Les deux se combinent avec <code>.outline</code> et marchent aussi sur un lien.</p>
-      <p><code>aria-busy="true"</code> affiche un indicateur de chargement, sur un bouton comme sur un texte. Il n'empêche pas de recliquer : c'est à ton code de le faire.</p>`,
+      <p><code>aria-busy="true"</code> affiche un indicateur de chargement, sur un bouton comme sur un texte. Il bloque la souris, mais pas le clavier : ton code doit ignorer un second envoi.</p>`,
     code: `<button>Enregistrer</button>
 <button class="secondary">Dupliquer</button>
 <button class="contrast">Publier</button>
@@ -77,9 +77,9 @@ export const sections = [
 <button disabled>Indisponible</button>
 <a href="#boutons" role="button">Lien en forme de bouton</a>`,
     agent: `
-- Buttons: solid by default. One solid per group, \`.outline\` for the others. \`.secondary\` = neutral, \`.contrast\` = strongest; both combine with \`.outline\` and work on \`<a>\`. \`type="reset"\` is already outlined. \`<input type="submit">\` and \`type="button"\` look the same as \`<button>\`.
-- Link as button: \`<a role="button" href>\`, only if the look is needed (announced as a button). Disabled link: \`aria-disabled="true"\` and remove \`href\`.
-- Loading: \`aria-busy="true"\` on a button or text. It does not block clicks: do that in JS.`,
+- Buttons: solid by default. One solid per group, \`.outline\` for the others. \`.secondary\` = neutral, \`.contrast\` = strongest; both combine with \`.outline\` and work on \`<a>\`. \`type="reset"\` is already outlined. Destructive: \`style="--accent: var(--danger)"\`, also on badges. \`<input type="submit">\` and \`type="button"\` look the same as \`<button>\`.
+- Link as button: \`<a role="button" href>\`. Disabled link: \`aria-disabled="true"\` and remove \`href\`.
+- Loading: \`aria-busy="true"\` on a button or text. It blocks the mouse, not the keyboard: ignore repeat submits in JS.`,
   },
   {
     id: 'champs',
@@ -100,7 +100,7 @@ export const sections = [
   <button>Envoyer</button>
 </form>`,
     agent: `
-- Field: \`<label>Email <input type="email" aria-describedby="h"><small id="h">help</small></label>\`. \`small\` comes right after the field. Fields are already full width. All native types are styled (\`type="text"\`, \`type="password"\`, \`type="tel"\`, \`type="url"\`, date, color, file, \`<select multiple>\`…).
+- Field: \`<label>Email <input type="email" aria-describedby="h"><small id="h">help</small></label>\`. \`small\` comes right after the field. Fields are full width. All native types are styled (\`type="text"\`, \`type="password"\`, \`type="tel"\`, \`type="url"\`, date, color, file, \`<select multiple>\`…).
 - Disable a group: \`<fieldset disabled>\`.`,
   },
   {
@@ -146,7 +146,7 @@ export const sections = [
   <label><input type="radio" name="moment"> Soir</label>
 </div>`,
     agent: `
-- Segmented control, 2 to 4 short choices: \`<div role="radiogroup" aria-label="…"><label><input type="radio" name="m" checked> Day</label>…</div>\`. For a plain radio list use \`fieldset\`, without this role. Not for tabs that show panels.`,
+- Segmented control, 2 to 4 short choices: \`<div role="radiogroup" aria-label="…"><label><input type="radio" name="m" checked> Day</label>…</div>\`. Plain radio list: \`fieldset\`, without this role. Visible title: \`aria-labelledby\` instead of \`aria-label\`. Not for tabs that show panels.`,
   },
   {
     id: 'groupe',
@@ -192,7 +192,7 @@ export const sections = [
   <footer><button class="outline">Voir le détail</button></footer>
 </article>`,
     agent: `
-- Card: \`<article>\` with optional \`<header>\` and \`<footer>\`. Every \`article\` is a card: use \`section\` for plain long text. Do not nest cards (same background).`,
+- Card: \`<article>\` with optional \`<header>\` and \`<footer>\`. Every \`article\` is a card: use \`section\` for plain long text. Do not nest cards (same background). Put the heading first: elsewhere it gets a top margin.`,
   },
   {
     id: 'badges',
@@ -214,7 +214,7 @@ export const sections = [
 <button class="outline" popovertarget="enregistre">Enregistrer</button>
 <div id="enregistre" popover role="status">Prix enregistrés</div>`,
     agent: `
-- Message box: \`<div role="note">\` (info) or \`<div role="alert">\` (error, announced at once). An empty one stays invisible: fill it from JS.
+- Message box: \`<div role="note">\` (info) or \`<div role="alert">\` (error, announced at once). No warning style: use a note starting with a bold word. An empty one stays invisible: fill it from JS.
 - Toast: \`<div id="t" popover role="status">Saved</div>\`, opened by \`popovertarget="t"\` or \`showPopover()\`. It does not close by itself: call \`hidePopover()\` after a few seconds.`,
   },
   {
@@ -229,7 +229,7 @@ export const sections = [
   <article><h3>L'électrique</h3><p>Pour les côtes.</p></article>
 </div>`,
     agent: `
-- Carousel: \`<div class="carousel" role="region" aria-label="…" tabindex="0"><article>…</article>…</div>\`, scrolls sideways with snapping, no JS, no arrows.`,
+- Carousel: \`<div class="carousel" role="region" aria-label="…" tabindex="0"><article>…</article>…</div>\`, scrolls sideways, no JS, no arrows.`,
   },
   {
     id: 'navigation',
@@ -259,8 +259,8 @@ export const sections = [
   </nav>
 </aside>`,
     agent: `
-- Nav: \`<nav aria-label="…"><strong>Brand</strong><ul><li><a href aria-current="page">…</a></li></ul></nav>\`. Active page: \`aria-current\`, never a class. Vertical: put \`nav\` in \`<aside>\`. Links wrap: no hamburger; if too many, use a menu.
-- Breadcrumb: \`<nav aria-label="breadcrumb"><ol>\`, this exact word, never translated.`,
+- Nav: \`<nav aria-label="…"><strong>Brand</strong><ul><li><a href aria-current="page">…</a></li></ul></nav>\`. Active page: \`aria-current\`, never a class. Buttons, menus and switches go in the \`ul\` too, each in its \`li\`. Vertical: put \`nav\` in \`<aside>\`. Links wrap, no hamburger needed; if too many, use a menu or a drawer.
+- Breadcrumb: \`<nav aria-label="breadcrumb"><ol>\`, this exact word, never translated; last item \`<li aria-current="page">\`, no link.`,
   },
   {
     id: 'menu',
@@ -281,14 +281,14 @@ export const sections = [
   <li><label><input type="checkbox"> Pliant</label></li>
 </menu>`,
     agent: `
-- Menu: \`<button popovertarget="m">…</button><menu id="m" popover><li><button popovertarget="m" popovertargetaction="hide">Edit</button></li><li><a href>…</a></li></menu>\`. \`menu\` right after its button (adds the arrow). Without \`popovertargetaction="hide"\` an item does not close it. Choices: \`<li><label><input type="checkbox"> …</label></li>\`. Active item: \`aria-current="true"\`. No JS, no positioning library, no \`role="menu"\`. \`popover\` also works on a \`div\`.`,
+- Menu: \`<button popovertarget="m">…</button><menu id="m" popover><li><button popovertarget="m" popovertargetaction="hide">Edit</button></li><li><a href>…</a></li></menu>\`. \`menu\` right after its button (adds the arrow). Without \`popovertargetaction="hide"\` an item does not close it, except one that opens a dialog. Choices: \`<li><label><input type="checkbox"> …</label></li>\`. Active item: \`aria-current="true"\`. No JS, no positioning library, no \`role="menu"\`. \`popover\` also works on a \`div\`.`,
   },
   {
     id: 'dialogue',
     titre: 'Dialogue',
     texte: `
       <p><code>command="show-modal"</code> ouvre le dialogue sans JavaScript, dans Chrome et Edge 135, Firefox 144, Safari 26.2 et les versions suivantes. Pour des navigateurs plus anciens, appelle <code>showModal()</code> depuis un script.</p>
-      <p>Dans un <code>form method="dialog"</code>, chaque bouton ferme le dialogue. <code>button.close</code> affiche une croix, à placer dans l'en-tête. La page derrière ne défile plus tant que le dialogue est ouvert.</p>`,
+      <p>Dans un <code>form method="dialog"</code>, chaque bouton ferme le dialogue. Si des champs sont obligatoires, mets <code>command="close"</code> ou <code>formnovalidate</code> sur le bouton Annuler, sinon la validation l'empêche de fermer. <code>button.close</code> affiche une croix, à placer dans l'en-tête. La page derrière ne défile plus tant que le dialogue est ouvert.</p>`,
     code: `<button command="show-modal" commandfor="annulation">Annuler la réservation</button>
 <dialog id="annulation" aria-labelledby="titre-annulation">
   <h2 id="titre-annulation">Annuler la réservation ?</h2>
@@ -308,8 +308,9 @@ export const sections = [
   <footer><button command="close" commandfor="horaires">Compris</button></footer>
 </dialog>`,
     agent: `
-- Dialog: \`<button command="show-modal" commandfor="d">…</button><dialog id="d" aria-labelledby="t"><header><span id="t">Title</span><button class="close" aria-label="Close" command="close" commandfor="d"></button></header><p>…</p><footer>buttons</footer></dialog>\`. The \`.close\` button stays empty and needs \`aria-label\`.
-- \`command\` needs Chrome 135, Firefox 144, Safari 26.2; before that, call \`showModal()\`. Never write the \`open\` attribute by hand. Buttons in \`<form method="dialog">\` close it, choice in \`returnValue\`; \`formmethod="dialog"\` closes without sending and is already outlined. \`autofocus\` on the safe choice.`,
+- Dialog: \`<button command="show-modal" commandfor="d">…</button><dialog id="d" aria-labelledby="t"><header><span id="t">Title</span><button class="close" aria-label="Close" command="close" commandfor="d"></button></header><p>…</p><footer>buttons</footer></dialog>\`. The \`.close\` button stays empty and needs \`aria-label\`. \`header\` and \`footer\` must be direct children of \`dialog\`.
+- Dialog with fields: \`<form id="f" method="dialog">fields</form><footer><button class="outline" command="close" commandfor="d">Cancel</button><button form="f" value="ok">Save</button></footer>\`. Submitting closes it, choice in \`returnValue\`. A Cancel using \`formmethod="dialog"\` (already outlined) also needs \`formnovalidate\`, or empty \`required\` fields block it.
+- \`command\` needs Chrome 135, Firefox 144, Safari 26.2; before that, call \`showModal()\`. Never write the \`open\` attribute by hand. \`autofocus\` on the safe choice.`,
   },
   {
     id: 'tiroir',
@@ -326,7 +327,7 @@ export const sections = [
   <footer><button command="close" commandfor="panier">Continuer</button></footer>
 </dialog>`,
     agent: `
-- Drawer: same as a dialog plus \`data-placement="right"\` or \`"left"\`, for a cart, filters or mobile menu. \`closedby="any"\` also closes it on an outside click.`,
+- Drawer: same as a dialog plus \`data-placement="right"\` or \`"left"\`, for a cart, filters or mobile menu (links: \`<aside><nav>\` inside). \`closedby="any"\` also closes it on an outside click.`,
   },
   {
     id: 'accordeon',
@@ -384,7 +385,7 @@ export const sections = [
 <hr>
 <pre><code>npm run build</code></pre>`,
     agent: `
-- Text: headings, lists, \`dl\`, \`blockquote\` (source in \`<footer><cite>\`), \`figure\`, \`pre\`, \`code\`, \`kbd\`, \`mark\`, \`ins\`, \`del\`, \`abbr\` need nothing. Title + subtitle: \`<hgroup><h1>…</h1><p>…</p></hgroup>\`. Media never overflows.
+- Text: headings, lists, \`dl\`, \`blockquote\` (source in \`<footer><cite>\`), \`figure\`, \`pre\`, \`code\`, \`kbd\`, \`mark\`, \`ins\`, \`del\`, \`abbr\` need nothing. Title + subtitle: \`<hgroup><h1>…</h1><p>…</p></hgroup>\`. Media never overflows. Text lines stop at 62ch: in a centered block, add \`margin-inline: auto\` to each \`p\`.
 - \`<svg>\` without \`fill\` takes the text color: put \`fill="none"\` on line icons. \`hidden\` always hides, whatever your \`display\`. RTL: \`dir="rtl"\` on \`html\`.`,
   },
   {
@@ -397,7 +398,7 @@ export const sections = [
 <button class="outline" data-tooltip="Après" data-placement="right">Droite</button>
 <p>Le <span data-tooltip="Changement de vitesse" tabindex="0">dérailleur</span> se règle en dix minutes.</p>`,
     agent: `
-- Tooltip: \`data-tooltip="short text"\`, optional \`data-placement="bottom"\`, \`"left"\` or \`"right"\`. Add \`tabindex="0"\` on text. Never for essential information (absent on touch). Clipped inside \`.scroll\` and at screen edges. Icon buttons keep \`aria-label\`.`,
+- Tooltip: \`data-tooltip="short text"\`, optional \`data-placement="bottom"\`, \`"left"\` or \`"right"\`. Add \`tabindex="0"\` on text. Never for essential information (absent on touch). Clipped inside \`.scroll\` and at screen edges. Icon buttons keep \`aria-label\`. Not on a menu button (it replaces the arrow).`,
   },
   {
     id: 'theme',
@@ -412,7 +413,7 @@ export const sections = [
   <p>Celui-ci reste clair.</p>
 </article>`,
     agent: `
-- Theme follows the device. Force it with \`data-theme="dark"\` or \`"light"\` on \`html\` or any block. No \`prefers-color-scheme\` for colors: use \`light-dark(light, dark)\`.`,
+- Theme follows the device. Force it with \`data-theme="dark"\` or \`"light"\` on \`html\` or any block. A block gets the background but no padding: use \`<article data-theme="dark">\` or add yours. No \`prefers-color-scheme\` for colors: use \`light-dark(light, dark)\`.`,
   },
   {
     id: 'variables',
@@ -468,7 +469,7 @@ export const sections = [
       <p>Il faut <code>light-dark()</code> et les couleurs relatives, donc au moins Chrome 123, Edge 123, Firefox 128 ou Safari 18. Sans positionnement par ancre, les menus s'ouvrent au centre de l'écran. Sans <code>::details-content</code>, les accordéons s'ouvrent sans animation.</p>
       <p>Galet {{version}} est une alpha, testée dans Chrome 159, Firefox 153 et WebKitGTK 2.52, qui partage le moteur de Safari. Elle ne l'est pas encore dans Safari lui-même.</p>`,
     agent: `
-- Browsers: Chrome 123, Firefox 128, Safari 18. Without anchor positioning menus are centered, without \`::details-content\` accordions are not animated, without \`base-select\` a \`select\` keeps its native list: no polyfill. Same-site page changes fade (\`@view-transition\`). \`prefers-reduced-motion\` is handled.`,
+- Browsers: Chrome 123, Firefox 128, Safari 18. Older ones center menus, skip the accordion animation and keep the native \`select\` list: no polyfill. Same-site page changes fade (\`@view-transition\`). \`prefers-reduced-motion\` is handled.`,
   },
   {
     id: 'agents',
