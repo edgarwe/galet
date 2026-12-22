@@ -13,6 +13,7 @@
   <p>
     <a href="https://edgarwe.github.io/galet/"><strong>Démo</strong></a> ·
     <a href="https://edgarwe.github.io/galet/docs/"><strong>Documentation</strong></a> ·
+    <a href="https://edgarwe.github.io/galet/theme/"><strong>Générateur de thème</strong></a> ·
     <a href="#démarrer">Démarrer</a> ·
     <a href="#pour-les-agents-ia">Agents IA</a>
   </p>
@@ -119,7 +120,7 @@ Un champ en erreur, lisible par un lecteur d'écran :
 
 ## Personnaliser
 
-Choisis une teinte, Galet règle le reste :
+Compose ton thème dans le [générateur](https://edgarwe.github.io/galet/theme/) et copie le CSS, ou écris-le toi-même. Choisis une teinte, Galet règle le reste :
 
 ```css
 :root { --hue: 260; }

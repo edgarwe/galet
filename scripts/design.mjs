@@ -8,7 +8,7 @@ const read = p => readFileSync(new URL(p, root), 'utf8');
 const versions = readdirSync(root).filter(f => /^galet(-\w+)?\.css$/.test(f));
 const teintes = [155, 20, 95, 260, 320]; // vert, rouge, jaune, bleu, rose
 const couleurs = ['#ffff00', '#000000', '#ffffff', '#ff0000', '#808080']; // --color extrêmes : Galet doit les rendre lisibles
-const pages = ['index.html', 'docs/index.html'];
+const pages = ['index.html', 'docs/index.html', 'theme/index.html', 'theme/apercu.html'];
 
 const controler = () => {
   const ecarts = [];

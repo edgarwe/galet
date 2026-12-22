@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- Aperçu du générateur de thème. Reçoit les réglages de index.html, produit le CSS, l'applique et le contrôle. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Aperçu d'un thème Galet</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../galet.css">
+<style id="theme"></style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Atelier du Lac</strong>
+    <ul>
+      <li><a href="#reparer" aria-current="page">Réparer</a></li>
+      <li><a href="#louer">Louer</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <hgroup>
+    <h1>Ton vélo prêt en deux jours</h1>
+    <p>Dépose-le le matin, on t'écrit dès qu'il roule.</p>
+  </hgroup>
+  <p><button>Réserver</button> <button class="outline" popovertarget="services">Nos services</button> <button class="secondary">Appeler</button></p>
+  <menu id="services" popover>
+    <li><button popovertarget="services" popovertargetaction="hide">Révision complète</button></li>
+    <li><button popovertarget="services" popovertargetaction="hide">Réglage des freins</button></li>
+    <li><button popovertarget="services" popovertargetaction="hide">Vélo de prêt</button></li>
+  </menu>
+  <div class="grid">
+    <article id="reparer">
+      <h2>Déposer un vélo</h2>
+      <form>
+        <label>Nom <input id="nom" autocomplete="off" placeholder="Camille Rochat"></label>
+        <label>E-mail
+          <input id="mail" type="email" autocomplete="off" value="camille@exemple" aria-invalid="true" aria-describedby="mail-aide">
+          <small id="mail-aide">Il manque la fin de l'adresse</small>
+        </label>
+        <div role="radiogroup" aria-label="Moment du dépôt">
+          <label><input id="matin" type="radio" name="depot" checked> Matin</label>
+          <label><input id="soir" type="radio" name="depot"> Soir</label>
+        </div>
+        <label><input id="sms" type="checkbox" role="switch" checked> Me prévenir par SMS</label>
+        <button>Envoyer</button>
+      </form>
+    </article>
+    <div id="louer">
+      <div role="note"><strong>Fermé le 24 décembre.</strong> <a href="#tarifs">Voir les horaires</a></div>
+      <h2 id="tarifs">Réparations du jour</h2>
+      <div class="scroll" role="region" aria-label="Réparations du jour" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Vélo</th><th scope="col">État</th><th scope="col">Prix</th></tr></thead>
+          <tbody>
+            <tr><td>Randonneuse</td><td><span class="badge">Prêt</span></td><td>120 CHF</td></tr>
+            <tr><td>Cargo</td><td><span class="badge secondary">En attente</span></td><td>85 CHF</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <label>Avancement <progress value="2" max="3">2 sur 3</progress></label>
+      <details><summary>Faut-il prendre rendez-vous ?</summary><p>Non, sauf pour une révision complète.</p></details>
+    </div>
+  </div>
+</main>
+<script>
+{
+  const racine = document.documentElement;
+  const style = document.getElementById('theme');
+  let feuille = document.querySelector('link[rel="stylesheet"]');
+  let version = 'galet';
+  let demande = 0;
+
+  // Couleur calculée par le navigateur dans un thème donné, en [r, g, b]
+  const pinceau = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const essai = document.createElement('i');
+  essai.hidden = true;
+  document.body.append(essai);
+  const lire = (couleur, theme) => {
+    essai.style.cssText = `transition: none; color-scheme: ${theme}; color: ${couleur}`;
+    pinceau.fillStyle = getComputedStyle(essai).color;
+    pinceau.fillRect(0, 0, 1, 1);
+    return [...pinceau.getImageData(0, 0, 1, 1).data].slice(0, 3);
+  };
+  const hexa = rgb => '#' + rgb.map(n => n.toString(16).padStart(2, '0')).join('');
+  const lumiere = rgb => {
+    const [r, g, b] = rgb.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return .2126 * r + .7152 * g + .0722 * b;
+  };
+  const contraste = (a, b) => {
+    const [x, y] = [lumiere(a), lumiere(b)].sort((m, n) => n - m);
+    return (x + .05) / (y + .05);
+  };
+
+  // Seuls les réglages qui changent quelque chose sont écrits
+  const ecrire = (e, defauts) => {
+    const lignes = [];
+    if (e.color) lignes.push(`--color: ${e.color};`);
+    else if (e.hue !== null) lignes.push(`--hue: ${e.hue};`);
+    if (defauts) {
+      for (const nom of ['bg', 'text']) {
+        const { light, dark } = e[nom];
+        if (light || dark) lignes.push(`--${nom}: light-dark(${light ?? defauts.light[nom]}, ${dark ?? defauts.dark[nom]});`);
+      }
+      if (e.radius !== null) lignes.push(`--radius: ${e.radius ? `${e.radius}rem` : '0rem'};`);
+      if (e.font) lignes.push(`--font: ${e.font};`);
+    }
+    return lignes.length ? `:root {\n${lignes.map(l => `  ${l}\n`).join('')}}` : '';
+  };
+
+  // Les mêmes seuils que scripts/design.mjs
+  const paires = [
+    ['le texte', 'var(--text)', 'var(--bg)', 4.5],
+    ['le texte des cartes', 'var(--text)', 'var(--surface)', 4.5],
+    ['le texte secondaire', 'var(--muted)', 'var(--bg)', 4.5],
+    ['le texte secondaire des cartes', 'var(--muted)', 'var(--surface)', 4.5],
+    ['les liens', 'var(--accent)', 'var(--bg)', 4.5],
+    ['les liens des cartes', 'var(--accent)', 'var(--surface)', 4.5],
+    ['les liens des messages', 'var(--accent)', 'color-mix(in oklab, var(--bg), var(--accent) 11%)', 4.5],
+    ['les badges', 'var(--accent)', 'color-mix(in oklab, var(--accent) 12%, var(--bg))', 4.5],
+    ['le texte des boutons', 'var(--on-accent)', 'var(--accent)', 4.5],
+    ['les erreurs', 'var(--danger)', 'var(--surface)', 4.5],
+    ['les validations', 'var(--ok)', 'var(--surface)', 4.5],
+    ['le bord des champs', 'var(--control)', 'var(--bg)', 3],
+    ['le bord des champs dans les cartes', 'var(--control)', 'var(--surface)', 3],
+  ];
+  const manques = theme => paires.filter(([, a, b, seuil]) => contraste(lire(a, theme), lire(b, theme)) < seuil).map(p => p[0]);
+
+  // Applique les réglages, avec le fond et le texte que Galet tirerait de la couleur là où rien n'est choisi
+  const poser = e => {
+    style.textContent = ecrire(e);
+    const defauts = {};
+    for (const t of ['light', 'dark']) defauts[t] = { bg: hexa(lire('var(--bg)', t)), text: hexa(lire('var(--text)', t)) };
+    return style.textContent = ecrire(e, defauts);
+  };
+
+  // Le plus petit changement qui rend tout lisible : la couleur d'abord, puis le fond et le texte choisis
+  const corriger = e => {
+    const c = { color: e.color, bg: { ...e.bg }, text: { ...e.text } };
+    const vide = { bg: { light: null, dark: null }, text: { light: null, dark: null } };
+    const pousser = (couleur, vers, part, t) => hexa(lire(`color-mix(in oklab, ${couleur}, ${vers} ${part}%)`, t));
+    const lisible = () => !manques('light').length && !manques('dark').length;
+    if (e.color) {
+      poser({ ...e, ...vide });
+      for (let part = 2; part <= 100 && !lisible(); part += 2) {
+        for (const vers of ['#000', '#fff']) {
+          c.color = pousser(e.color, vers, part, 'light');
+          poser({ ...e, ...vide, color: c.color });
+          if (lisible()) break;
+        }
+      }
+    }
+    for (const [t, fond, texte] of [['light', '#fff', '#000'], ['dark', '#000', '#fff']]) {
+      poser({ ...e, ...c });
+      for (let part = 5; part <= 100 && manques(t).length; part += 5) {
+        if (e.bg[t]) c.bg[t] = pousser(e.bg[t], fond, part, t);
+        if (e.text[t]) c.text[t] = pousser(e.text[t], texte, part, t);
+        poser({ ...e, ...c });
+      }
+    }
+    return c;
+  };
+
+  const appliquer = e => {
+    const css = poser(e);
+    const couleurs = {}, ecarts = {};
+    for (const t of ['light', 'dark']) {
+      couleurs[t] = Object.fromEntries(['color', 'accent', 'bg', 'text'].map(n => [n, hexa(lire(`var(--${n})`, t))]));
+      ecarts[t] = manques(t);
+    }
+    const correction = ecarts.light.length || ecarts.dark.length ? corriger(e) : null;
+    style.textContent = css;
+    racine.dataset.theme = e.theme;
+    parent.postMessage({ galet: 'resultat', css, couleurs, ecarts, correction }, '*');
+  };
+
+  addEventListener('message', ({ source, data }) => {
+    if (source !== parent || data?.galet !== 'reglages') return;
+    const e = data.etat, moi = ++demande;
+    if (e.version === version) { appliquer(e); return; }
+    // Garder l'ancienne version affichée jusqu'à l'arrivée de la nouvelle
+    const suivante = document.createElement('link');
+    suivante.rel = 'stylesheet';
+    suivante.href = `../${e.version}.css`;
+    suivante.onload = () => {
+      if (moi !== demande) { suivante.remove(); return; }
+      feuille.remove();
+      feuille = suivante;
+      version = e.version;
+      appliquer(e);
+    };
+    suivante.onerror = () => suivante.remove();
+    feuille.after(suivante);
+  });
+
+  // Rien ne part et rien ne navigue depuis l'aperçu
+  document.addEventListener('submit', e => e.preventDefault());
+  document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+  if (parent !== window) parent.postMessage({ galet: 'pret' }, '*');
+}
+</script>
+</body>
+</html>

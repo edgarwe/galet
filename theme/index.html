@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Générateur de thème Galet</title>
+<meta name="description" content="Compose ton thème Galet : version, couleur, arrondi et police. L'aperçu change en direct, en clair et en sombre, et le CSS est prêt à copier.">
+<link rel="stylesheet" href="../galet.css">
+<style>
+/* Mise en page du générateur seulement. Tout le reste vient de Galet. */
+:root { --width: 84rem; }
+main > * { min-width: 0; }
+iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+#apercu { position: sticky; top: 0; z-index: 1; display: flex; flex-direction: column; gap: .5rem; height: 52vh; margin-block-end: calc(2 * var(--space)); padding-block: .5rem; background: var(--bg); }
+#themes { margin: 0; }
+#code { margin-block-start: calc(2 * var(--space)); }
+#code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.actions > * { margin: 0; }
+output { font-weight: 400; color: var(--muted); }
+@media (max-width: 59.99rem) {
+  html { scroll-padding-top: 54vh; }
+  main { display: flex; flex-direction: column; }
+  hgroup { order: -2; margin-block-end: var(--space); }
+  #apercu { order: -1; }
+}
+@media (min-width: 60rem) {
+  main { display: grid; grid-template: auto auto 1fr / 20rem minmax(0, 1fr); column-gap: calc(3 * var(--space)); }
+  hgroup { grid-column: 1 / -1; }
+  #reglages { grid-row: 2 / 4; }
+  #apercu { position: static; height: clamp(30rem, 74vh, 46rem); margin: 0; padding: 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principale">
+    <strong>Galet</strong>
+    <ul>
+      <li><a href="../">Démo</a></li>
+      <li><a href="../docs/">Documentation</a></li>
+      <li><a href="https://github.com/edgarwe/galet">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <hgroup>
+    <h1>Compose ton thème</h1>
+    <p>Règle, regarde, copie. Galet garde le même poids.</p>
+  </hgroup>
+
+  <form id="reglages">
+    <fieldset>
+      <legend>Version</legend>
+      <div role="radiogroup" aria-label="Version" id="version">
+        <label><input id="net" type="radio" name="version" value="galet" checked> Net</label>
+        <label><input id="poli" type="radio" name="version" value="galet-poli"> Poli</label>
+        <label><input id="rond" type="radio" name="version" value="galet-rond"> Rond</label>
+      </div>
+    </fieldset>
+    <label>Teinte <output id="valeur-teinte" for="teinte">155</output>
+      <input id="teinte" type="range" min="0" max="360" value="155">
+    </label>
+    <label>Ou ta couleur exacte
+      <input id="couleur" type="color" value="#036639" aria-describedby="couleur-aide">
+      <small id="couleur-aide">Galet en tire tout le reste, version sombre comprise.</small>
+    </label>
+    <label>Arrondi <output id="valeur-arrondi" for="arrondi">0,5 rem</output>
+      <input id="arrondi" type="range" min="0" max="1.5" step="0.125" value="0.5">
+    </label>
+    <label>Police
+      <select id="police" aria-describedby="police-aide">
+        <option value="systeme">Celle de l'appareil</option>
+        <option value="humaniste">Humaniste</option>
+        <option value="geometrique">Géométrique</option>
+        <option value="arrondie">Arrondie</option>
+        <option value="serif">À empattements</option>
+        <option value="livre">Livre ancien</option>
+        <option value="machine">Machine à écrire</option>
+        <option value="autre">Une autre…</option>
+      </select>
+      <small id="police-aide">Déjà installée, rien à télécharger. Le dessin exact varie selon l'appareil.</small>
+    </label>
+    <label id="bloc-nom" hidden>Nom de la police
+      <input id="nom-police" autocomplete="off" spellcheck="false" placeholder="Inter" aria-describedby="nom-aide">
+      <small id="nom-aide">Ton site doit la charger. L'aperçu ne la montre que si elle est installée ici.</small>
+    </label>
+    <details id="fond-texte">
+      <summary>Fond et texte</summary>
+      <p><small>Pour le thème <span id="theme-regle">clair</span>, celui de l'aperçu.</small></p>
+      <div role="group" aria-label="Fond et texte">
+        <label>Fond <input id="fond" type="color" value="#fcfefd"></label>
+        <label>Texte <input id="encre" type="color" value="#1a251d"></label>
+      </div>
+    </details>
+    <button type="reset">Tout réinitialiser</button>
+  </form>
+
+  <div id="apercu">
+    <div role="radiogroup" aria-label="Thème de l'aperçu" id="themes">
+      <label><input id="clair" type="radio" name="theme" value="light" checked> Clair</label>
+      <label><input id="sombre" type="radio" name="theme" value="dark"> Sombre</label>
+    </div>
+    <iframe id="cadre" title="Aperçu du thème" src="apercu.html"></iframe>
+  </div>
+
+  <section id="code" aria-label="Code à copier">
+    <div role="alert" id="alerte" hidden>
+      <p id="alerte-texte"></p>
+      <button id="corriger" type="button">Corriger les couleurs</button>
+    </div>
+    <h2>Ton code</h2>
+    <p>Dans la page, la version choisie :</p>
+    <pre tabindex="0"><code id="code-lien">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css"&gt;</code></pre>
+    <p>Dans ton CSS, ton thème :</p>
+    <pre tabindex="0"><code id="code-css">/* Rien à ajouter : c'est le thème par défaut. */</code></pre>
+    <div class="actions">
+      <button id="copier-css" type="button">Copier le CSS</button>
+      <button id="copier-lien" type="button" class="outline">Copier le lien</button>
+    </div>
+    <p><small role="status" id="etat"></small></p>
+  </section>
+</main>
+<footer><small>Galet, licence MIT.</small></footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const cadre = $('cadre');
+  const arrondis = { galet: .5, 'galet-poli': .625, 'galet-rond': 1 }; // valeurs par défaut de chaque version
+  const polices = {
+    humaniste: 'Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", sans-serif',
+    geometrique: 'Avenir, Montserrat, Corbel, "URW Gothic", sans-serif',
+    arrondie: 'ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, Comfortaa, "Arial Rounded MT Bold", sans-serif',
+    serif: 'Charter, "Bitstream Charter", "Sitka Text", Cambria, serif',
+    livre: '"Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif',
+    machine: 'ui-monospace, "Cascadia Code", Menlo, Consolas, "DejaVu Sans Mono", monospace',
+  };
+  // null : la valeur par défaut de Galet, donc rien à écrire
+  const depart = () => ({ hue: null, color: null, radius: null, bg: { light: null, dark: null }, text: { light: null, dark: null } });
+  let etat = depart();
+  let resultat = null;
+
+  const version = () => document.querySelector('[name="version"]:checked').value;
+  const theme = () => document.querySelector('[name="theme"]:checked').value;
+  const police = () => {
+    if ($('police').value !== 'autre') return polices[$('police').value] ?? null;
+    const nom = $('nom-police').value.replace(/[^\p{L}\p{N} _-]/gu, '').trim();
+    return nom ? `"${nom}", system-ui, sans-serif` : null;
+  };
+
+  const envoyer = () => {
+    const v = version();
+    const radius = etat.radius ?? arrondis[v];
+    $('arrondi').value = radius;
+    $('valeur-arrondi').value = `${radius.toLocaleString('fr')} rem`;
+    $('valeur-teinte').value = etat.color ? '' : etat.hue ?? 155;
+    $('bloc-nom').hidden = $('police').value !== 'autre';
+    $('police-aide').hidden = $('police').value === 'autre';
+    $('theme-regle').textContent = theme() === 'dark' ? 'sombre' : 'clair';
+    $('code-lien').textContent = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/${v}.min.css">`;
+    $('etat').textContent = '';
+    cadre.contentWindow.postMessage({ galet: 'reglages', etat: {
+      ...etat, version: v, theme: theme(), font: police(),
+      hue: etat.hue === 155 ? null : etat.hue,
+      radius: radius === arrondis[v] ? null : radius,
+    } }, '*');
+  };
+
+  const recevoir = r => {
+    resultat = r;
+    const { color, bg, text } = r.couleurs[theme()];
+    $('couleur').value = color;
+    $('fond').value = bg;
+    $('encre').value = text;
+    $('code-css').textContent = r.css || "/* Rien à ajouter : c'est le thème par défaut. */";
+
+    const ajuste = [['light', 'l\'assombrit en clair'], ['dark', 'l\'éclaircit en sombre']].filter(([t]) => r.couleurs[t].accent !== color).map(a => a[1]);
+    $('couleur-aide').textContent = etat.color && ajuste.length
+      ? `Galet ${ajuste.join(' et ')} pour qu'elle reste lisible.`
+      : 'Galet en tire tout le reste, version sombre comprise.';
+
+    const fautes = [['light', 'clair'], ['dark', 'sombre']].filter(([t]) => r.ecarts[t].length)
+      .map(([t, nom]) => `en ${nom}, ${r.ecarts[t].slice(0, 3).join(', ')}`);
+    $('alerte').hidden = !fautes.length;
+    $('alerte-texte').textContent = fautes.length ? `Trop peu de contraste : ${fautes.join(' ; ')}. Corrige pour pouvoir copier.` : '';
+    $('copier-css').disabled = $('copier-lien').disabled = !!fautes.length;
+  };
+
+  addEventListener('message', ({ source, data }) => {
+    if (source !== cadre.contentWindow) return;
+    if (data?.galet === 'pret') envoyer();
+    if (data?.galet === 'resultat') recevoir(data);
+  });
+
+  $('teinte').addEventListener('input', e => { etat.hue = +e.target.value; etat.color = null; });
+  $('couleur').addEventListener('input', e => { etat.color = e.target.value; });
+  $('arrondi').addEventListener('input', e => { etat.radius = +e.target.value; });
+  $('fond').addEventListener('input', e => { etat.bg[theme()] = e.target.value; });
+  $('encre').addEventListener('input', e => { etat.text[theme()] = e.target.value; });
+  for (const zone of ['reglages', 'themes']) $(zone).addEventListener('input', envoyer);
+  $('reglages').addEventListener('submit', e => e.preventDefault());
+  $('reglages').addEventListener('reset', () => { etat = depart(); setTimeout(envoyer); });
+  $('corriger').addEventListener('click', () => {
+    if (!resultat?.correction) return;
+    Object.assign(etat, resultat.correction);
+    envoyer();
+    $('copier-css').focus();
+  });
+
+  for (const [bouton, code] of [['copier-css', 'code-css'], ['copier-lien', 'code-lien']]) {
+    $(bouton).addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($(code).textContent);
+        $('etat').textContent = 'Copié.';
+      } catch {
+        getSelection().selectAllChildren($(code));
+        $('etat').textContent = 'Copie refusée par le navigateur. Le code est sélectionné : Ctrl ou Cmd + C.';
+      }
+    });
+  }
+
+  // L'aperçu s'ouvre dans le thème de l'appareil. Selon l'ordre de chargement, il répond « pret » ou reçoit cet envoi.
+  if (matchMedia('(prefers-color-scheme: dark)').matches) $('sombre').checked = true;
+  envoyer();
+}
+</script>
+</body>
+</html>
