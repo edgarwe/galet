@@ -12,7 +12,7 @@ const ombre = 'box-shadow: 0 1rem 3rem rgb(0 0 0 / .2);';
 const versions = {
   poli: [
     ['--radius: .5rem;', '--radius: .625rem;'],
-    ['    --surface:', '    --shadow: 0 1px 2px rgb(0 0 0 / .2), 0 1rem 2rem -1rem rgb(0 0 0 / .2);\n    --surface:'],
+    ['  --surface:', '  --shadow: 0 1px 2px rgb(0 0 0 / .2), 0 1rem 2rem -1rem rgb(0 0 0 / .2);\n  --surface:'],
     ['letter-spacing: -.025em;', 'letter-spacing: -.035em;'],
     [ombre, 'box-shadow: var(--shadow);'],
     ['article) { padding: calc(1.25 * var(--space)); border-radius: var(--radius); background: var(--surface); }',

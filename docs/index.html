@@ -697,8 +697,9 @@ pre:has(.phrase) { white-space: pre-wrap; }
 
 <section id="css">
 <h2>Ajouter ton CSS</h2>
-<p>Écris tes règles normalement. Galet vit dans des <code>@layer</code>, donc ton CSS gagne toujours, quel que soit l'ordre des fichiers, sans <code>!important</code>.</p>
-<p>La même règle vaut pour une feuille de remise à zéro (reset, normalize) : elle effacerait Galet. Retire-la, il fait déjà ce travail.</p>
+<p>Charge ta feuille après Galet et écris tes règles normalement. Une balise, une classe ou un id suffit pour passer devant lui, sans <code>!important</code>. Seul le bouton des champs fichier demande un sélecteur plus précis : <code>input::file-selector-button</code>.</p>
+<p>Une feuille de remise à zéro (reset, normalize) est inutile. Si ton projet en impose une, charge-la avant Galet : il annule ses effets.</p>
+<p>Avec Tailwind, ou si ton CSS vit dans des <code>@layer</code>, range Galet dans une couche : <code>@import "galet.min.css" layer(base);</code>, après la remise à zéro.</p>
 <div data-code><pre tabindex="0"><code>.prix {
   color: var(--muted);
   font-size: 1.5rem;

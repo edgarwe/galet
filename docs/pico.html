@@ -88,7 +88,7 @@ pre:has(.phrase) { white-space: pre-wrap; }
 <h3>Après, avec Galet</h3>
 <div data-code><pre tabindex="0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edgarwe/galet@main/galet.min.css"&gt;</code></pre></div>
 <p>Ne charge jamais les deux ensemble : les règles de Pico l'emporteraient partout.</p>
-<p>Pour la même raison, retire toute feuille de remise à zéro (reset, normalize).</p>
+<p>Une feuille de remise à zéro (reset, normalize) devient inutile. Si tu la gardes, charge-la avant Galet.</p>
 <p>L'adresse suit la dernière version. En production, copie plutôt <a href="https://github.com/edgarwe/galet/blob/main/galet.min.css">galet.min.css</a> dans ton projet. Il n'y a pas encore de paquet npm.</p>
 </section>
 
@@ -344,7 +344,7 @@ form:not([role="search"]) &gt; [type="submit"] { width: 100%; }
 
 <section id="css">
 <h2>Ton propre CSS</h2>
-<p>Galet vit dans des <code>@layer</code> : tes règles passent toujours devant, et tu peux retirer les <code>!important</code> ajoutés contre Pico. Relis aussi les règles qui visent la structure des anciens dialogues et menus, comme <code>dialog article</code>.</p>
+<p>Charge ton CSS après Galet : une balise ou une classe suffit pour passer devant, et tu peux retirer les <code>!important</code> ajoutés contre Pico. Relis aussi les règles qui visent la structure des anciens dialogues et menus, comme <code>dialog article</code>.</p>
 <p>Si tu compiles Pico avec Sass pour choisir ses modules, tu peux supprimer cette étape. Galet est un seul fichier CSS, sans version Sass.</p>
 </section>
 
@@ -359,7 +359,7 @@ form:not([role="search"]) &gt; [type="submit"] { width: 100%; }
 <div data-code><pre tabindex="0"><code class="phrase">Fais passer ce projet de Pico CSS v2 à Galet.
 Lis d'abord https://raw.githubusercontent.com/edgarwe/galet/main/llms.txt et suis ses règles.
 Puis :
-1. Remplace la feuille de style de Pico par celle de Galet. Retire le paquet @picocss/pico et tout reset.
+1. Remplace la feuille de style de Pico par celle de Galet. Retire le paquet @picocss/pico. Charge un éventuel reset avant Galet, et ton CSS après.
 2. .overflow-auto devient .scroll. Retire .container-fluid.
 3. Chaque details.dropdown devient un bouton popovertarget suivi d'un menu popover. S'il sert à choisir une seule valeur, utilise select.
 4. Dans chaque dialog, retire l'article intermédiaire, l'attribut open, les classes modal-is-* et leur script. La croix devient button.close, avec son aria-label.

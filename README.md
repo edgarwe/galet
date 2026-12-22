@@ -49,9 +49,9 @@ Le même HTML, les mêmes fonctions, trois allures. Change de fichier, rien d'au
 <!-- auto:versions -->
 | Version | Style | Fichier | Poids |
 |---|---|---|---|
-| **Net** | Plat et sobre, la version par défaut | [`galet.min.css`](galet.min.css) | 4 913 octets |
-| **Poli** | Du relief et des ombres douces | [`galet-poli.min.css`](galet-poli.min.css) | 4 994 octets |
-| **Rond** | Grands titres, aplats et boutons en pilule | [`galet-rond.min.css`](galet-rond.min.css) | 4 962 octets |
+| **Net** | Plat et sobre, la version par défaut | [`galet.min.css`](galet.min.css) | 4 909 octets |
+| **Poli** | Du relief et des ombres douces | [`galet-poli.min.css`](galet-poli.min.css) | 4 990 octets |
+| **Rond** | Grands titres, aplats et boutons en pilule | [`galet-rond.min.css`](galet-rond.min.css) | 4 956 octets |
 <!-- /auto:versions -->
 
 Essaie-les dans la [démo](https://edgarwe.github.io/galet/).
@@ -143,7 +143,7 @@ Ou donne directement tes couleurs :
 
 `--color` suffit : le fond, le texte et la version sombre s'accordent tout seuls. Galet ne l'ajuste que si elle serait illisible.
 
-Tes règles gagnent toujours : Galet vit dans des `@layer`, donc ton CSS passe devant sans `!important`.
+Charge ton CSS après Galet : une balise, une classe ou un id suffit pour passer devant, sans `!important`. Une remise à zéro (reset, normalize) est inutile ; si ton projet en a une, charge-la avant Galet, qui annule ses effets.
 
 <details>
 <summary><strong>Toutes les variables</strong></summary>

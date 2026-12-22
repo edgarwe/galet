@@ -60,7 +60,7 @@ ${[pebble(592, 208, 288, 64, 'accent'), pebble(640, 144, 208, 64, 'text'), pebbl
 await browser.close();
 
 // 3. Blocs « auto » du README
-const vars = [...css.slice(0, css.indexOf('[data-theme')).matchAll(/^ {4}(--[\w-]+): (.+);$/gm)];
+const vars = [...css.slice(0, css.indexOf('[data-theme')).matchAll(/^ {2}(--[\w-]+): (.+);$/gm)];
 const notes = {
   '--hue': 'Teinte de toute la page, de 0 à 360', '--color': 'Ta couleur principale, à la place de la teinte', '--font': 'Police du texte', '--mono': 'Police du code',
   '--space': "Unité d'espacement", '--radius': 'Arrondi', '--width': 'Largeur maximale du contenu',

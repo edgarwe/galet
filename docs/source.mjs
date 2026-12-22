@@ -453,8 +453,9 @@ export const sections = [
     id: 'css',
     titre: 'Ajouter ton CSS',
     texte: `
-      <p>Écris tes règles normalement. Galet vit dans des <code>@layer</code>, donc ton CSS gagne toujours, quel que soit l'ordre des fichiers, sans <code>!important</code>.</p>
-      <p>La même règle vaut pour une feuille de remise à zéro (reset, normalize) : elle effacerait Galet. Retire-la, il fait déjà ce travail.</p>`,
+      <p>Charge ta feuille après Galet et écris tes règles normalement. Une balise, une classe ou un id suffit pour passer devant lui, sans <code>!important</code>. Seul le bouton des champs fichier demande un sélecteur plus précis : <code>input::file-selector-button</code>.</p>
+      <p>Une feuille de remise à zéro (reset, normalize) est inutile. Si ton projet en impose une, charge-la avant Galet : il annule ses effets.</p>
+      <p>Avec Tailwind, ou si ton CSS vit dans des <code>@layer</code>, range Galet dans une couche : <code>@import "galet.min.css" layer(base);</code>, après la remise à zéro.</p>`,
     code: `.prix {
   color: var(--muted);
   font-size: 1.5rem;
@@ -463,7 +464,7 @@ export const sections = [
     langue: 'css',
     rendu: false,
     agent: `
-- Your CSS: only if HTML and variables are not enough, outside \`@layer\` (it always wins, no \`!important\`), with variables instead of hard-coded colors. Remove any reset or normalize: it overrides Galet.`,
+- Your CSS: only if HTML and variables are not enough, loaded after Galet (an element, class or id selector wins, no \`!important\`), with variables instead of hard-coded colors. No reset or normalize needed; if there is one, load it before Galet. With Tailwind or your own \`@layer\`: \`@import "galet.min.css" layer(base);\` after the reset.`,
   },
   {
     id: 'navigateurs',

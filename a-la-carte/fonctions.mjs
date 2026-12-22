@@ -127,7 +127,7 @@ export const fonctions = [
 
   {
     id: 'dialogue', groupe: 'Composants', titre: 'Dialogue', note: 'Une fenêtre au centre, avec sa croix', besoin: ['boutons'],
-    regles: [fenetre, titres, /^dialog( >|\)::backdrop)/, /^html:has\(dialog/, /^button\.close/],
+    regles: [fenetre, titres, /^dialog( >|\)::backdrop)/, /^&:has\(dialog/, /^button\.close/],
     exemple: `<button command="show-modal" commandfor="ex-dialogue">Ouvrir un dialogue</button>
 <dialog id="ex-dialogue" aria-labelledby="ex-dt"><header><span id="ex-dt">Horaires</span><button class="close" aria-label="Fermer" command="close" commandfor="ex-dialogue"></button></header><p>Du mardi au samedi, de 9 h à 18 h.</p><footer><button command="close" commandfor="ex-dialogue">Compris</button></footer></dialog>`,
   },

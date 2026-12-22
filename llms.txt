@@ -41,7 +41,7 @@
 - `--bg` page background and `--text`, always as `light-dark(…, …)`; `--surface` (cards, code), `--line` (separators), `--control` (field borders), `--muted` (secondary text) derive from them. `--danger` and `--ok` keep their hue. `--font`, `--mono`, `--space` (1rem), `--radius` (.5rem), `--width` (68rem).
 - `--accent` (links, actions) is `--color` adjusted for legibility. For an exact tone set `--accent` and `--on-accent` (text on it), contrast 4.5:1 in both themes.
 - `--hue` and `--color` only work on `:root`. On a block, set `--accent` and `--on-accent`; `--space` and `--radius` also work locally.
-- Your CSS: only if HTML and variables are not enough, outside `@layer` (it always wins, no `!important`), with variables instead of hard-coded colors. Remove any reset or normalize: it overrides Galet.
+- Your CSS: only if HTML and variables are not enough, loaded after Galet (an element, class or id selector wins, no `!important`), with variables instead of hard-coded colors. No reset or normalize needed; if there is one, load it before Galet. With Tailwind or your own `@layer`: `@import "galet.min.css" layer(base);` after the reset.
 - Browsers: Chrome 123, Firefox 128, Safari 18. Older ones center menus, skip the accordion animation and keep the native `select` list: no polyfill. Same-site page changes fade (`@view-transition`). `prefers-reduced-motion` is handled.
 - Before finishing: every field has a `label` or `aria-label`; every id reference exists and is unique; check light, dark and 360px.
 

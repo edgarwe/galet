@@ -175,7 +175,7 @@ ${s.code && s.rendu !== false ? `<div data-exemple>\n${s.code}\n</div>\n` : ''}$
 // 2. Doc pour agents. En anglais et sans exemples séparés : c'est ce qui coûte le moins de tokens.
 // Format de llmstxt.org : les titres de niveau 2 sont réservés aux listes de liens.
 const classes = [...new Set([...css.replace(/\/\*[\s\S]*?\*\/|"[^"]*"/g, '').matchAll(/\.([a-z][\w-]*)/g)].map(m => m[1]))];
-const defauts = new Map([...css.matchAll(/^ {4}(--[\w-]+): (.+);$/gm)].map(m => [m[1], m[2]]));
+const defauts = new Map([...css.matchAll(/^ {2}(--[\w-]+): (.+);$/gm)].map(m => [m[1], m[2]]));
 const agent = s => s.trim().replace(/\{\{(--[\w-]+)\}\}/g, (_, name) => {
   if (!defauts.has(name)) throw new Error(`docs/source.mjs demande la valeur de ${name}, absente de galet.css`);
   return defauts.get(name);
@@ -198,7 +198,7 @@ ${sections.filter(s => s.agent).map(s => agent(s.agent)).join('\n')}
 
 // 3. Vérifier que les docs et le CSS sont d'accord
 const errors = [];
-const known = new Set([...css.matchAll(/^ {4}(--[\w-]+):/gm)].map(m => m[1]));
+const known = new Set([...css.matchAll(/^ {2}(--[\w-]+):/gm)].map(m => m[1]));
 for (const [name, text] of [['docs/index.html', html], ['llms.txt', llms]]) {
   for (const [, v] of text.matchAll(/(?<![\w-])(--[a-z][\w-]*)/g)) if (!known.has(v)) errors.push(`${name} cite ${v}, absente de galet.css`);
 }

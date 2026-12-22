@@ -23,7 +23,7 @@ const lireRegles = css => {
     else if (c === '{' && !niveau++) ouvre = i;
     else if (c === '}' && !--niveau) {
       const tete = css.slice(debut, ouvre).trim(), corps = css.slice(ouvre + 1, i);
-      regles.push([tete, /^@(layer|media|supports|starting-style)/.test(tete) ? lireRegles(corps) : corps]);
+      regles.push([tete, /^(@(media|supports|starting-style)|html$)/.test(tete) ? lireRegles(corps) : corps]);
       debut = i + 1;
     }
   }
