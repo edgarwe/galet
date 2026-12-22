@@ -14,7 +14,7 @@
     "galet-rond.min.css"
   ],
   "scripts": {
-    "build": "node scripts/versions.mjs && node scripts/readme.mjs && node scripts/docs.mjs && node scripts/design.mjs"
+    "build": "node scripts/versions.mjs && node scripts/readme.mjs && node scripts/docs.mjs && node scripts/carte.mjs && node scripts/design.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
