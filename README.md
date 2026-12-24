@@ -20,7 +20,7 @@
   </p>
 </div>
 
-Écris du HTML correct, Galet s'occupe du reste. Un seul fichier CSS habille les formulaires, tableaux, menus, dialogues et accordéons, en clair comme en sombre.
+Écris du HTML correct, Galet CSS s'occupe du reste. Un seul fichier CSS habille les formulaires, tableaux, menus, dialogues et accordéons, en clair comme en sombre.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.png">

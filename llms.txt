@@ -1,4 +1,4 @@
-# Galet
+# Galet CSS
 
 > CSS framework without JavaScript: it styles semantic HTML and native browser components. Version 0.1.0-alpha.0, 4.9 kB gzip. This file is the complete reference. Write UI text in the project's language.
 

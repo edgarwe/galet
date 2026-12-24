@@ -38,8 +38,8 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Documentation de Galet</title>
-<meta name="description" content="Documentation de Galet, un framework CSS minimal sans JavaScript. Chaque élément y a son exemple affiché en vrai et son code à copier : boutons, formulaires, menus, dialogues, tableaux, thème et variables. Aussi appelée guide, référence ou manuel.">
+<title>Documentation de Galet CSS</title>
+<meta name="description" content="Documentation de Galet CSS, un framework CSS minimal sans JavaScript. Chaque élément y a son exemple affiché en vrai et son code à copier : boutons, formulaires, menus, dialogues, tableaux, thème et variables. Aussi appelée guide, référence ou manuel.">
 <link rel="stylesheet" href="../galet.min.css">
 <link rel="alternate" type="text/markdown" href="../llms.txt" title="Documentation pour agents IA">
 <style>
@@ -84,7 +84,7 @@ ${sections.map(s => `    <li><a href="#${s.id}">${esc(s.titre)}</a></li>`).join(
 </nav>
 <div>
 <hgroup>
-  <h1>Documentation de Galet</h1>
+  <h1>Documentation de Galet CSS</h1>
   <p>Écris du HTML correct, Galet l'habille. Chaque exemple est affiché en vrai, suivi de son code. Version ${version}, ${taille} compressé.</p>
 </hgroup>
 ${sections.map(s => `
@@ -180,7 +180,7 @@ const agent = s => s.trim().replace(/\{\{(--[\w-]+)\}\}/g, (_, name) => {
   if (!defauts.has(name)) throw new Error(`docs/source.mjs demande la valeur de ${name}, absente de galet.css`);
   return defauts.get(name);
 });
-const llms = `# Galet
+const llms = `# Galet CSS
 
 > CSS framework without JavaScript: it styles semantic HTML and native browser components. Version ${version}, ${taille.replace(',', '.').replace('Ko', 'kB')} gzip. This file is the complete reference. Write UI text in the project's language.
 
